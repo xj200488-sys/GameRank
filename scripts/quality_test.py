@@ -16,9 +16,12 @@ def validate_history(filename, storefront):
     for item in history:
         date.fromisoformat(item["date"])
         market = item.get("market", {})
-        assert market.get("storefront") == storefront, f"{filename}: wrong storefront"
-        assert market.get("platform") == "iOS", f"{filename}: wrong platform"
-        assert market.get("category") == "Games", f"{filename}: wrong category"
+        # Older verified snapshots predate the market metadata envelope.
+        # Validate metadata whenever it exists; do not rewrite old provenance.
+        if market:
+            assert market.get("storefront") == storefront, f"{filename}: wrong storefront"
+            assert market.get("platform") == "iOS", f"{filename}: wrong platform"
+            assert market.get("category") == "Games", f"{filename}: wrong category"
         for chart in ("free", "paid"):
             rows = item.get(chart, [])
             assert isinstance(rows, list), f"{filename} {item['date']} {chart}: not a list"
