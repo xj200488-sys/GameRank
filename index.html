@@ -90,16 +90,16 @@ const allSnaps=()=>{let m=new Map();[...S.history,{...S.latest,date:day(S.latest
 const current=()=>allSnaps().find(x=>day(x)===S.date)||S.latest;
 const previous=()=>{let a=allSnaps(),i=a.findIndex(x=>day(x)===S.date);return i>=0?a[i+1]||null:null};
 const catalog=[
-['RPG','角色扮演',['原神','崩坏','明日方舟','梦幻西游','问道','燕云','仙','剑','江湖','勇者','冒险岛','最终幻想','重生细胞','鬼谷八荒','地下城','火影','航海王','阴阳师','鸣潮','绝区零','恋与深空','星铁','崩坏：星穹铁道']],
-['射击','射击竞技',['和平精英','三角洲','暗区','穿越火线','无畏契约','使命召唤','狙击','枪战','荒野行动','PUBG','COD']],
-['MOBA','多人竞技',['王者荣耀','英雄联盟','决战！平安京','曙光英雄','非人学园']],
-['策略','策略经营',['三国','率土','部落冲突','文明','万国觉醒','战争','帝国','策略','自走棋','金铲铲','万象棋']],
-['模拟','模拟经营',['模拟','城市','庄园','餐厅','农场','人生','我的世界','星布谷地','动物餐厅','梦想城镇','开心农场']],
-['休闲','轻度休闲',['蛋仔','消消乐','羊了个羊','贪吃蛇','地铁跑酷','跑酷','泡泡','消除','找茬','整理师','数独','合成','割草']],
-['卡牌','卡牌构筑',['卡牌','炉石','三国杀','游戏王','符文','影之诗']],
-['竞速','体育竞速',['飞车','赛车','极速','足球','篮球','网球','滑雪','F1','NBA']],
-['解谜','解谜探索',['谜','逃脱','密室','纪念碑谷','未上锁','锈湖','迷失岛']],
-['派对','社交派对',['派对','狼人杀','太空杀','谁是卧底','桌游']]
+['RPG','角色扮演',['原神','崩坏','明日方舟','梦幻西游','问道','燕云','仙','剑','江湖','勇者','冒险岛','最终幻想','重生细胞','鬼谷八荒','地下城','火影','航海王','阴阳师','鸣潮','绝区零','恋与深空','星铁','崩坏：星穹铁道','role-playing','rpg','genshin','honkai','final fantasy','dragon','diablo','fantasy','raid','adventure quest']],
+['射击','射击竞技',['和平精英','三角洲','暗区','穿越火线','无畏契约','使命召唤','狙击','枪战','荒野行动','PUBG','COD','shooter','fps','battle royale','call of duty','fortnite','valorant','sniper','warzone','gun']],
+['MOBA','多人竞技',['王者荣耀','英雄联盟','决战！平安京','曙光英雄','非人学园','moba','league of legends','wild rift','mobile legends','arena of valor','dota']],
+['策略','策略经营',['三国','率土','部落冲突','文明','万国觉醒','战争','帝国','策略','自走棋','金铲铲','万象棋','strategy','clash of clans','civilization','empire','tower defense','tactics','chess','war game']],
+['模拟','模拟经营',['模拟','城市','庄园','餐厅','农场','人生','我的世界','星布谷地','动物餐厅','梦想城镇','开心农场','simulation','simulator','tycoon','farming','city builder','the sims','life sim','animal crossing']],
+['休闲','轻度休闲',['蛋仔','消消乐','羊了个羊','贪吃蛇','地铁跑酷','跑酷','泡泡','消除','找茬','整理师','数独','合成','割草','casual','match 3','match-three','sort','block puzzle','bubble','candy','solitaire','runner','merge']],
+['卡牌','卡牌构筑',['卡牌','炉石','三国杀','游戏王','符文','影之诗','card','deck','poker','hearthstone','marvel snap','yu-gi-oh','tcg','collectible card']],
+['竞速','体育竞速',['飞车','赛车','极速','足球','篮球','网球','滑雪','F1','NBA','racing','race','drift','asphalt','motorsport','sports','football','soccer','basketball','golf','tennis']],
+['解谜','解谜探索',['谜','逃脱','密室','纪念碑谷','未上锁','锈湖','迷失岛','puzzle','escape room','mystery','brain teaser','sudoku','word game','hidden object']],
+['派对','社交派对',['派对','狼人杀','太空杀','谁是卧底','桌游','party','among us','social deduction','multiplayer party','trivia','jackbox']]
 ];
 const genreColors={"RPG":"#8b6be8","射击":"#e46b68","MOBA":"#477ee8","策略":"#d39a3c","模拟":"#42a68b","休闲":"#e58bb5","卡牌":"#8d78c9","竞速":"#3e9fbe","解谜":"#8d9a58","派对":"#e28b45","其他":"#9297a5"};
 const genreIcons={RPG:"✧",射击:"⌁",MOBA:"⚔",策略:"♟",模拟:"⌂",休闲:"☼",卡牌:"▤",竞速:"➤",解谜:"◇",派对:"✦",其他:"•"};
