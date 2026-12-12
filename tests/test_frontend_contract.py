@@ -9,11 +9,14 @@ ROOT = Path(__file__).parents[1]
 
 
 class FrontendContractTests(unittest.TestCase):
-    def test_page_has_three_storefront_boards(self):
+    def test_page_has_two_app_store_markets_and_free_paid_switch(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('data-board="us-ios"', html)
-        self.assertIn('data-board="us-android"', html)
         self.assertIn('data-board="cn-ios"', html)
+        self.assertIn('data-chart="free"', html)
+        self.assertIn('data-chart="paid"', html)
+        self.assertNotIn("Google Play", html)
+        self.assertNotIn("us-android", html)
 
     def test_page_javascript_parses(self):
         node = shutil.which("node")
