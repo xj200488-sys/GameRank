@@ -8,10 +8,10 @@
 - Steam Store 公共 appdetails 接口用于补充名称、开发者、封面、类型和商店链接。元数据缺失时保留 App ID 标识，不伪造字段。
 
 ## Roblox：第三方公开排名 API
-- Endpoint: https://bloxscout.net/api/v1/rankings/playing?size=100
-- Provider: BloxScout public Roblox rankings API。
+- Endpoint: https://devstack.works/api/lists/top-playing-now?limit=100
+- Provider: DevStack public Roblox rankings API。
 - Metric: 正在游玩人数（playing / concurrent players）。
-- BloxScout 文档说明其数据来自 Roblox public endpoints 与自身快照，并提供榜单和历史趋势 API。GameRank 使用其公开榜单接口并保留 attribution。
+- DevStack 文档说明其数据来自 Roblox public endpoints 与自身快照，并提供榜单和历史趋势 API。GameRank 使用其公开榜单接口并保留 attribution。
 - 该接口不是 Roblox 官方稳定承诺的排行榜 API。接口、覆盖和排序可能变化；采集失败时不发布伪造榜单。
 - Roblox Open Cloud Analytics 主要用于开发者查询自己体验的 DAU、收入、留存等聚合指标，不能直接用来获取全站任意体验的公共 Top 100。参考：https://create.roblox.com/docs/cloud
 
@@ -25,4 +25,4 @@
 - Steam Web API: https://partner.steamgames.com/doc/webapi_overview
 - Steam current player endpoint: https://partner.steamgames.com/doc/webapi/ISteamUserStats
 - Roblox Open Cloud: https://create.roblox.com/docs/cloud
-- BloxScout API: https://bloxscout.net/tools/api
+- DevStack API: https://devstack.works/api-docs
