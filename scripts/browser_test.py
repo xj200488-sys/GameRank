@@ -53,6 +53,7 @@ async def main():
         await page.locator(".switch button[data-kind='paid']").click()
         await wait_first_game(page, us["paid"][0]["name"])
         await page.locator(".marketswitch button[data-market='cn']").click()
+        await page.locator(".switch button[data-kind='free']").click()
         await wait_first_game(page, first_free)
         assert "CHINA" in await page.locator("#marketEyebrow").inner_text()
 
