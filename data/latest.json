@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T03:15:33+08:00",
+  "updated_at": "2026-12-13T03:30:15+08:00",
   "market": {
     "country": "China mainland",
     "country_code": "cn",
@@ -17,7 +17,8 @@
       "artist": "上海游碧曜网络科技有限公司",
       "url": "https://apps.apple.com/cn/app/%E9%95%87%E9%AD%82%E8%A1%97%E7%8E%8B%E8%80%85%E5%BD%92%E6%9D%A5/id6805339748?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/84/59/9a/84599a4e-fe6d-7768-0414-08843f983c35/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 1
     },
     {
       "id": "6478156065",
@@ -25,7 +26,8 @@
       "artist": "AJEEYOO Games",
       "url": "https://apps.apple.com/cn/app/%E4%BC%8D%E5%85%AD%E4%B8%83-%E6%9A%97%E5%BD%B1%E4%BA%A4%E9%94%8B/id6478156065?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/52/02/be/5202be50-de62-96bb-d920-8e1b5cdeaca9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 2
     },
     {
       "id": "6758292180",
@@ -33,7 +35,8 @@
       "artist": "乐元素游戏",
       "url": "https://apps.apple.com/cn/app/%E7%99%BD%E9%93%B6%E4%B9%8B%E5%9F%8E/id6758292180?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/82/50/2d/82502dad-2243-65cb-c7de-3e82806f658c/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 3
     },
     {
       "id": "989673964",
@@ -41,7 +44,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80/id989673964?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/d8/d4/a5d8d4ce-fc8d-bb69-4e8c-e5d9567d4591/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 4
     },
     {
       "id": "1321803705",
@@ -49,7 +53,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1/id1321803705?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/aa/3d/22aa3d2e-ff69-b285-3eeb-570018bc6ea4/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 5
     },
     {
       "id": "1642894547",
@@ -57,7 +62,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E4%B8%89%E8%A7%92%E6%B4%B2%E8%A1%8C%E5%8A%A8/id1642894547?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/1d/af/621dafcb-fc87-4c2a-0f78-e2a89843e08d/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 6
     },
     {
       "id": "6535673811",
@@ -65,7 +71,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E6%97%A0%E7%95%8F%E5%A5%91%E7%BA%A6-%E6%BA%90%E8%83%BD%E8%A1%8C%E5%8A%A8/id6535673811?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/6f/40/626f4024-cd25-60b4-4bb2-490d02aea07b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 7
     },
     {
       "id": "1544884479",
@@ -73,7 +80,8 @@
       "artist": "网易移动游戏",
       "url": "https://apps.apple.com/cn/app/%E8%9B%8B%E4%BB%94%E6%B4%BE%E5%AF%B9/id1544884479?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5e/f5/70/5ef570ab-7a0b-da5b-7a7a-5c5a8e7dea3b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 8
     },
     {
       "id": "6776623426",
@@ -81,7 +89,8 @@
       "artist": "miHoYo Games",
       "url": "https://apps.apple.com/cn/app/%E6%98%9F%E5%B8%83%E8%B0%B7%E5%9C%B0/id6776623426?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/fd/b6/a6fdb63a-3737-74ad-523f-e8a0673db9a2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 9
     },
     {
       "id": "791532221",
@@ -89,7 +98,8 @@
       "artist": "乐元素",
       "url": "https://apps.apple.com/cn/app/%E5%BC%80%E5%BF%83%E6%B6%88%E6%B6%88%E4%B9%90/id791532221?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/5d/6e/e65d6e46-6bc9-16b4-4a34-36d64cf1a477/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 10
     },
     {
       "id": "6824357074",
@@ -97,7 +107,8 @@
       "artist": "AkerSun Technology Co.,Ltd.",
       "url": "https://apps.apple.com/cn/app/%E8%B6%85%E7%BA%A7%E6%95%B4%E7%90%86%E5%B8%88-%E6%89%BE%E4%B8%80%E6%89%BE%E9%9A%90%E8%97%8F%E7%9A%84%E7%89%A9%E5%93%81/id6824357074?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b5/66/e0/b566e00e-51fb-b9cb-6543-0243212d6c2f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 11
     },
     {
       "id": "1478101301",
@@ -105,7 +116,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E9%87%91%E9%93%B2%E9%93%B2%E4%B9%8B%E6%88%98/id1478101301?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/ad/db/0faddb2e-ef4b-6998-4c43-7ddf2c0db755/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 12
     },
     {
       "id": "1614798032",
@@ -113,7 +125,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E7%8E%8B%E8%80%85%E4%B8%87%E8%B1%A1%E6%A3%8B/id1614798032?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/a8/e7/cca8e7c2-188f-0621-eb20-d3e3fee35566/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 13
     },
     {
       "id": "1243986797",
@@ -121,7 +134,8 @@
       "artist": "网易移动游戏(MC)",
       "url": "https://apps.apple.com/cn/app/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C-%E7%A7%BB%E5%8A%A8%E7%89%88/id1243986797?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/23/8b/af/238baf75-41a9-cfac-fa16-701db7f7fba2/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 14
     },
     {
       "id": "1170455562",
@@ -129,7 +143,8 @@
       "artist": "Miniwan Tech",
       "url": "https://apps.apple.com/cn/app/%E8%BF%B7%E4%BD%A0%E4%B8%96%E7%95%8C/id1170455562?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/0d/60/a00d60d5-01ab-4bc7-8602-5f6947ce40fa/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 15
     },
     {
       "id": "955396648",
@@ -137,7 +152,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85/id955396648?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/da/84/f2da845c-6a58-a983-28fa-4b3501f58380/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 16
     },
     {
       "id": "995122577",
@@ -145,7 +161,8 @@
       "artist": "iDreamSky Technology Limited",
       "url": "https://apps.apple.com/cn/app/%E5%9C%B0%E9%93%81%E8%B7%91%E9%85%B7-%E6%97%B6%E5%85%89%E5%8D%81%E4%B8%89%E8%BD%BD%E7%83%AD%E7%88%B1%E4%B8%80%E7%9B%B4%E5%9C%A8/id995122577?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/ff/ad/38ffadff-fb43-2cdf-4080-04dab575cd31/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 17
     },
     {
       "id": "6479747214",
@@ -153,7 +170,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E9%A5%A5%E5%9B%B0%E8%8D%92%E9%87%8E/id6479747214?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/04/2b/91042b5f-f899-e437-2dd9-7dd8e69aa7be/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 18
     },
     {
       "id": "446324234",
@@ -161,7 +179,8 @@
       "artist": "Shenzhen Tencent Tianyou Technology Ltd",
       "url": "https://apps.apple.com/cn/app/%E8%85%BE%E8%AE%AF%E6%AC%A2%E4%B9%90%E6%96%97%E5%9C%B0%E4%B8%BB/id446324234?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ec/08/31/ec0831b9-f4a3-98a6-ee33-6c4764f23e61/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 19
     },
     {
       "id": "1120536875",
@@ -169,7 +188,8 @@
       "artist": "Wuhan Weipai Network Technology Co., Ltd.",
       "url": "https://apps.apple.com/cn/app/%E8%B4%AA%E5%90%83%E8%9B%87%E5%A4%A7%E4%BD%9C%E6%88%98/id1120536875?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ae/a4/6d/aea46db9-b6b1-c6b4-c9a6-243472c22147/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 20
     }
   ],
   "paid": [
@@ -179,7 +199,8 @@
       "artist": "X.D. Network Inc.",
       "url": "https://apps.apple.com/cn/app/%E6%BD%9C%E6%B0%B4%E5%91%98%E6%88%B4%E5%A4%AB/id6755228041?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/b3/d7/ebb3d7b4-9fd2-01e5-f5d0-6ff0de083976/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 1
     },
     {
       "id": "1157863540",
@@ -187,7 +208,8 @@
       "artist": "X.D. Network Inc.",
       "url": "https://apps.apple.com/cn/app/%E6%B3%B0%E6%8B%89%E7%91%9E%E4%BA%9A/id1157863540?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8a/d2/a7/8ad2a7dd-526f-3db4-58a4-e93dc6476ca5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 2
     },
     {
       "id": "1544190466",
@@ -195,7 +217,8 @@
       "artist": "East2west Network Tech. Co. Ltd.",
       "url": "https://apps.apple.com/cn/app/%E9%81%BF%E9%9A%BE%E6%89%80-%E7%94%9F%E5%AD%98/id1544190466?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/71/65/a9/7165a9f2-16a8-303e-d92f-bbc9ba7e1c42/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 3
     },
     {
       "id": "6749045841",
@@ -203,7 +226,8 @@
       "artist": "East2west Network Tech. Co. Ltd.",
       "url": "https://apps.apple.com/cn/app/%E7%8E%8B%E5%9B%BD%E4%BF%9D%E5%8D%AB%E6%88%985/id6749045841?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/69/12/f5691254-db0b-60c8-4b0c-6e4014b8e418/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 4
     },
     {
       "id": "6737795387",
@@ -211,7 +235,8 @@
       "artist": "Guangzhou Dahuang Network Technology Co., Ltd.",
       "url": "https://apps.apple.com/cn/app/%E9%AC%BC%E8%B0%B7%E5%85%AB%E8%8D%92/id6737795387?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/e6/3f/aae63fee-ddb1-d098-28f6-58092f683774/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 5
     },
     {
       "id": "1523446532",
@@ -219,15 +244,8 @@
       "artist": "Shanghai Hode Information Technology Co.,Ltd.",
       "url": "https://apps.apple.com/cn/app/%E9%87%8D%E7%94%9F%E7%BB%86%E8%83%9E/id1523446532?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/8c/d8/9c8cd813-604c-b180-f1df-88570a252295/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
-    },
-    {
-      "id": "1099088440",
-      "name": "火柴人联盟2",
-      "artist": "Xiamen Stickgame Technology Co.,Ltd.",
-      "url": "https://apps.apple.com/cn/app/%E7%81%AB%E6%9F%B4%E4%BA%BA%E8%81%94%E7%9B%9F2/id1099088440?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/8b/5c/7b8b5c13-3690-a348-3c4b-975c2e099614/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 6
     },
     {
       "id": "1134805859",
@@ -235,7 +253,17 @@
       "artist": "COTTONGAME Network Technology Co., Ltd.",
       "url": "https://apps.apple.com/cn/app/%E8%BF%B7%E5%A4%B1%E5%B2%9B/id1134805859?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0a/5a/34/0a5a3439-6673-a7f7-88bf-d2a3391dfc3f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 7
+    },
+    {
+      "id": "1099088440",
+      "name": "火柴人联盟2",
+      "artist": "Xiamen Stickgame Technology Co.,Ltd.",
+      "url": "https://apps.apple.com/cn/app/%E7%81%AB%E6%9F%B4%E4%BA%BA%E8%81%94%E7%9B%9F2/id1099088440?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/8b/5c/7b8b5c13-3690-a348-3c4b-975c2e099614/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "游戏",
+      "rank": 8
     },
     {
       "id": "1458460469",
@@ -243,15 +271,8 @@
       "artist": "X.D. Network Inc.",
       "url": "https://apps.apple.com/cn/app/%E4%BA%BA%E7%B1%BB%E8%B7%8C%E8%90%BD%E6%A2%A6%E5%A2%83/id1458460469?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/bd/f4/f9bdf412-6092-e66c-e008-5208932b7bfc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
-    },
-    {
-      "id": "598581396",
-      "name": "Kingdom Rush Frontiers 塔防史诗冒险",
-      "artist": "Ironhide S.A.",
-      "url": "https://apps.apple.com/cn/app/kingdom-rush-frontiers-%E5%A1%94%E9%98%B2%E5%8F%B2%E8%AF%97%E5%86%92%E9%99%A9/id598581396?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/91/38/e8/9138e824-612f-bc7f-0ab7-08721351c929/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 9
     },
     {
       "id": "6752631667",
@@ -259,7 +280,17 @@
       "artist": "APNGame",
       "url": "https://apps.apple.com/cn/app/%E5%8F%AC%E5%94%A4%E4%B8%89%E5%9B%BD-%E9%94%A6%E7%BB%A3%E6%B1%9F%E5%B1%B1/id6752631667?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f1/3c/2f/f13c2f99-f71e-a0f4-9aca-801ce26a3aea/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 10
+    },
+    {
+      "id": "598581396",
+      "name": "Kingdom Rush Frontiers 塔防史诗冒险",
+      "artist": "Ironhide S.A.",
+      "url": "https://apps.apple.com/cn/app/kingdom-rush-frontiers-%E5%A1%94%E9%98%B2%E5%8F%B2%E8%AF%97%E5%86%92%E9%99%A9/id598581396?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/91/38/e8/9138e824-612f-bc7f-0ab7-08721351c929/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.png",
+      "category": "游戏",
+      "rank": 11
     },
     {
       "id": "6753931080",
@@ -267,7 +298,8 @@
       "artist": "Hong Kong Leyuan Interactive Entertainment Technology Company Limited",
       "url": "https://apps.apple.com/cn/app/%E5%B0%8F%E5%B0%8F%E6%A2%A6%E9%AD%87/id6753931080?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/53/b0/a553b0a2-590a-ae51-897f-c71f8df151a3/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 12
     },
     {
       "id": "1551263854",
@@ -275,7 +307,8 @@
       "artist": "Guangzhou Chuangxiang Information Technology Co., Ltd.",
       "url": "https://apps.apple.com/cn/app/%E6%89%93%E9%87%91%E4%BC%A0%E5%A5%87-%E5%AE%98%E6%96%B9%E6%AD%A3%E7%89%88-%E6%90%AC%E7%A0%96%E5%9B%9E%E6%94%B6%E6%B0%B8%E4%B8%8D%E5%85%B3%E6%9C%8D%E8%B6%85%E7%88%86%E5%8A%A0%E5%BC%BA%E7%89%88-%E4%BC%A0%E5%A5%87%E7%8E%8B%E8%80%85%E9%9C%B8%E4%B8%9A/id1551263854?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/ed/3d/a7ed3d30-1427-cb25-4b86-76168c445b7c/wushuang-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 13
     },
     {
       "id": "6443786927",
@@ -283,7 +316,8 @@
       "artist": "X.D. Network Inc.",
       "url": "https://apps.apple.com/cn/app/%E5%85%A8%E9%9D%A2%E6%86%A8%E6%86%A8%E6%88%98%E4%BA%89%E6%A8%A1%E6%8B%9F%E5%99%A8/id6443786927?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/59/fc/0f/59fc0f1c-09b7-15dd-b08d-1a90440ea9fd/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 14
     },
     {
       "id": "1635315427",
@@ -291,7 +325,8 @@
       "artist": "Shanghai Hode Information Technology Co.,Ltd.",
       "url": "https://apps.apple.com/cn/app/%E6%9A%96%E9%9B%AA/id1635315427?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c7/ec/53/c7ec539c-527f-f352-c701-0f00d8affa96/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 15
     },
     {
       "id": "1361473095",
@@ -299,15 +334,8 @@
       "artist": "peropero",
       "url": "https://apps.apple.com/cn/app/%E5%96%B5%E6%96%AF%E5%BF%AB%E8%B7%91/id1361473095?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3b/81/e9/3b81e957-e549-4918-07d0-31ebe8c5457c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
-    },
-    {
-      "id": "6502489827",
-      "name": "大侠立志传",
-      "artist": "X.D. Network Inc.",
-      "url": "https://apps.apple.com/cn/app/%E5%A4%A7%E4%BE%A0%E7%AB%8B%E5%BF%97%E4%BC%A0/id6502489827?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/c8/8c/33c88c5c-324e-09eb-40c9-1fe3da98d636/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 16
     },
     {
       "id": "1544722749",
@@ -315,7 +343,17 @@
       "artist": "GUANGZHOU CHIYE CO., LIMITED",
       "url": "https://apps.apple.com/cn/app/%E6%8B%A3%E7%88%B1/id1544722749?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3a/21/cf/3a21cfa4-8a53-4a57-8503-8f9c7d3b6e59/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 17
+    },
+    {
+      "id": "6502489827",
+      "name": "大侠立志传",
+      "artist": "X.D. Network Inc.",
+      "url": "https://apps.apple.com/cn/app/%E5%A4%A7%E4%BE%A0%E7%AB%8B%E5%BF%97%E4%BC%A0/id6502489827?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/c8/8c/33c88c5c-324e-09eb-40c9-1fe3da98d636/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "游戏",
+      "rank": 18
     },
     {
       "id": "6756657026",
@@ -323,7 +361,8 @@
       "artist": "厦门快爆游网络科技有限公司",
       "url": "https://apps.apple.com/cn/app/%E9%AB%98%E5%A1%94%E6%97%85%E4%BA%BA-%E5%B7%B4%E5%88%AB%E5%A1%94%E5%9C%A3%E6%AD%8C/id6756657026?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/53/b8/f0/53b8f079-f6b8-90cf-6301-101a292397b7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 19
     },
     {
       "id": "6757729278",
@@ -331,7 +370,8 @@
       "artist": "DIVASKY LIMITED",
       "url": "https://apps.apple.com/cn/app/%E5%8A%AB%E5%90%8E%E5%85%AC%E5%8F%B8/id6757729278?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/2d/bc/f82dbc55-7b85-3b0a-88ae-f67afb6237a6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "游戏"
+      "category": "游戏",
+      "rank": 20
     }
   ],
   "provenance": {
@@ -345,10 +385,11 @@
       "category": "Games",
       "chart": "Top Free",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T03:15:34+08:00",
-      "feed_updated_at": "2026-12-12T11:15:33-07:00",
+      "fetched_at": "2026-12-13T03:30:15+08:00",
+      "feed_updated_at": "2026-12-12T11:30:15-07:00",
       "entry_count": 20,
-      "sha256": "bfa06aa938201b9c9d70bcc75e60e5d40154a1359d483f89d13af1c9b0ec7c5b"
+      "sha256": "f52524bf93b1197a266c9674495bbc3e773ebda6d81f78d158a490ecab93250c",
+      "stored_limit": 20
     },
     "paid": {
       "provider": "Apple App Store RSS",
@@ -360,10 +401,11 @@
       "category": "Games",
       "chart": "Top Paid",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T03:15:34+08:00",
-      "feed_updated_at": "2026-12-12T11:15:34-07:00",
+      "fetched_at": "2026-12-13T03:30:16+08:00",
+      "feed_updated_at": "2026-12-12T11:30:15-07:00",
       "entry_count": 20,
-      "sha256": "a290420c53926a8a130f8d51dad7dda2c32f5e16fc869280a189d92951738b2e"
+      "sha256": "b0364df827680bf7409d645b63e76a71942112ee0a1f29c543bb00e51864adca",
+      "stored_limit": 20
     }
   }
 }
