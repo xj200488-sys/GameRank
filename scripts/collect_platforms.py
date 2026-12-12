@@ -58,10 +58,12 @@ def collect_steam(now):
     if not isinstance(ranks,list) or not 10<=len(ranks)<=100:raise ValueError("Steam chart must contain 10-100 rows")
     ids=[str(x.get("appid") or x.get("app_id") or "") for x in ranks]
     if any(not x for x in ids) or len(ids)!=len(set(ids)):raise ValueError("Steam chart has missing or duplicate app IDs")
-    details={}
+    details={};counts={}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures={pool.submit(steam_metadata,i):i for i in ids}
-        for f in as_completed(futures):details[futures[f]]=f.result()
+        meta_futures={pool.submit(steam_metadata,i):i for i in ids}
+        count_futures={pool.submit(current_players,i):i for i in ids}
+        for f in as_completed(meta_futures):details[meta_futures[f]]=f.result()
+        for f in as_completed(count_futures):counts[count_futures[f]]=f.result()
     games=[]
     for i,row in enumerate(ranks,1):
         appid=str(row.get("appid") or row.get("app_id"));meta=details.get(appid,{})
@@ -77,7 +79,7 @@ def collect_steam(now):
 def collect_roblox(now):
     endpoint="https://bloxscout.net/api/v1/rankings/playing?size=100"
     payload=get_json(endpoint);data=payload.get("data",payload)
-    if isinstance(data,dict):data=data.get("games") or data.get("items") or data.get("rankings") or data.get("results") or []
+    if isinstance(data,dict):data=data.get("items") or data.get("games") or data.get("rankings") or data.get("results") or []
     if not isinstance(data,list) or not 10<=len(data)<=100:raise ValueError("Roblox API must return 10-100 games")
     games=[]
     for i,g in enumerate(data,1):
