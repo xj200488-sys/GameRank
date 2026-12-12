@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T01:46:52+08:00",
+  "updated_at": "2026-12-13T01:51:11+08:00",
   "market": {
     "country": "China mainland",
     "country_code": "cn",
@@ -1625,8 +1625,8 @@
       "category": "Games",
       "chart": "Top Free",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T01:46:53+08:00",
-      "feed_updated_at": "2026-12-12T09:46:52-07:00",
+      "fetched_at": "2026-12-13T01:51:12+08:00",
+      "feed_updated_at": "2026-12-12T09:50:38-07:00",
       "entry_count": 100,
       "sha256": "b06606d5f28a6c4324ed8557581ababb9617b9134c036cf2811c3c543e0783c1"
     },
@@ -1640,8 +1640,8 @@
       "category": "Games",
       "chart": "Top Paid",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T01:46:54+08:00",
-      "feed_updated_at": "2026-12-12T09:46:53-07:00",
+      "fetched_at": "2026-12-13T01:51:12+08:00",
+      "feed_updated_at": "2026-12-12T09:50:38-07:00",
       "entry_count": 100,
       "sha256": "92b71e3434703af39aeb0d884b79017929c262e7bee6c07b3dc4fe3a213158d8"
     }
