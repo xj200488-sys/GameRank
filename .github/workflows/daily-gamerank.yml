@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/daily-gamerank.yml"
+      - ".github/workflows/daily-gamerank.yml"\n      - "scripts/collect_platforms.py"\n      - "tests/test_platforms.py"
 concurrency:
   group: gamerank-platform-archive
   cancel-in-progress: false
