@@ -117,8 +117,10 @@ function renderList(){
  const sort=$("#sort").value;
  if(sort!=="rank")list.sort((a,b)=>{
   const x=movement(a,snap),y=movement(b,snap);
-  const xv=x.kind==="change"?x.value:-999,yv=y.kind==="change"?y.value:-999;
-  return sort==="rise"?yv-xv:xv-yv;
+  if(x.kind!=="change"&&y.kind==="change")return 1;
+  if(y.kind!=="change"&&x.kind==="change")return -1;
+  if(x.kind!=="change"&&y.kind!=="change")return 0;
+  return sort==="rise"?y.value-x.value:x.value-y.value;
  });
  const shown=list.slice(0,S.limit);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
