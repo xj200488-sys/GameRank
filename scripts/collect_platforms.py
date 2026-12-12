@@ -41,6 +41,16 @@ def steam_metadata(appid):
     except Exception as e:
         print(f"Steam metadata {appid} unavailable: {e}",flush=True);return {}
 
+def current_players(appid):
+    endpoint=f"https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid={appid}"
+    try:
+        payload=get_json(endpoint,18)
+        value=payload.get("response",{}).get("player_count")
+        return int(value) if value is not None else None
+    except Exception as e:
+        print(f"Steam current player count {appid} unavailable: {e}",flush=True)
+        return None
+
 def collect_steam(now):
     endpoint="https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/"
     payload=get_json(endpoint);response=payload.get("response",{})
@@ -56,7 +66,7 @@ def collect_steam(now):
     for i,row in enumerate(ranks,1):
         appid=str(row.get("appid") or row.get("app_id"));meta=details.get(appid,{})
         games.append({"id":appid,"rank":int(row.get("rank") or i),"name":meta.get("name") or row.get("name") or f"Steam App {appid}",
-          "players":int(row.get("players",row.get("current_players",0)) or 0),"last_week_rank":row.get("last_week_rank"),
+          "players":counts.get(appid),"last_week_rank":row.get("last_week_rank"),
           "creator":meta.get("creator",""),"image":meta.get("image",""),"genre":meta.get("genre",""),
           "url":meta.get("url",f"https://store.steampowered.com/app/{appid}/")})
     games.sort(key=lambda x:x["rank"])
