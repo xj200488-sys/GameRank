@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TZ = timezone(timedelta(hours=8))
 GENRE_ID = "6014"
+# Request only the visible Top 20 to keep collection lean.
 PROVIDER = "Apple App Store RSS"
 HISTORY_DAYS = 90
 MARKETS = {
