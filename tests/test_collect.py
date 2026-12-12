@@ -1,0 +1,26 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+spec=importlib.util.spec_from_file_location("collector",Path(__file__).parents[1]/"scripts"/"collect.py")
+collector=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(collector)
+
+class ChartValidationTests(unittest.TestCase):
+    def valid(self):
+        return [{"id":str(i),"name":f"Game {i}","url":f"https://apps.apple.com/app/id{i}"} for i in range(10)]
+    def test_accepts_valid_chart(self):
+        collector.validate_chart(self.valid(),"free")
+    def test_rejects_short_chart(self):
+        with self.assertRaises(ValueError): collector.validate_chart(self.valid()[:9],"free")
+    def test_rejects_duplicate_ids(self):
+        rows=self.valid(); rows[-1]["id"]=rows[0]["id"]
+        with self.assertRaises(ValueError): collector.validate_chart(rows,"paid")
+    def test_rejects_missing_id(self):
+        rows=self.valid(); rows[0]["id"]=""
+        with self.assertRaises(ValueError): collector.validate_chart(rows,"free")
+    def test_rejects_invalid_store_url(self):
+        rows=self.valid(); rows[0]["url"]="http://example.com"
+        with self.assertRaises(ValueError): collector.validate_chart(rows,"free")
+
+if __name__=="__main__": unittest.main()
