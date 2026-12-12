@@ -89,19 +89,19 @@ def collect_roblox(now):
     endpoint="https://devstack.works/api/lists/top-playing-now?limit=100"
     payload=get_json(endpoint)
     data=payload.get("games") or payload.get("items") or payload.get("data") or payload.get("results") or []
-    if isinstance(data,dict):data=data.get("games") or data.get("items") or data.get("results") or []
+    if isinstance(data,dict):data=data.get("games") or data.get("items") or data.get("experiences") or data.get("results") or []
     if not isinstance(data,list) or not 10<=len(data)<=100:raise ValueError("Roblox API must return 10-100 games")
     games=[]
     for i,wrapper in enumerate(data,1):
         g=wrapper.get("game") if isinstance(wrapper.get("game"),dict) else wrapper
-        gid=str(g.get("universeId") or g.get("universe_id") or g.get("id") or wrapper.get("universeId") or wrapper.get("id") or "")
+        gid=str(g.get("universeId") or g.get("universe_id") or g.get("id") or wrapper.get("universeId") or wrapper.get("universe_id") or wrapper.get("id") or "")
         name=g.get("name") or g.get("title")
-        players=g.get("playing",g.get("players",g.get("playerCount",g.get("concurrentPlayers"))))
+        players=g.get("playing",g.get("players",g.get("playerCount",g.get("player_count",g.get("concurrentPlayers")))))
         if not gid or not name or players is None:continue
         creator=g.get("creator") or g.get("owner") or {}
         if isinstance(creator,dict):creator=creator.get("name") or creator.get("username") or ""
         image=g.get("icon") or g.get("image") or g.get("thumbnail") or g.get("iconUrl") or ""
-        url=g.get("url") or f"https://www.roblox.com/games/{g.get('placeId') or g.get('rootPlaceId') or gid}/"
+        url=g.get("url") or f"https://www.roblox.com/games/{g.get('placeId') or g.get('rootPlaceId') or g.get('root_place_id') or gid}/"
         games.append({"id":gid,"rank":int(wrapper.get("rank") or g.get("rank") or i),"name":name,"players":int(players),
           "creator":str(creator),"image":image,"genre":g.get("genre") or g.get("genreName") or "","url":url})
     if not 10<=len(games)<=100:raise ValueError(f"Roblox normalized chart has {len(games)} valid rows")
