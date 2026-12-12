@@ -32,7 +32,17 @@ def fetch_month(month):
             if raw.startswith(b"\x1f\x8b"):
                 raw = gzip.decompress(raw)
             text = raw.decode("utf-8-sig")
-            return list(csv.DictReader(io.StringIO(text))), url
+            rows = list(csv.DictReader(io.StringIO(text)))
+            if rows:
+                print(
+                    "PastCharts archive schema: "
+                    f"columns={list(rows[0].keys())}; "
+                    f"dates={min(str(x.get('date', '')) for x in rows)}..{max(str(x.get('date', '')) for x in rows)}; "
+                    f"charts={sorted({str(x.get('chart', '')) for x in rows})}; "
+                    f"categories={sorted({str(x.get('category', '')) for x in rows})}",
+                    flush=True,
+                )
+            return rows, url
         except HTTPError as exc:
             if exc.code == 404:
                 raise FileNotFoundError(f"No PastCharts monthly archive for {month}") from exc
