@@ -28,6 +28,12 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 - US historical Top Free and Top Paid backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts monthly archives. Only dates with verified rows are imported; recent coverage in the source is sparse, so this does not guarantee a complete seven-day series. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
 - Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
 
+## Historical source audit
+
+- See [docs/SOURCE_AUDIT.md](docs/SOURCE_AUDIT.md) for the free-source, coverage and reuse-rights audit.
+- AppWinners publishes daily archives for all four requested iPhone Games charts and currently lists six of the seven dates from 2026-12-07 through 2026-12-13. Its terms allow quoting individual ranks with a link but do not clearly authorize bulk republication, so GameRank links to the original archive pages rather than mirroring the full charts.
+- Original archives: [US Top Free](https://appwinners.eu/charts/ios/us/free/games/archive) · [US Top Paid](https://appwinners.eu/charts/ios/us/paid/games/archive) · [China Top Free](https://appwinners.eu/charts/ios/cn/free/games/archive) · [China Top Paid](https://appwinners.eu/charts/ios/cn/paid/games/archive).
+
 ## Automation
 
 GitHub Actions workflow: `.github/workflows/gamerank-daily.yml`.
