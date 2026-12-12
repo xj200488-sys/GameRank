@@ -7,9 +7,9 @@ GameRank 是一个面向 Apple 中国区 App Store Games 分类的游戏榜单�
 - 免费榜、付费榜分别采集 Apple 中国区 Games 分类 RSS，最多 100 款。
 - 按真实采集日期浏览历史快照；缺失日期保持缺失，不补零、不插值、不伪造。
 - 使用稳定的 App Store 游戏 ID 对比相邻两个成功采集日。
-- 每日快照保留数据来源、采集时间、Apple feed 更新时间、条目数和榜单 SHA-256 校验值。
+- Apple 官方快照保留数据来源、采集时间、Apple feed 更新时间、条目数和榜单 SHA-256 校验值；可核验的历史第三方回填单独标注来源类型和档案 URL。
 - 保留最近 90 个真实采集日期；同一天重复运行更新当天快照，不制造额外日期。
-- 采集器在免费榜和付费榜都成功并通过校验后才发布快照。
+- 采集器在免费榜和付费榜都成功并通过校验后才发布快照；每日工作流同时检查最近七天 AppWinners 档案，第三方数据不会覆盖已有 Apple 快照。
 
 ## 数据口径与来源
 
@@ -22,7 +22,7 @@ GameRank 是一个面向 Apple 中国区 App Store Games 分类的游戏榜单�
 
 每个快照的 provenance.free 与 provenance.paid 保存来源名称与请求 endpoint、storefront、平台、分类、榜单类型和 genre ID、采集时间与 Apple feed 更新时间、实际返回条目数，以及规范化榜单内容 SHA-256。
 
-第三方历史页面只用于交叉核验和寻找可追溯历史，不会在未验证完整榜单内容、日期和榜单口径时自动混入主历史文件。参见 docs/data-sources.md。
+第三方历史页面仅在日期、国家、iPhone 平台、Games 分类和榜单类型均匹配，且两份榜单通过校验后才作为 `third_party_archive` 导入。参见 docs/data-sources.md。
 
 ## 历史数据完整性
 
