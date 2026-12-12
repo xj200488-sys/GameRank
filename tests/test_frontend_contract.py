@@ -1,0 +1,33 @@
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).parents[1]
+
+
+class FrontendContractTests(unittest.TestCase):
+    def test_page_has_three_storefront_boards(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-board="us-ios"', html)
+        self.assertIn('data-board="us-android"', html)
+        self.assertIn('data-board="cn-ios"', html)
+
+    def test_page_javascript_parses(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is not installed")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+        self.assertTrue(scripts)
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as source:
+            source.write("\n".join(scripts))
+            source.flush()
+            result = subprocess.run([node, "--check", source.name], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
