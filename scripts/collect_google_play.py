@@ -41,6 +41,12 @@ def fetch_json(day):
 def normalize(payload, day):
     if not isinstance(payload, dict):
         raise ValueError("PastCharts response must be a JSON object")
+    if str(payload.get("store", "Google Play")).strip().lower() not in ("google play", "google-play"):
+        raise ValueError(f"Unexpected store: {payload.get('store')}")
+    if str(payload.get("chart", "free")).strip().lower() not in ("free", "top free", "top_free"):
+        raise ValueError(f"Unexpected chart type: {payload.get('chart')}")
+    if str(payload.get("category", "Games")).strip().lower() not in ("games", "game"):
+        raise ValueError(f"Unexpected category: {payload.get('category')}")
     apps = payload.get("apps")
     if not isinstance(apps, list):
         raise ValueError("PastCharts response is missing apps[]")
