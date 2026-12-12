@@ -7,7 +7,7 @@ GameRank is an independent, evidence-led dashboard for observing public iPhone g
 - United States (us)
 - China mainland (cn)
 
-It covers four comparable chart views: Games / Top Free and Games / Top Paid in each storefront. The product reports chart position, not downloads, revenue, active users, or market share.
+It covers four comparable chart views: Games / Top Free and Games / Top Paid in each storefront, each limited to the top 20 ranked games. The product reports chart position, not downloads, revenue, active users, or market share.
 
 ## Product principles
 
