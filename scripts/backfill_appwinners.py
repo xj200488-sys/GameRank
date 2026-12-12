@@ -90,7 +90,7 @@ def fetch_html(url):
 
 
 def clean_fallback_name(text):
-    text = re.sub(r"^\s*\d{1,3}\s*(?:(?:NEW|BACK)\b|(?:=|↑|↓)?\s*\d+)?\s*", "", text)
+    text = re.sub(r"^\s*\d{1,3}\s*(?:(?:NEW|BACK)|(?:=|↑|↓)?\s*\d+)?\s*", "", text)
     text = re.sub(r"\s*·\s*Games\b.*$", "", text)
     return text.strip(" ·|")
 
