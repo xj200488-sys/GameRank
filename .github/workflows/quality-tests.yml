@@ -1,0 +1,39 @@
+name: GameRank quality tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Wait for GitHub Pages to publish this commit
+        run: |
+          python - <<'PY'
+          import time, urllib.request
+          url = "https://xj200488-sys.github.io/GameRank/"
+          for attempt in range(24):
+              try:
+                  req = urllib.request.Request(url, headers={"Cache-Control":"no-cache"})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      page = r.read().decode("utf-8", "replace")
+                  if "今天玩什么？" in page and "changeMarkup" in page:
+                      print("Latest homepage is published.")
+                      break
+              except Exception as e:
+                  print(f"Waiting for Pages ({attempt+1}/24): {e}")
+              time.sleep(10)
+          else:
+              raise SystemExit("Latest GameRank homepage was not published in time")
+          PY
+      - name: Run data, source, and bounded load checks
+        run: python scripts/quality_test.py
