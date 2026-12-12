@@ -26,7 +26,7 @@ jobs:
                   req = urllib.request.Request(url, headers={"Cache-Control":"no-cache"})
                   with urllib.request.urlopen(req, timeout=15) as r:
                       page = r.read().decode("utf-8", "replace")
-                  if "今天玩什么？" in page and "changeMarkup" in page:
+                  if "GameRank" in page and "品类趋势" in page and "conic-gradient" in page:
                       print("Latest homepage is published.")
                       break
               except Exception as e:
