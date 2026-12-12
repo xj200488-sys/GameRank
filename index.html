@@ -176,7 +176,7 @@ function renderSource(snap){
  const archiveNote=src?.source_type==="pastcharts_monthly_archive"?"该历史日期来自 PastCharts 月度 CSV 归档；已按美国区 Games 免费榜 / 付费榜筛选，并保留来源标记。":src?.source_type==="pastcharts_daily_archive"?"该历史日期来自 PastCharts 每日归档；新采集日期由 Apple RSS 获取。":"当前日期来源为 Apple App Store RSS 公共榜单接口。";
  const digest=src?.sha256?src.sha256.slice(0,16)+"…":"当前快照未提供摘要";
  const feedTime=src?.feed_updated_at||"来源未提供更新时间";
- $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：'+esc(CFG[S.board].country)+' · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>数据接口：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看数据源 ↗</a><br>数据校验摘要 SHA-256：'+esc(digest)+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
+ $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：'+esc(CFG[S.board].country)+' · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>数据接口：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看数据源 ↗</a><br>数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
 }
 function render(){
  const snap=chosen(),cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
