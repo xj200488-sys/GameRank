@@ -39,3 +39,15 @@ App Store charts are relative storefront rankings. They do not reveal exact down
 ## Rights and attribution
 
 Before adding a new source or republishing historical records, review that provider's terms, attribution requirements, redistribution permissions, rate limits, and retention rules. Public accessibility alone is not proof of permission for commercial reuse. GameRank is independent and is not affiliated with Apple or PastCharts.
+
+
+## External historical archive verification
+
+AppWinners exposes daily iPhone Games Top Free and Top Paid archives for both US and China mainland. Its terms welcome screenshots and individual rank quotations with a link, but do not clearly grant permission to mirror full 100-row charts. GameRank therefore provides links to the original archives and does not bulk-import those records unless written permission is obtained.
+
+- [US Top Free archive](https://appwinners.eu/charts/ios/us/free/games/archive)
+- [US Top Paid archive](https://appwinners.eu/charts/ios/us/paid/games/archive)
+- [China Top Free archive](https://appwinners.eu/charts/ios/cn/free/games/archive)
+- [China Top Paid archive](https://appwinners.eu/charts/ios/cn/paid/games/archive)
+
+See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for the 2026-12-13 coverage audit.
