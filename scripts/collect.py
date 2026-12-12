@@ -148,31 +148,40 @@ def build_snapshot(country, now, free, free_source, paid, paid_source):
     }
 
 
+def collect_market(country, now):
+    # Keep free and paid charts for a market in one validated daily snapshot.
+    free, free_source = fetch_chart("free", country)
+    paid, paid_source = fetch_chart("paid", country)
+    snapshot = build_snapshot(country, now, free, free_source, paid, paid_source)
+
+    latest_path, history_path = market_paths(country)
+    history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
+    history.append(snapshot)
+    history.sort(key=lambda x: x.get("date", ""))
+    history = history[-HISTORY_DAYS:]
+    atomic_json(latest_path, snapshot)
+    atomic_json(history_path, history)
+    print(
+        f"Saved {country}: {len(snapshot['free'])} free + {len(snapshot['paid'])} paid "
+        f"games for {snapshot['date']}; {len(history)} dated snapshots retained. "
+        f"SHA256 free={snapshot['provenance']['free']['sha256']} "
+        f"paid={snapshot['provenance']['paid']['sha256']}",
+        flush=True,
+    )
+
+
 def main():
     now = datetime.now(TZ).isoformat(timespec="seconds")
-    collected = {}
-    # Fetch and validate all four feeds before publishing either market.
+    failures = []
+    # One market's temporary feed failure must not block the other market.
     for country in MARKETS:
-        free, free_source = fetch_chart("free", country)
-        paid, paid_source = fetch_chart("paid", country)
-        collected[country] = build_snapshot(country, now, free, free_source, paid, paid_source)
-
-    for country, snapshot in collected.items():
-        latest_path, history_path = market_paths(country)
-        history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
-        history.append(snapshot)
-        history.sort(key=lambda x: x.get("date", ""))
-        history = history[-HISTORY_DAYS:]
-        atomic_json(latest_path, snapshot)
-        atomic_json(history_path, history)
-        print(
-            f"Saved {country}: {len(snapshot['free'])} free + {len(snapshot['paid'])} paid "
-            f"games for {snapshot['date']}; {len(history)} dated snapshots retained. "
-            f"SHA256 free={snapshot['provenance']['free']['sha256']} "
-            f"paid={snapshot['provenance']['paid']['sha256']}",
-            flush=True,
-        )
-
+        try:
+            collect_market(country, now)
+        except Exception as exc:
+            failures.append(f"{country}: {exc}")
+            print(f"Market collection failed for {country}: {exc}", flush=True)
+    if failures:
+        raise RuntimeError("One or more markets failed: " + "; ".join(failures))
 
 if __name__ == "__main__":
     main()
