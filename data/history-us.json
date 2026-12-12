@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-11",
-    "updated_at": "2026-12-12T17:46:12Z",
+    "updated_at": "2026-12-12T18:08:25Z",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -813,7 +813,899 @@
         "category": "Games"
       }
     ],
-    "paid": [],
+    "paid": [
+      {
+        "id": "479516143",
+        "rank": 1,
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/id479516143",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "623592465",
+        "rank": 2,
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/id623592465",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1118115766",
+        "rank": 3,
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id1118115766",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "575154654",
+        "rank": 4,
+        "name": "Pou",
+        "artist": "Zakeh Limited",
+        "url": "https://apps.apple.com/us/app/id575154654",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "525818839",
+        "rank": 5,
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id525818839",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "625334537",
+        "rank": 6,
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/id625334537",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502453075",
+        "rank": 7,
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/id6502453075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1406710800",
+        "rank": 8,
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/id1406710800",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "763692274",
+        "rank": 9,
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id763692274",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477966166",
+        "rank": 10,
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1477966166",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "824305459",
+        "rank": 11,
+        "name": "Papa's Freezeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id824305459",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6833548041",
+        "rank": 12,
+        "name": "Zombies Aren't Real",
+        "artist": "Jordan O'Leary",
+        "url": "https://apps.apple.com/us/app/id6833548041",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1491530147",
+        "rank": 13,
+        "name": "Slay the Spire",
+        "artist": "Balor Games",
+        "url": "https://apps.apple.com/us/app/id1491530147",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1596736236",
+        "rank": 14,
+        "name": "Red's First Flight",
+        "artist": "Rovio Entertainment Oyj",
+        "url": "https://apps.apple.com/us/app/id1596736236",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6813841355",
+        "rank": 15,
+        "name": "Toastie: grilled cheese game",
+        "artist": "Tomasz Szykulski",
+        "url": "https://apps.apple.com/us/app/id6813841355",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1631859420",
+        "rank": 16,
+        "name": "After Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id1631859420",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "640364616",
+        "rank": 17,
+        "name": "Terraria",
+        "artist": "505 Games (US), Inc.",
+        "url": "https://apps.apple.com/us/app/id640364616",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6759664029",
+        "rank": 18,
+        "name": "Kingdom Rush 6: Genesis TD",
+        "artist": "Ironhide S.A.",
+        "url": "https://apps.apple.com/us/app/id6759664029",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6758328352",
+        "rank": 19,
+        "name": "Scritchy Scratchy",
+        "artist": "Funday Games ApS",
+        "url": "https://apps.apple.com/us/app/id6758328352",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752607219",
+        "rank": 20,
+        "name": "Warhammer Survivors",
+        "artist": "Auroch Digital Ltd",
+        "url": "https://apps.apple.com/us/app/id6752607219",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "912536422",
+        "rank": 21,
+        "name": "Five Nights at Freddy's",
+        "artist": "CLICKTEAM LLC USA",
+        "url": "https://apps.apple.com/us/app/id912536422",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "578448682",
+        "rank": 22,
+        "name": "Grand Theft Auto: Vice City",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id578448682",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1093131935",
+        "rank": 23,
+        "name": "Incredibox",
+        "artist": "So Far So Good",
+        "url": "https://apps.apple.com/us/app/id1093131935",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6801113954",
+        "rank": 24,
+        "name": "Booster Pack Heroes",
+        "artist": "Funday Games ApS",
+        "url": "https://apps.apple.com/us/app/id6801113954",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "563718995",
+        "rank": 25,
+        "name": "Bloons TD 5",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id563718995",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "891194610",
+        "rank": 26,
+        "name": "Earn to Die 2",
+        "artist": "Not Doppler",
+        "url": "https://apps.apple.com/us/app/id891194610",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6754894237",
+        "rank": 27,
+        "name": "CloverPit",
+        "artist": "Future Friends Games",
+        "url": "https://apps.apple.com/us/app/id6754894237",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "549105915",
+        "rank": 28,
+        "name": "True Skate",
+        "artist": "True Axis",
+        "url": "https://apps.apple.com/us/app/id549105915",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6788134172",
+        "rank": 29,
+        "name": "Poppy Playtime Chapter 5",
+        "artist": "Mob Entertainment, Inc",
+        "url": "https://apps.apple.com/us/app/id6788134172",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "611436052",
+        "rank": 30,
+        "name": "Star Wars™: KOTOR",
+        "artist": "Aspyr Media, Inc.",
+        "url": "https://apps.apple.com/us/app/id611436052",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1479608271",
+        "rank": 31,
+        "name": "Arcadia - Watch Games",
+        "artist": "Raffaele D'Amato",
+        "url": "https://apps.apple.com/us/app/id1479608271",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6763063611",
+        "rank": 32,
+        "name": "Bills Must Be Paid",
+        "artist": "Rike Games",
+        "url": "https://apps.apple.com/us/app/id6763063611",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "941143328",
+        "rank": 33,
+        "name": "Five Nights at Freddy's 2",
+        "artist": "CLICKTEAM LLC USA",
+        "url": "https://apps.apple.com/us/app/id941143328",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "449735650",
+        "rank": 34,
+        "name": "Where's My Water?",
+        "artist": "Disney",
+        "url": "https://apps.apple.com/us/app/id449735650",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6823290213",
+        "rank": 35,
+        "name": "CozyBarn",
+        "artist": "David Catuhe",
+        "url": "https://apps.apple.com/us/app/id6823290213",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6835259260",
+        "rank": 36,
+        "name": "Cushion Kings: Sprint Cars",
+        "artist": "matthew smith",
+        "url": "https://apps.apple.com/us/app/id6835259260",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6817019580",
+        "rank": 37,
+        "name": "Door Kickers 2",
+        "artist": "KILLHOUSE GAMES SRL",
+        "url": "https://apps.apple.com/us/app/id6817019580",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6747752407",
+        "rank": 38,
+        "name": "Gambonanza",
+        "artist": "Stray Fawn Studio",
+        "url": "https://apps.apple.com/us/app/id6747752407",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6748056918",
+        "rank": 39,
+        "name": "Farming Simulator 26 Mobile",
+        "artist": "GIANTS Software GmbH",
+        "url": "https://apps.apple.com/us/app/id6748056918",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1012298403",
+        "rank": 40,
+        "name": "Don't Starve: Pocket Edition",
+        "artist": "Klei",
+        "url": "https://apps.apple.com/us/app/id1012298403",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6762803589",
+        "rank": 41,
+        "name": "Slots & Daggers",
+        "artist": "Future Friends Games",
+        "url": "https://apps.apple.com/us/app/id6762803589",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "925494667",
+        "rank": 42,
+        "name": "Papa's Pizzeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id925494667",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1023146677",
+        "rank": 43,
+        "name": "Five Nights at Freddy's 4",
+        "artist": "CLICKTEAM LLC USA",
+        "url": "https://apps.apple.com/us/app/id1023146677",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "837860959",
+        "rank": 44,
+        "name": "Mini Metro",
+        "artist": "Dinosaur Polo Club",
+        "url": "https://apps.apple.com/us/app/id837860959",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1113736426",
+        "rank": 45,
+        "name": "RollerCoaster Tycoon® Classic",
+        "artist": "Atari",
+        "url": "https://apps.apple.com/us/app/id1113736426",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6834473200",
+        "rank": 46,
+        "name": "Hamburger Hill",
+        "artist": "Wesley William Moses",
+        "url": "https://apps.apple.com/us/app/id6834473200",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1504952058",
+        "rank": 47,
+        "name": "Papa's Sushiria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1504952058",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6463616555",
+        "rank": 48,
+        "name": "Ticket to Ride®",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id6463616555",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6547834967",
+        "rank": 49,
+        "name": "Animal Crossing: Pocket Camp C",
+        "artist": "Nintendo Co., Ltd.",
+        "url": "https://apps.apple.com/us/app/id6547834967",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6714479204",
+        "rank": 50,
+        "name": "Lowriders Comeback: Boulevard",
+        "artist": "Oleh Chernykh",
+        "url": "https://apps.apple.com/us/app/id6714479204",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1451873044",
+        "rank": 51,
+        "name": "Papa's Wingeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1451873044",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "454086751",
+        "rank": 52,
+        "name": "Flick Home Run !",
+        "artist": "infinity pocket",
+        "url": "https://apps.apple.com/us/app/id454086751",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6468845068",
+        "rank": 53,
+        "name": "GTA: San Andreas – Definitive",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id6468845068",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "935216956",
+        "rank": 54,
+        "name": "Papers, Please",
+        "artist": "3909",
+        "url": "https://apps.apple.com/us/app/id935216956",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1563121109",
+        "rank": 55,
+        "name": "Shattered Pixel Dungeon",
+        "artist": "Evan Debenham",
+        "url": "https://apps.apple.com/us/app/id1563121109",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6753077755",
+        "rank": 56,
+        "name": "How Many Dudes?",
+        "artist": "Butterscotch Shenanigans, Inc.",
+        "url": "https://apps.apple.com/us/app/id6753077755",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1439886655",
+        "rank": 57,
+        "name": "Cultist Simulator",
+        "artist": "Playdigious",
+        "url": "https://apps.apple.com/us/app/id1439886655",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1392608717",
+        "rank": 58,
+        "name": "Papa's Scooperia To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1392608717",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6790417429",
+        "rank": 59,
+        "name": "Cut the Rope Remastered",
+        "artist": "ZeptoLab UK Limited",
+        "url": "https://apps.apple.com/us/app/id6790417429",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "600626116",
+        "rank": 60,
+        "name": "Papa's Burgeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id600626116",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1609683141",
+        "rank": 61,
+        "name": "Dirt Trackin 3",
+        "artist": "BENNETT RACING SIMULATIONS, LLC",
+        "url": "https://apps.apple.com/us/app/id1609683141",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1438245901",
+        "rank": 62,
+        "name": "Papa's Pancakeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1438245901",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1261834568",
+        "rank": 63,
+        "name": "Shadow Fight 2 Special Edition",
+        "artist": "Nekki Limited",
+        "url": "https://apps.apple.com/us/app/id1261834568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6746390893",
+        "rank": 64,
+        "name": "Red Dead Redemption",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id6746390893",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "479662730",
+        "rank": 65,
+        "name": "Grand Theft Auto III",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id479662730",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "388857410",
+        "rank": 66,
+        "name": "Blackjack & Card Counting Pro",
+        "artist": "Dealer Bust Time LLC",
+        "url": "https://apps.apple.com/us/app/id388857410",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1642601792",
+        "rank": 67,
+        "name": "The Past Within",
+        "artist": "Rusty Lake",
+        "url": "https://apps.apple.com/us/app/id1642601792",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6783953753",
+        "rank": 68,
+        "name": "Batomon Showdown",
+        "artist": "EKA Games",
+        "url": "https://apps.apple.com/us/app/id6783953753",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "512142109",
+        "rank": 69,
+        "name": "Max Payne Mobile",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id512142109",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1551207253",
+        "rank": 70,
+        "name": "Papa's Mocharia To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1551207253",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1512751689",
+        "rank": 71,
+        "name": "The Game of Life 2",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1512751689",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1029932207",
+        "rank": 72,
+        "name": "Papa's Cupcakeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1029932207",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6755103808",
+        "rank": 73,
+        "name": "VoidLink - Extreme",
+        "artist": "伟敏 张",
+        "url": "https://apps.apple.com/us/app/id6755103808",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1444761746",
+        "rank": 74,
+        "name": "RFS - Real Flight Simulator",
+        "artist": "RORTOS SRL",
+        "url": "https://apps.apple.com/us/app/id1444761746",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1591627945",
+        "rank": 75,
+        "name": "Papa's Cluckeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1591627945",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "598581396",
+        "rank": 76,
+        "name": "Kingdom Rush Frontiers TD",
+        "artist": "Ironhide S.A.",
+        "url": "https://apps.apple.com/us/app/id598581396",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477229754",
+        "rank": 77,
+        "name": "Papa's Cheeseria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1477229754",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "335029050",
+        "rank": 78,
+        "name": "Catan Classic",
+        "artist": "USM",
+        "url": "https://apps.apple.com/us/app/id335029050",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1533979882",
+        "rank": 79,
+        "name": "Northgard",
+        "artist": "Playdigious",
+        "url": "https://apps.apple.com/us/app/id1533979882",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "728293409",
+        "rank": 80,
+        "name": "Monument Valley",
+        "artist": "ustwo games",
+        "url": "https://apps.apple.com/us/app/id728293409",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1610947489",
+        "rank": 81,
+        "name": "Poppy Playtime Chapter 1",
+        "artist": "Mob Entertainment, Inc",
+        "url": "https://apps.apple.com/us/app/id1610947489",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6826606004",
+        "rank": 82,
+        "name": "Pocket Midway",
+        "artist": "RDub Studios, LLC",
+        "url": "https://apps.apple.com/us/app/id6826606004",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6478639011",
+        "rank": 83,
+        "name": "Subnautica",
+        "artist": "Unknown Worlds",
+        "url": "https://apps.apple.com/us/app/id6478639011",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1668755109",
+        "rank": 84,
+        "name": "Brotato:Premium",
+        "artist": "Erabit Studios",
+        "url": "https://apps.apple.com/us/app/id1668755109",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1385258906",
+        "rank": 85,
+        "name": "Mindustry",
+        "artist": "Anton Kramskoi",
+        "url": "https://apps.apple.com/us/app/id1385258906",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6818708707",
+        "rank": 86,
+        "name": "Cursed Game Dev Simulator",
+        "artist": "Darius Immanuel Guerrero",
+        "url": "https://apps.apple.com/us/app/id6818708707",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1439262206",
+        "rank": 87,
+        "name": "Root Board Game",
+        "artist": "Dire Wolf Digital",
+        "url": "https://apps.apple.com/us/app/id1439262206",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "554937499",
+        "rank": 88,
+        "name": "Earn to Die",
+        "artist": "Not Doppler",
+        "url": "https://apps.apple.com/us/app/id554937499",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1491196899",
+        "rank": 89,
+        "name": "Papa's Bakeria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id1491196899",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6746919411",
+        "rank": 90,
+        "name": "Nubby's Number Factory",
+        "artist": "MogDogBlog Productions",
+        "url": "https://apps.apple.com/us/app/id6746919411",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1499849161",
+        "rank": 91,
+        "name": "Ultimate Custom Night",
+        "artist": "CLICKTEAM LLC USA",
+        "url": "https://apps.apple.com/us/app/id1499849161",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1461751938",
+        "rank": 92,
+        "name": "Purple Place - Classic Games",
+        "artist": "Semyon Popov",
+        "url": "https://apps.apple.com/us/app/id1461751938",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1069549814",
+        "rank": 93,
+        "name": "The Binding of Isaac: Rebirth",
+        "artist": "Nicalis, Inc.",
+        "url": "https://apps.apple.com/us/app/id1069549814",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6477835115",
+        "rank": 94,
+        "name": "Papa's Paleteria To Go!",
+        "artist": "Flipline Studios",
+        "url": "https://apps.apple.com/us/app/id6477835115",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6764310415",
+        "rank": 95,
+        "name": "Wobbly Life",
+        "artist": "CURVE DIGITAL PUBLISHING LIMITED",
+        "url": "https://apps.apple.com/us/app/id6764310415",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1389752090",
+        "rank": 96,
+        "name": "Dead Cells",
+        "artist": "Playdigious",
+        "url": "https://apps.apple.com/us/app/id1389752090",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1459520638",
+        "rank": 97,
+        "name": "Wingspan: The Board Game",
+        "artist": "Monster Couch",
+        "url": "https://apps.apple.com/us/app/id1459520638",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502953520",
+        "rank": 98,
+        "name": "Control Ultimate Edition",
+        "artist": "Remedy Entertainment PLC",
+        "url": "https://apps.apple.com/us/app/id6502953520",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "675049147",
+        "rank": 99,
+        "name": "SmallFish Chess for Stockfish",
+        "artist": "Ted Wong",
+        "url": "https://apps.apple.com/us/app/id675049147",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
     "provenance": {
       "free": {
         "provider": "PastCharts",
@@ -827,12 +1719,25 @@
         "entry_count": 100,
         "sha256": "441e3cc19d1c44164a48a5fbd69f71ed42c10cb5d1bfff07bf81f64fe8697926",
         "source_note": "Historical archive; PastCharts attribution required. Underlying Apple data remains subject to Apple's terms."
+      },
+      "paid": {
+        "provider": "PastCharts",
+        "source_type": "pastcharts_monthly_archive",
+        "endpoint": "https://pastcharts.com/data/charts/app-store/us/2026-12.csv.gz",
+        "storefront": "us",
+        "platform": "iOS",
+        "category": "Games",
+        "chart": "Top Paid",
+        "fetched_at": "2026-12-12T18:08:25Z",
+        "entry_count": 99,
+        "sha256": "8e8078921de76a05aa72afbcb9f4bea59bd24d39d433b55505cfa84b63c72853",
+        "source_note": "Historical monthly archive. Credit PastCharts with a link; underlying Apple rankings and app names remain subject to their owners' terms."
       }
     }
   },
   {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T02:02:32+08:00",
+    "updated_at": "2026-12-13T02:08:22+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -2449,8 +3354,8 @@
         "category": "Games",
         "chart": "Top Free",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T02:02:33+08:00",
-        "feed_updated_at": "2026-12-12T10:01:54-07:00",
+        "fetched_at": "2026-12-13T02:08:24+08:00",
+        "feed_updated_at": "2026-12-12T10:08:23-07:00",
         "entry_count": 100,
         "sha256": "7d33e3db78fe5091f68c22196d958882b2465d380ca1e9a1d59840fea18cb100"
       },
@@ -2464,8 +3369,8 @@
         "category": "Games",
         "chart": "Top Paid",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T02:02:33+08:00",
-        "feed_updated_at": "2026-12-12T10:01:54-07:00",
+        "fetched_at": "2026-12-13T02:08:25+08:00",
+        "feed_updated_at": "2026-12-12T10:08:24-07:00",
         "entry_count": 99,
         "sha256": "b34d2e9eda36c4b7e0547153450aab11ebcccbae41a7e53f048e516f957ff00a"
       }
