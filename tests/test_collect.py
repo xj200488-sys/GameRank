@@ -21,9 +21,13 @@ class ChartValidationTests(unittest.TestCase):
             collector.validate_chart(self.valid()[:9], "free")
 
     def test_rejects_more_than_twenty(self):
-        rows = self.valid() * 3
+        rows = [{"id": str(i), "name": f"Game {i}", "url": f"https://apps.apple.com/app/id{i}"} for i in range(30)]
         with self.assertRaises(ValueError):
             collector.validate_chart(rows, "paid")
+
+    def test_accepts_exactly_twenty_games(self):
+        rows = [{"id": str(i), "name": f"Game {i}", "url": f"https://apps.apple.com/app/id{i}"} for i in range(20)]
+        collector.validate_chart(rows, "free")
 
     def test_rejects_duplicate_ids(self):
         rows = self.valid()
