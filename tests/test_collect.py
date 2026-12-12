@@ -42,9 +42,22 @@ class ChartValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector.validate_chart(rows, "free")
 
-    def test_chart_url_is_explicit_china_games_feed(self):
-        self.assertIn("/cn/rss/topfreeapplications/limit=100/genre=6014/json", collector.chart_url("free"))
-        self.assertIn("/cn/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid"))
+    def test_chart_urls_are_explicit_games_feeds(self):
+        self.assertIn("/cn/rss/topfreeapplications/limit=100/genre=6014/json", collector.chart_url("free", "cn"))
+        self.assertIn("/cn/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid", "cn"))
+        self.assertIn("/us/rss/topfreeapplications/limit=100/genre=6014/json", collector.chart_url("free", "us"))
+        self.assertIn("/us/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid", "us"))
+
+    def test_separate_market_history_paths(self):
+        self.assertEqual(collector.market_paths("cn")[1].name, "history.json")
+        self.assertEqual(collector.market_paths("us")[1].name, "history-us.json")
+
+    def test_snapshot_records_market_provenance(self):
+        source = {"provider": collector.PROVIDER, "storefront": "us"}
+        snap = collector.build_snapshot("us", "2026-12-13T21:00:00+08:00", self.valid(), source, self.valid(), source)
+        self.assertEqual(snap["market"]["storefront"], "us")
+        self.assertEqual(snap["market"]["category"], "Games")
+        self.assertEqual(snap["provenance"]["free"]["storefront"], "us")
 
     def test_history_loader_keeps_legacy_snapshots(self):
         self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
