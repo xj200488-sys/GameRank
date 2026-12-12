@@ -49,6 +49,7 @@ jobs:
             echo "No chart data changes."
           else
             git commit -m "chore(data): update daily App Store game charts"
+            git pull --rebase origin main
             git push
           fi
       - name: Report historical backfill status
