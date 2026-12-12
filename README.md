@@ -1,36 +1,55 @@
-# GameRank 6.0 — Steam + Roblox
+# GameRank — Mobile Game Chart Intelligence
 
-GameRank 已升级为双平台游戏热度观察站，聚焦 Steam PC 游戏与 Roblox 热门体验。两类榜单分别展示，不混算跨平台市场份额。
+GameRank tracks public free-game charts across three storefronts:
 
-## 平台与指标
+1. United States — Apple App Store, Games / Top Free
+2. United States — Google Play, Games / Top Free
+3. China mainland — Apple App Store, Games / Top Free
 
-### Steam
-- 数据源：Steam 官方 Web API ISteamChartsService/GetMostPlayedGames。
-- 展示 Steam 官方 Most Played 排名；当前在线人数只在数据源明确返回时记录，不使用估算值。
-- 游戏名称、开发者、封面和商店链接由 Steam Store 公共应用详情补充。
-- Steam 当前榜单不提供任意日期的官方逐小时玩家数回溯接口；榜单 `last_week_rank` 可用于周排名对照，但不是七日玩家人数历史。GameRank 从首次成功采集起建立自己的逐日玩家数历史。
+## What the project measures
 
-### Roblox
-- 数据源：DevStack 公共 Roblox 榜单 API /api/lists/top-playing-now。
-- 七日趋势：逐款读取 DevStack `/api/game/{universeId}/history?range=7d` 小时历史；遵守约每秒 1 次请求的 fair-use 指引。只展示接口实际返回的样本，历史不足的游戏不会补值。小时点不等同于 DAU。
-- 指标：当前正在游玩人数（concurrent players），不是日活、访问量或收入。
-- 这是第三方数据服务，不是 Roblox 官方认证榜单；页面和数据文件保留服务商署名与来源信息。接口可用性、字段和排序口径可能变化。
+- Storefront chart position (rank), not downloads, active players, revenue, or market share.
+- Daily snapshots and day-over-day rank movement where a previous real snapshot exists.
+- Cross-store comparison for same-named games in the US. Matching is heuristic and may miss region-specific titles or naming variants.
+- Seven-day coverage is reported only when seven actual dated snapshots exist. Missing dates are not interpolated, backfilled from today's ranking, or represented as zero.
 
-## 历史与自动更新
-- data/latest-steam.json / data/history-steam.json：Steam 最新快照与历史。
-- data/latest-roblox.json / data/history-roblox.json：Roblox 最新快照与历史。
-- 每日 UTC 13:00（北京时间 21:00）由 GitHub Actions 自动采集，也支持手动触发。
-- 每个平台保留最近 90 个真实采集日期；同一天重跑会替换当天快照。
-- 每份榜单记录来源、接口、采集时间、条目数和 SHA-256。Roblox 最新数据另含逐款 `history_7d`，每日归档不重复存储小时序列，以控制仓库体积。
-- 历史不补零、不插值、不伪造；满七个真实日期后才具备七日历史覆盖。
+## Data sources
 
-## 指标边界
-Steam 与 Roblox 的玩家统计定义和平台范围不同，不可直接相加或解释为全球玩家市场份额。榜位变化只表示榜单位置变化，不等同于新增玩家、下载量、收入或用户留存。
+### Apple App Store (US and China mainland)
+- Apple public RSS Games feeds, Top Free, limit 100, genre 6014.
+- Collector: \`scripts/collect.py\`.
+- Current and history files: \`data/latest-us.json\`, \`data/history-us.json\`, \`data/latest.json\`, \`data/history.json\`.
+- These snapshots are first-party public feed observations; availability and reuse remain subject to Apple's applicable terms.
 
-## 本地测试
-```bash
+### Google Play (United States)
+- PastCharts daily archive, Google Play / US / Top Free / Games.
+- Collector: \`scripts/collect_google_play.py\`.
+- Current and history files: \`data/latest-google-play-us.json\`, \`data/history-google-play-us.json\`.
+- PastCharts documents free daily JSON/CSV downloads and asks reusers to credit PastCharts with a link. Its permission covers its own collection/organization; Google Play rankings and app metadata remain subject to Google's terms and their owners' rights. This project credits PastCharts and does not claim affiliation with Google.
+
+## Automation
+
+GitHub Actions workflow: \`.github/workflows/gamerank-daily.yml\`.
+- Scheduled daily at 15:30 UTC; can also be started manually.
+- Apple RSS snapshots are collected for US and China.
+- Google Play collector imports the latest seven completed UTC archive dates available from PastCharts and keeps up to 90 real dates.
+- A missing or invalid source day is skipped and never replaced with a fabricated record. The workflow reports Google Play import failures after committing any successful Apple snapshots.
+
+## Local validation
+
+\`\`\`bash
 python -m unittest discover -s tests -v
-python scripts/collect_platforms.py
-```
+python scripts/collect.py
+python scripts/collect_google_play.py
+\`\`\`
 
-网站：https://xj200488-sys.github.io/GameRank/
+## Website
+
+https://xj200488-sys.github.io/GameRank/
+
+## Important limitations
+
+- Google Play has no official public Top Charts API. Historical Google Play snapshots are provided by PastCharts, not Google.
+- China mainland Google Play is not included; the China board is Apple App Store only.
+- Historical coverage differs by source. The UI shows the actual dates available and does not imply a full week when fewer than seven snapshots exist.
+- A rank is a relative position within a specific store, country, category, chart type, and date. Ranks across stores are not directly equivalent measures of demand.
