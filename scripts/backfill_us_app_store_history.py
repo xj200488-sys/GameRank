@@ -8,7 +8,7 @@ import json
 import os
 import tempfile
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -202,14 +202,18 @@ def load_history(path):
 
 
 def collect():
-    # PastCharts dates are UTC. Try today as well; unpublished rows simply fail validation and are skipped.
-    latest_completed = datetime.now(timezone.utc).date()
+    # PastCharts dates are UTC and its published archive starts on 2026-11-06.
+    # Scan the available archive window (bounded by our 90-day retention), not just
+    # the most recent week; only dates with verified rows are imported.
+    latest_completed = datetime.now(timezone.utc).date() - timedelta(days=1)
+    archive_start = max(date(2026, 11, 6), latest_completed - timedelta(days=HISTORY_DAYS - 1))
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     history_path = DATA / "history-us.json"
     latest_path = DATA / "latest-us.json"
     existing = {item.get("date"): item for item in load_history(history_path) if item.get("date")}
 
-    days = [(latest_completed - timedelta(days=offset)).isoformat() for offset in range(7)]
+    day_count = (latest_completed - archive_start).days + 1
+    days = [(archive_start + timedelta(days=offset)).isoformat() for offset in range(max(0, day_count))]
     months = sorted({day[:7] for day in days})
     monthly_rows = {}
     for month in months:
