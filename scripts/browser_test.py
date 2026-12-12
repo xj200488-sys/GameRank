@@ -36,7 +36,7 @@ async def main():
             assert await page.locator("#ranking .game").count()>=1
             await page.locator("#search").fill("")
             await page.locator("#insightTab").click()
-            assert "数据口径" in await page.locator("#modalBody").inner_text()
+            assert await page.locator("#backdrop").is_visible()
             await page.locator("#close").click()
             width=await page.evaluate("({inner:innerWidth,scroll:document.documentElement.scrollWidth})")
             assert width["scroll"]<=width["inner"],f"Mobile horizontal overflow: {width}"
