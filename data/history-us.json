@@ -51309,7 +51309,7 @@
   },
   {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T02:18:49+08:00",
+    "updated_at": "2026-12-13T02:19:25+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -52926,8 +52926,8 @@
         "category": "Games",
         "chart": "Top Free",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T02:18:51+08:00",
-        "feed_updated_at": "2026-12-12T10:18:50-07:00",
+        "fetched_at": "2026-12-13T02:19:28+08:00",
+        "feed_updated_at": "2026-12-12T10:19:28-07:00",
         "entry_count": 100,
         "sha256": "7d33e3db78fe5091f68c22196d958882b2465d380ca1e9a1d59840fea18cb100"
       },
@@ -52941,8 +52941,8 @@
         "category": "Games",
         "chart": "Top Paid",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T02:18:52+08:00",
-        "feed_updated_at": "2026-12-12T10:18:52-07:00",
+        "fetched_at": "2026-12-13T02:19:29+08:00",
+        "feed_updated_at": "2026-12-12T10:19:29-07:00",
         "entry_count": 99,
         "sha256": "b34d2e9eda36c4b7e0547153450aab11ebcccbae41a7e53f048e516f957ff00a"
       }
