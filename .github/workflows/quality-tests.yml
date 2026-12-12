@@ -17,5 +17,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/quality_test.py
-      - name: Run responsive homepage smoke test
+      - name: Install Chromium browser tests
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run responsive platform interaction tests
         run: python scripts/browser_test.py
