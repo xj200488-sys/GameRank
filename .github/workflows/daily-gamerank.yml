@@ -7,7 +7,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/backfill_appwinners.py"
       - ".github/workflows/daily-gamerank.yml"
 
 concurrency:
@@ -20,7 +19,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,8 +31,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Collect Apple China Games charts
         run: python scripts/collect.py
-      - name: Backfill verifiable AppWinners daily archives
-        run: python scripts/backfill_appwinners.py
       - name: Validate provenance and saved snapshots
         run: |
           python - <<'PY'
@@ -56,12 +53,6 @@ jobs:
           assert dates == sorted(set(dates))
           assert history[-1]["date"] == latest["date"]
           assert len(history) <= 90
-          for item in history:
-              if item.get("snapshot_source_type") == "third_party_archive":
-                  assert item["provenance"]["free"]["source_type"] == "third_party_archive"
-                  assert item["provenance"]["paid"]["source_type"] == "third_party_archive"
-                  assert 10 <= len(item["free"]) <= 100
-                  assert 10 <= len(item["paid"]) <= 100
           print("Verified:", latest["date"], "free", len(latest["free"]), "paid", len(latest["paid"]), "snapshots", len(history))
           PY
       - name: Commit updated rankings
@@ -70,6 +61,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/latest.json data/history.json
           if ! git diff --cached --quiet; then
-            git commit -m "Archive verified Apple and third-party chart snapshots"
+            git commit -m "Archive verified Apple China Games charts"
+            git pull --rebase origin main
             git push
           fi
