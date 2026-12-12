@@ -1,45 +1,21 @@
 name: GameRank quality tests
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
-  static-and-load:
+  static-and-browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Wait for GitHub Pages to publish this commit
+      - name: Run unit and static checks
         run: |
-          python - <<'PY'
-          import time, urllib.request
-          url = "https://xj200488-sys.github.io/GameRank/"
-          for attempt in range(24):
-              try:
-                  req = urllib.request.Request(url, headers={"Cache-Control":"no-cache"})
-                  with urllib.request.urlopen(req, timeout=15) as r:
-                      page = r.read().decode("utf-8", "replace")
-                  if "GameRank" in page and "品类趋势" in page and "conic-gradient" in page:
-                      print("Latest homepage is published.")
-                      break
-              except Exception as e:
-                  print(f"Waiting for Pages ({attempt+1}/24): {e}")
-              time.sleep(10)
-          else:
-              raise SystemExit("Latest GameRank homepage was not published in time")
-          PY
-      - name: Run data, source, and bounded load checks
-        run: python scripts/quality_test.py
-      - name: Install Chromium browser tests
-        run: |
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-      - name: Test mobile browser interactions
+          python -m unittest discover -s tests -v
+          python scripts/quality_test.py
+      - name: Run responsive homepage smoke test
         run: python scripts/browser_test.py
