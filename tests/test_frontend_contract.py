@@ -26,6 +26,8 @@ class FrontendContractTests(unittest.TestCase):
             'id="refreshData"',
             "历史排名趋势",
             "SHA-256",
+            "PastCharts 月度 CSV 归档",
+            "来源说明",
             "daydot",
         ):
             self.assertIn(feature, html)
