@@ -3,11 +3,11 @@ name: GameRank daily App Store charts
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "data/**"
+    paths:
+      - "scripts/collect.py"
+      - "scripts/backfill_us_app_store_history.py"
+      - ".github/workflows/gamerank-daily.yml"
   workflow_dispatch:
-  pull_request:
-    branches: [main]
   schedule:
     - cron: "30 15 * * *"
 
