@@ -7,7 +7,7 @@
 | United States (us) | iPhone / iOS | Games (genre 6014) | Top Free, Top Paid | Apple App Store RSS |
 | China mainland (cn) | iPhone / iOS | Games (genre 6014) | Top Free, Top Paid | Apple App Store RSS |
 
-The collector requests up to 100 entries per chart. The feed may return fewer than 100; the actual count is retained and shown rather than padded.
+The collector requests up to 20 entries per chart. The feed may return fewer than 100; the actual count is retained and shown rather than padded.
 
 ## Historical archive
 
