@@ -46,7 +46,8 @@ async def main():
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
             assert await page.locator("#metrics .metric").count() == 4
             assert await page.locator("#date option").count() >= 1
-            assert await page.locator("#ranking .game").count() == 30
+            assert await page.locator("#ranking .game").count() == 20
+            assert await page.locator("#more").count() == 0
 
             await page.locator("#ranking .game").first.click()
             await page.locator("#ranking .detail").wait_for(timeout=3000)
