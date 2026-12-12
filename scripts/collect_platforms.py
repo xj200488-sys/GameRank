@@ -4,7 +4,8 @@ import hashlib,json,os,tempfile,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone
 from pathlib import Path
-from urllib.request import Request,urlopen\nfrom urllib.error import HTTPError,URLError
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError,URLError
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"data";HISTORY_DAYS=90
 UA="GameRank/6.0 (+https://github.com/xj200488-sys/GameRank)"
 
@@ -27,7 +28,8 @@ def sha(items):
 def atomic_json(path,value):
     path.parent.mkdir(parents=True,exist_ok=True);fd,tmp=tempfile.mkstemp(prefix=path.name,dir=path.parent)
     try:
-        with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write("\n")
+        with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write("
+")
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
