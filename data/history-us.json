@@ -1,7 +1,838 @@
 [
   {
+    "date": "2026-12-11",
+    "updated_at": "2026-12-12T17:46:12Z",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/id6831317859",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6829605223",
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/id6829605223",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "329218549",
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/id329218549",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752672568",
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6752672568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6499209744",
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6499209744",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761760135",
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761760135",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6812166638",
+        "name": "Sort Streak: Color Puzzle",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6812166638",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744975195",
+        "name": "Sled Surfers",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6744975195",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6468921495",
+        "name": "Vita Mahjong",
+        "artist": "Vita Studio",
+        "url": "https://apps.apple.com/us/app/id6468921495",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "431946152",
+        "name": "Roblox",
+        "artist": "Roblox Corporation",
+        "url": "https://apps.apple.com/us/app/id431946152",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6746743297",
+        "name": "Bus Fever Party!",
+        "artist": "Lumi Games",
+        "url": "https://apps.apple.com/us/app/id6746743297",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6740699102",
+        "name": "Hole It 3D",
+        "artist": "SUPERSONIC STUDIOS LTD",
+        "url": "https://apps.apple.com/us/app/id6740699102",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1617391485",
+        "name": "Block Blast！",
+        "artist": "Hungry Studio",
+        "url": "https://apps.apple.com/us/app/id1617391485",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6783815362",
+        "name": "Word Tiles - Relaxing Puzzle",
+        "artist": "Agave Games",
+        "url": "https://apps.apple.com/us/app/id6783815362",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6483539426",
+        "name": "Fortnite",
+        "artist": "Epic Games Inc.",
+        "url": "https://apps.apple.com/us/app/id6483539426",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6760530627",
+        "name": "Mahjong Clash: Win Real Cash",
+        "artist": "Aviagames Inc.",
+        "url": "https://apps.apple.com/us/app/id6760530627",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6755183085",
+        "name": "Yarn Loop: Knit Puzzle",
+        "artist": "Combo Games",
+        "url": "https://apps.apple.com/us/app/id6755183085",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6755425214",
+        "name": "Pocket Sort: Coin Merge Puzzle",
+        "artist": "SayGames LTD",
+        "url": "https://apps.apple.com/us/app/id6755425214",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6747492600",
+        "name": "Mahjong Blast",
+        "artist": "Nebula Studio",
+        "url": "https://apps.apple.com/us/app/id6747492600",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "638689075",
+        "name": "Township",
+        "artist": "Playrix",
+        "url": "https://apps.apple.com/us/app/id638689075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6818054527",
+        "name": "Slice Away! - Physics Puzzle",
+        "artist": "Pickcel Games",
+        "url": "https://apps.apple.com/us/app/id6818054527",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6759763476",
+        "name": "Bus Traffic Fever!",
+        "artist": "GOODROID,Inc.",
+        "url": "https://apps.apple.com/us/app/id6759763476",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6747033069",
+        "name": "Shoot & Hide",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6747033069",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1621328561",
+        "name": "MONOPOLY GO!",
+        "artist": "Scopely, Inc.",
+        "url": "https://apps.apple.com/us/app/id1621328561",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1623318294",
+        "name": "Gossip Harbor®: Merge & Story",
+        "artist": "Microfun Limited",
+        "url": "https://apps.apple.com/us/app/id1623318294",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6825053673",
+        "name": "Coin Bounce!",
+        "artist": "Mobsmile Games",
+        "url": "https://apps.apple.com/us/app/id6825053673",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6786206777",
+        "name": "Cube Smash - Puzzle Game",
+        "artist": "Combo Games",
+        "url": "https://apps.apple.com/us/app/id6786206777",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6758326278",
+        "name": "Amaze GO!™",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6758326278",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6608975929",
+        "name": "Woodoku Blast: Block Puzzle",
+        "artist": "Tripledot Studios",
+        "url": "https://apps.apple.com/us/app/id6608975929",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6760377931",
+        "name": "Mahjong Rumble: Win Real Cash",
+        "artist": "Aviagames Inc.",
+        "url": "https://apps.apple.com/us/app/id6760377931",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1443446174",
+        "name": "Magic Tiles 3™: Piano Game",
+        "artist": "Amanotes Pte. Ltd.",
+        "url": "https://apps.apple.com/us/app/id1443446174",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1423046460",
+        "name": "Paper.io 2",
+        "artist": "Voodoo",
+        "url": "https://apps.apple.com/us/app/id1423046460",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6833767677",
+        "name": "Happy Tidy Room!",
+        "artist": "Superboost Soft Limited",
+        "url": "https://apps.apple.com/us/app/id6833767677",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6820968108",
+        "name": "Hexa Word!",
+        "artist": "Agave Plus",
+        "url": "https://apps.apple.com/us/app/id6820968108",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761419783",
+        "name": "Word Jam - Screw Puzzle",
+        "artist": "Zego Global Pte Ltd",
+        "url": "https://apps.apple.com/us/app/id6761419783",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6780195090",
+        "name": "82-0.com",
+        "artist": "Vaulty Studios Inc.",
+        "url": "https://apps.apple.com/us/app/id6780195090",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761757565",
+        "name": "Colorever: Gem Art Puzzle",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761757565",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "512939461",
+        "name": "Subway Surfers",
+        "artist": "Sybo Games ApS",
+        "url": "https://apps.apple.com/us/app/id512939461",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6767834940",
+        "name": "Top Lords",
+        "artist": "GAME SPARK PTE. LTD.",
+        "url": "https://apps.apple.com/us/app/id6767834940",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6746437378",
+        "name": "Tang Luck: Casino Slots",
+        "artist": "SpinShift Limited",
+        "url": "https://apps.apple.com/us/app/id6746437378",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6443575749",
+        "name": "Whiteout Survival",
+        "artist": "Century Games Pte. Ltd.",
+        "url": "https://apps.apple.com/us/app/id6443575749",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6802597830",
+        "name": "Amochiroom Puzzle - Room Sort",
+        "artist": "红霞 李",
+        "url": "https://apps.apple.com/us/app/id6802597830",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6748950306",
+        "name": "Solitaire Associations Journey",
+        "artist": "Hitapps Games LTD",
+        "url": "https://apps.apple.com/us/app/id6748950306",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6755495631",
+        "name": "Packz",
+        "artist": "Packz",
+        "url": "https://apps.apple.com/us/app/id6755495631",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6801607933",
+        "name": "Idle Missile - Evolve Game",
+        "artist": "Voodoo",
+        "url": "https://apps.apple.com/us/app/id6801607933",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1606549505",
+        "name": "Royal Kingdom",
+        "artist": "Dream Games",
+        "url": "https://apps.apple.com/us/app/id1606549505",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6446197181",
+        "name": "Glow Fashion Idol",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6446197181",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1287282214",
+        "name": "Call of Duty®: Mobile",
+        "artist": "Activision Publishing, Inc.",
+        "url": "https://apps.apple.com/us/app/id1287282214",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6793924927",
+        "name": "Rotate Rings",
+        "artist": "Nebula Studio",
+        "url": "https://apps.apple.com/us/app/id6793924927",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6758662578",
+        "name": "Find The Cat 2 - Spot It!",
+        "artist": "Agave Games",
+        "url": "https://apps.apple.com/us/app/id6758662578",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6748084174",
+        "name": "Smash Fest!",
+        "artist": "Flow Games Bilisim Yazilim ve Pazarlama Anonim Sirketi",
+        "url": "https://apps.apple.com/us/app/id6748084174",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6779167923",
+        "name": "Colony Flow!",
+        "artist": "ABI GLOBAL LTD.",
+        "url": "https://apps.apple.com/us/app/id6779167923",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6471045672",
+        "name": "Tasty Travels: Merge Game",
+        "artist": "Century Games Pte. Ltd.",
+        "url": "https://apps.apple.com/us/app/id6471045672",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "543186831",
+        "name": "8 Ball Pool™",
+        "artist": "Miniclip.com",
+        "url": "https://apps.apple.com/us/app/id543186831",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6776621908",
+        "name": "Petit Planet",
+        "artist": "COGNOSPHERE PTE. LTD.",
+        "url": "https://apps.apple.com/us/app/id6776621908",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1608987929",
+        "name": "Triumph Arcade",
+        "artist": "Triumph Arcade",
+        "url": "https://apps.apple.com/us/app/id1608987929",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6756482832",
+        "name": "Brain Puzzle 3: Crazy Mind",
+        "artist": "SmallStep Dev Team",
+        "url": "https://apps.apple.com/us/app/id6756482832",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6757154335",
+        "name": "Cube Land Puzzle Game",
+        "artist": "Rotatelab",
+        "url": "https://apps.apple.com/us/app/id6757154335",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6780891673",
+        "name": "Royal Smash! - Physics Puzzle",
+        "artist": "Cypher Games",
+        "url": "https://apps.apple.com/us/app/id6780891673",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6755455500",
+        "name": "Hollywood Merge",
+        "artist": "VoyagerOne",
+        "url": "https://apps.apple.com/us/app/id6755455500",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1446254576",
+        "name": "Solitaire Cash: Win Real Money",
+        "artist": "Papaya Gaming",
+        "url": "https://apps.apple.com/us/app/id1446254576",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6756058501",
+        "name": "Jelly Busters: Puzzle Game",
+        "artist": "Moon Active",
+        "url": "https://apps.apple.com/us/app/id6756058501",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6742809194",
+        "name": "Warline: Sniper Squad",
+        "artist": "Powerfantasy",
+        "url": "https://apps.apple.com/us/app/id6742809194",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "307569751",
+        "name": "NYT Games: Wordle & Crossword",
+        "artist": "The New York Times Company",
+        "url": "https://apps.apple.com/us/app/id307569751",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "553834731",
+        "name": "Candy Crush Saga",
+        "artist": "King",
+        "url": "https://apps.apple.com/us/app/id553834731",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6745761596",
+        "name": "Coin Master - Board Adventure",
+        "artist": "Moon Active",
+        "url": "https://apps.apple.com/us/app/id6745761596",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1193508329",
+        "name": "Sudoku.com - Number Games",
+        "artist": "Easybrain Ltd",
+        "url": "https://apps.apple.com/us/app/id1193508329",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1521236603",
+        "name": "Travel Town - Merge Adventure",
+        "artist": "Moon Active",
+        "url": "https://apps.apple.com/us/app/id1521236603",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1602508478",
+        "name": "Word Search Explorer®",
+        "artist": "PlaySimple Games Pte Ltd",
+        "url": "https://apps.apple.com/us/app/id1602508478",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6766297786",
+        "name": "Merge Bubbles - Word Game",
+        "artist": "Cheer Games",
+        "url": "https://apps.apple.com/us/app/id6766297786",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6450413462",
+        "name": "CrownCoins Casino",
+        "artist": "Sunflower",
+        "url": "https://apps.apple.com/us/app/id6450413462",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6450834358",
+        "name": "Sunday City: Life Simulator",
+        "artist": "Kefir",
+        "url": "https://apps.apple.com/us/app/id6450834358",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1562817072",
+        "name": "Mob Control",
+        "artist": "Voodoo",
+        "url": "https://apps.apple.com/us/app/id1562817072",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6802383216",
+        "name": "Parking Loop",
+        "artist": "Loop Games Oyun Teknolojileri Anonim Sirketi",
+        "url": "https://apps.apple.com/us/app/id6802383216",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6743368869",
+        "name": "Draft Showdown",
+        "artist": "Voodoo",
+        "url": "https://apps.apple.com/us/app/id6743368869",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6812733413",
+        "name": "Last Combat: Z Shooter",
+        "artist": "PIXEL KING PTE. LTD.",
+        "url": "https://apps.apple.com/us/app/id6812733413",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6762268182",
+        "name": "Z Route: Redemption",
+        "artist": "BUILDING-BLOCKS NETWORK TECHNOLOGY CO.,LIMITED",
+        "url": "https://apps.apple.com/us/app/id6762268182",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6739554056",
+        "name": "Kingshot",
+        "artist": "Century Games Pte. Ltd.",
+        "url": "https://apps.apple.com/us/app/id6739554056",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6751056652",
+        "name": "Pixel Flow!",
+        "artist": "Loom Games Oyun Yazilim ve Pazarlama Anonim Sirketi",
+        "url": "https://apps.apple.com/us/app/id6751056652",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744304405",
+        "name": "Cider Casino - Real Money",
+        "artist": "Mystic Mirror Studio Limited",
+        "url": "https://apps.apple.com/us/app/id6744304405",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6748397500",
+        "name": "Arrows – Puzzle Escape",
+        "artist": "Lessmore GmbH",
+        "url": "https://apps.apple.com/us/app/id6748397500",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "406889139",
+        "name": "Coin Master",
+        "artist": "Moon Active",
+        "url": "https://apps.apple.com/us/app/id406889139",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6807326174",
+        "name": "Sandy Bus: Masterpiece",
+        "artist": "Hyper Surfer Games",
+        "url": "https://apps.apple.com/us/app/id6807326174",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1506229470",
+        "name": "FanDuel Casino - Real Money",
+        "artist": "FanDuel, Inc.",
+        "url": "https://apps.apple.com/us/app/id1506229470",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6754059516",
+        "name": "Bus Crowd - Traffic Jam",
+        "artist": "Hyper Surfer Games",
+        "url": "https://apps.apple.com/us/app/id6754059516",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6757140488",
+        "name": "Sand Blocks: Drop Puzzle",
+        "artist": "Rollic Games",
+        "url": "https://apps.apple.com/us/app/id6757140488",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1366478176",
+        "name": "Meta Horizon",
+        "artist": "Meta Platforms, Inc.",
+        "url": "https://apps.apple.com/us/app/id1366478176",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6767091927",
+        "name": "Jigsaw Drop: Solitaire Puzzle",
+        "artist": "Runyou Game",
+        "url": "https://apps.apple.com/us/app/id6767091927",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1545567989",
+        "name": "Number Match - Numbers Game",
+        "artist": "Easybrain Ltd",
+        "url": "https://apps.apple.com/us/app/id1545567989",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6815260519",
+        "name": "Ludo Go! - Dice Board Games",
+        "artist": "Easybrain Ltd",
+        "url": "https://apps.apple.com/us/app/id6815260519",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6768564100",
+        "name": "Bruno Reels Casino",
+        "artist": "EverPrime Futures Inc.",
+        "url": "https://apps.apple.com/us/app/id6768564100",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6449094229",
+        "name": "Match Factory!",
+        "artist": "Peak Games",
+        "url": "https://apps.apple.com/us/app/id6449094229",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6824124102",
+        "name": "Street League Football",
+        "artist": "Hues House LLC",
+        "url": "https://apps.apple.com/us/app/id6824124102",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1351168404",
+        "name": "Among Us!",
+        "artist": "InnerSloth LLC",
+        "url": "https://apps.apple.com/us/app/id1351168404",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6473058122",
+        "name": "Charades Guess Game · Guessly",
+        "artist": "smak apps",
+        "url": "https://apps.apple.com/us/app/id6473058122",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752886832",
+        "name": "Hotel Legacy: Merge Game",
+        "artist": "Century Games Innovation Pte. Ltd.",
+        "url": "https://apps.apple.com/us/app/id6752886832",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1475514684",
+        "name": "Bubble Cash",
+        "artist": "Papaya Gaming",
+        "url": "https://apps.apple.com/us/app/id1475514684",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6760325543",
+        "name": "CubeAway - 3DPuzzle",
+        "artist": "GOODROID,Inc.",
+        "url": "https://apps.apple.com/us/app/id6760325543",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6768253096",
+        "name": "Pullz: TCG Pack Opening",
+        "artist": "Delta Two Inc",
+        "url": "https://apps.apple.com/us/app/id6768253096",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761896313",
+        "name": "Victory Blast Casino",
+        "artist": "Luma Field Inc",
+        "url": "https://apps.apple.com/us/app/id6761896313",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
+    "paid": [],
+    "provenance": {
+      "free": {
+        "provider": "PastCharts",
+        "source_type": "pastcharts_daily_archive",
+        "endpoint": "https://pastcharts.com/charts/app-store/us/free/games/2026-12-11/data.json",
+        "storefront": "us",
+        "platform": "iOS",
+        "category": "Games",
+        "chart": "Top Free",
+        "fetched_at": "2026-12-12T17:46:12Z",
+        "entry_count": 100,
+        "sha256": "441e3cc19d1c44164a48a5fbd69f71ed42c10cb5d1bfff07bf81f64fe8697926",
+        "source_note": "Historical archive; PastCharts attribution required. Underlying Apple data remains subject to Apple's terms."
+      }
+    }
+  },
+  {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T01:44:59+08:00",
+    "updated_at": "2026-12-13T01:46:09+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -1618,8 +2449,8 @@
         "category": "Games",
         "chart": "Top Free",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T01:45:01+08:00",
-        "feed_updated_at": "2026-12-12T09:45:00-07:00",
+        "fetched_at": "2026-12-13T01:46:11+08:00",
+        "feed_updated_at": "2026-12-12T09:42:07-07:00",
         "entry_count": 100,
         "sha256": "7d33e3db78fe5091f68c22196d958882b2465d380ca1e9a1d59840fea18cb100"
       },
@@ -1633,8 +2464,8 @@
         "category": "Games",
         "chart": "Top Paid",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T01:45:02+08:00",
-        "feed_updated_at": "2026-12-12T09:45:01-07:00",
+        "fetched_at": "2026-12-13T01:46:12+08:00",
+        "feed_updated_at": "2026-12-12T09:46:11-07:00",
         "entry_count": 99,
         "sha256": "b34d2e9eda36c4b7e0547153450aab11ebcccbae41a7e53f048e516f957ff00a"
       }
