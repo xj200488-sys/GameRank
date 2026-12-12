@@ -34,7 +34,6 @@ jobs:
         run: python scripts/collect.py
       - name: Backfill verifiable AppWinners daily archives
         run: python scripts/backfill_appwinners.py
-        continue-on-error: true
       - name: Validate provenance and saved snapshots
         run: |
           python - <<'PY'
