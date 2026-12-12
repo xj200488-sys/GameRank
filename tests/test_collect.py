@@ -20,8 +20,8 @@ class ChartValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector.validate_chart(self.valid()[:9], "free")
 
-    def test_rejects_more_than_one_hundred(self):
-        rows = self.valid() * 11
+    def test_rejects_more_than_twenty(self):
+        rows = self.valid() * 3
         with self.assertRaises(ValueError):
             collector.validate_chart(rows, "paid")
 
@@ -44,10 +44,10 @@ class ChartValidationTests(unittest.TestCase):
             collector.validate_chart(rows, "free")
 
     def test_chart_urls_are_explicit_games_feeds(self):
-        self.assertIn("/cn/rss/topfreeapplications/limit=100/genre=6014/json", collector.chart_url("free", "cn"))
-        self.assertIn("/cn/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid", "cn"))
-        self.assertIn("/us/rss/topfreeapplications/limit=100/genre=6014/json", collector.chart_url("free", "us"))
-        self.assertIn("/us/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid", "us"))
+        self.assertIn("/cn/rss/topfreeapplications/limit=20/genre=6014/json", collector.chart_url("free", "cn"))
+        self.assertIn("/cn/rss/toppaidapplications/limit=20/genre=6014/json", collector.chart_url("paid", "cn"))
+        self.assertIn("/us/rss/topfreeapplications/limit=20/genre=6014/json", collector.chart_url("free", "us"))
+        self.assertIn("/us/rss/toppaidapplications/limit=20/genre=6014/json", collector.chart_url("paid", "us"))
 
     def test_separate_market_history_paths(self):
         self.assertEqual(collector.market_paths("cn")[1].name, "history.json")
