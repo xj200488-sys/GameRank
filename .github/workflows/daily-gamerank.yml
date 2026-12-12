@@ -32,7 +32,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          for platform, provider in (("steam", "Steam Web API / ISteamChartsService"), ("roblox", "BloxScout public Roblox rankings API")):
+          for platform, provider in (("steam", "Steam Web API / ISteamChartsService"), ("roblox", "DevStack public Roblox stats API")):
               latest = json.loads((Path("data") / f"latest-{platform}.json").read_text())
               history = json.loads((Path("data") / f"history-{platform}.json").read_text())
               assert 10 <= len(latest["games"]) <= 100
