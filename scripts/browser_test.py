@@ -16,6 +16,11 @@ async def main():
         steam=json.loads((ROOT/"data"/"latest-steam.json").read_text(encoding="utf-8"))
         roblox=json.loads((ROOT/"data"/"latest-roblox.json").read_text(encoding="utf-8"))
         errors=[]
+        roblox_fixture=json.loads(json.dumps(roblox))
+        roblox_fixture["games"][0]["history_7d"]=[
+            {"at":"2026-12-06T10:00:00Z","players":1000,"peak":1200},
+            {"at":"2026-12-13T10:00:00Z","players":1500,"peak":1700}
+        ]
         async with async_playwright() as p:
             browser=await p.chromium.launch()
             page=await browser.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
