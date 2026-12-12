@@ -19,7 +19,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,39 +29,46 @@ jobs:
           python-version: "3.x"
       - name: Validate collector and data rules
         run: python -m unittest discover -s tests -v
-      - name: Collect Apple China Games charts
+      - name: Collect Apple China and US Games charts
         run: python scripts/collect.py
-      - name: Validate provenance and saved snapshots
+      - name: Validate both markets and provenance
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          latest = json.loads(Path("data/latest.json").read_text())
-          history = json.loads(Path("data/history.json").read_text())
-          assert 10 <= len(latest["free"]) <= 100
-          assert 10 <= len(latest["paid"]) <= 100
-          assert latest["market"]["storefront"] == "cn"
-          assert latest["market"]["category"] == "Games"
-          for chart in ("free", "paid"):
-              source = latest["provenance"][chart]
-              assert source["provider"] == "Apple App Store RSS"
-              assert source["storefront"] == "cn"
-              assert source["genre_id"] == "6014"
-              assert source["entry_count"] == len(latest[chart])
-              assert len(source["sha256"]) == 64
-          dates = [item["date"] for item in history]
-          assert dates == sorted(set(dates))
-          assert history[-1]["date"] == latest["date"]
-          assert len(history) <= 90
-          print("Verified:", latest["date"], "free", len(latest["free"]), "paid", len(latest["paid"]), "snapshots", len(history))
+          for country, latest_name, history_name in (
+              ("cn", "latest.json", "history.json"),
+              ("us", "latest-us.json", "history-us.json"),
+          ):
+              latest = json.loads((Path("data") / latest_name).read_text())
+              history = json.loads((Path("data") / history_name).read_text())
+              assert 10 <= len(latest["free"]) <= 100
+              assert 10 <= len(latest["paid"]) <= 100
+              assert latest["market"]["storefront"] == country
+              assert latest["market"]["category"] == "Games"
+              assert latest["market"]["genre_id"] == "6014"
+              for chart in ("free", "paid"):
+                  source = latest["provenance"][chart]
+                  assert source["provider"] == "Apple App Store RSS"
+                  assert source["source_type"] == "apple_official_rss"
+                  assert source["storefront"] == country
+                  assert source["device"] == "iPhone"
+                  assert source["genre_id"] == "6014"
+                  assert source["entry_count"] == len(latest[chart])
+                  assert len(source["sha256"]) == 64
+              dates = [item["date"] for item in history]
+              assert dates == sorted(set(dates))
+              assert history[-1]["date"] == latest["date"]
+              assert len(history) <= 90
+              print(f"Verified {country}: {latest['date']} free={len(latest['free'])} paid={len(latest['paid'])} snapshots={len(history)}")
           PY
       - name: Commit updated rankings
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/history.json
+          git add data/latest.json data/history.json data/latest-us.json data/history-us.json
           if ! git diff --cached --quiet; then
-            git commit -m "Archive verified Apple China Games charts"
+            git commit -m "Archive verified Apple China and US Games charts"
             git pull --rebase origin main
             git push
           fi
