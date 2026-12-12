@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7357e8">
+<title>GameRank｜游戏排行榜</title>
+<style>
+:root{color-scheme:light;--ink:#29233d;--muted:#817b91;--purple:#7357e8;--bg:#f7f5ff;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"PingFang SC",sans-serif}
+header{padding:30px 20px 24px;background:linear-gradient(135deg,#8068f1,#b28cf5);color:white;border-radius:0 0 30px 30px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}h1{font-size:30px;margin:0 0 6px}header p{margin:0;opacity:.9}.mascot{font-size:42px;float:right}
+main{padding:20px 0 48px}.tabs{display:flex;gap:10px;margin:0 0 16px}.tabs button{border:0;border-radius:16px;padding:12px 20px;background:#ebe7fb;color:var(--purple);font-weight:700;font-size:15px}.tabs button.active{background:var(--purple);color:white}
+.info{color:var(--muted);font-size:13px;margin:0 2px 14px}.panel{background:var(--card);border-radius:22px;padding:8px 16px;box-shadow:0 5px 22px #33205b0b}.empty{text-align:center;padding:44px 12px;color:var(--muted)}.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="mascot" aria-hidden="true">🎮</span><h1>GameRank</h1><p>发现好玩的游戏 · 每日更新排行榜</p></div></header>
+<main class="wrap">
+<div class="tabs" role="tablist" aria-label="榜单类型"><button class="active" data-kind="free" role="tab" aria-selected="true">🆓 免费榜</button><button data-kind="paid" role="tab" aria-selected="false">⭐ 付费榜</button></div>
+<p class="info" id="updated">正在读取最新榜单…</p>
+<section class="panel" id="ranking" aria-live="polite"><div class="empty"><b>🎯 榜单准备中</b>首次自动采集完成后，这里就会显示最新游戏排名。</div></section>
+</main>
+<footer>GameRank · 数据来源：Apple App Store · 排名仅供参考</footer>
+<script>
+let kind='free';
+async function load(){const box=document.querySelector('#ranking');try{const r=await fetch('./data/latest.json',{cache:'no-store'});if(!r.ok)throw Error('no data');const d=await r.json();const items=d[kind]||[];document.querySelector('#updated').textContent=d.updated_at?'最近更新：'+d.updated_at:'等待首次采集';if(!items.length){box.innerHTML='<div class="empty"><b>📭 暂无榜单数据</b>自动采集成功后，游戏将显示在这里。</div>';return}box.innerHTML=items.map((g,i)=>'<article style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f0edf7"><strong style="color:#7357e8;font-size:20px;width:28px">#'+(i+1)+'</strong><div style="min-width:0"><b>'+escapeHtml(g.name||'未知游戏')+'</b><div style="font-size:12px;color:#817b91;margin-top:4px">'+escapeHtml(g.category||'游戏')+'</div></div></article>').join('')}catch(e){document.querySelector('#updated').textContent='等待首次自动更新';box.innerHTML='<div class="empty"><b>🚀 榜单即将上线</b>首次采集成功后，排行榜会自动显示在这里。</div>'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});load()}));load();
+</script>
+</body></html>
