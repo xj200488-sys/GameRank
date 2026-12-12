@@ -86,28 +86,31 @@ def collect_steam(now):
     return games,source
 
 def collect_roblox(now):
-    endpoint="https://www.bloxscout.net/api/v1/rankings/playing?size=100"
-    payload=get_json(endpoint);data=payload.get("data",payload)
-    if isinstance(data,dict):data=data.get("items") or data.get("games") or data.get("rankings") or data.get("results") or []
+    endpoint="https://devstack.works/api/lists/top-playing-now?limit=100"
+    payload=get_json(endpoint)
+    data=payload.get("games") or payload.get("items") or payload.get("data") or payload.get("results") or []
+    if isinstance(data,dict):data=data.get("games") or data.get("items") or data.get("results") or []
     if not isinstance(data,list) or not 10<=len(data)<=100:raise ValueError("Roblox API must return 10-100 games")
     games=[]
-    for i,g in enumerate(data,1):
-        gid=str(g.get("universeId") or g.get("universe_id") or g.get("id") or "")
-        name=g.get("name") or g.get("title");players=g.get("playing",g.get("players",g.get("playerCount",g.get("concurrentPlayers"))))
+    for i,wrapper in enumerate(data,1):
+        g=wrapper.get("game") if isinstance(wrapper.get("game"),dict) else wrapper
+        gid=str(g.get("universeId") or g.get("universe_id") or g.get("id") or wrapper.get("universeId") or wrapper.get("id") or "")
+        name=g.get("name") or g.get("title")
+        players=g.get("playing",g.get("players",g.get("playerCount",g.get("concurrentPlayers"))))
         if not gid or not name or players is None:continue
         creator=g.get("creator") or g.get("owner") or {}
         if isinstance(creator,dict):creator=creator.get("name") or creator.get("username") or ""
         image=g.get("icon") or g.get("image") or g.get("thumbnail") or g.get("iconUrl") or ""
-        url=g.get("url") or f"https://www.roblox.com/games/{g.get('rootPlaceId') or g.get('placeId') or gid}/"
-        games.append({"id":gid,"rank":int(g.get("rank") or i),"name":name,"players":int(players),
+        url=g.get("url") or f"https://www.roblox.com/games/{g.get('placeId') or g.get('rootPlaceId') or gid}/"
+        games.append({"id":gid,"rank":int(wrapper.get("rank") or g.get("rank") or i),"name":name,"players":int(players),
           "creator":str(creator),"image":image,"genre":g.get("genre") or g.get("genreName") or "","url":url})
     if not 10<=len(games)<=100:raise ValueError(f"Roblox normalized chart has {len(games)} valid rows")
     ids=[g["id"] for g in games]
     if len(ids)!=len(set(ids)):raise ValueError("Roblox chart has duplicate universe IDs")
-    games.sort(key=lambda x:x["rank"]);meta=payload.get("meta",{}) if isinstance(payload,dict) else {}
-    source={"provider":"BloxScout public Roblox rankings API","source_type":"third_party_roblox_public_rankings",
-      "endpoint":endpoint,"platform":"Roblox","chart":"Most Playing","fetched_at":now,"entry_count":len(games),
-      "sha256":sha(games),"attribution":meta.get("attribution") or "Data by BloxScout (https://bloxscout.net) from public Roblox APIs"}
+    games.sort(key=lambda x:x["rank"])
+    source={"provider":"DevStack public Roblox stats API","source_type":"third_party_roblox_public_rankings",
+      "endpoint":endpoint,"platform":"Roblox","chart":"Top Playing Now","fetched_at":now,"entry_count":len(games),
+      "sha256":sha(games),"attribution":"Data from DevStack (https://devstack.works/api-docs), based on public Roblox data"}
     return games,source
 
 def save(platform,games,source,now):
