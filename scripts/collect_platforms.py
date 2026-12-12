@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Collect daily Steam and Roblox popularity snapshots with provenance."""
+import hashlib,json,os,tempfile
+from concurrent.futures import ThreadPoolExecutor,as_completed
+from datetime import datetime,timezone
+from pathlib import Path
+from urllib.request import Request,urlopen
+ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"data";HISTORY_DAYS=90
+UA="GameRank/6.0 (+https://github.com/xj200488-sys/GameRank)"
+
+def get_json(url,timeout=30):
+    req=Request(url,headers={"User-Agent":UA,"Accept":"application/json"})
+    with urlopen(req,timeout=timeout) as r:return json.load(r)
+
+def sha(items):
+    raw=json.dumps(items,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+def atomic_json(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True);fd,tmp=tempfile.mkstemp(prefix=path.name,dir=path.parent)
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write("\n")
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
+
+def load_history(path):
+    try:
+        value=json.loads(path.read_text(encoding="utf-8"));return value if isinstance(value,list) else []
+    except (OSError,json.JSONDecodeError):return []
+
+def steam_metadata(appid):
+    try:
+        payload=get_json(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=us&l=en",18)
+        item=payload.get(str(appid),{}).get("data") or {}
+        if not item:return {}
+        genres=item.get("genres") or []
+        return {"name":item.get("name"),"creator":", ".join(item.get("developers") or item.get("publishers") or []),
+                "image":item.get("header_image"),"genre":", ".join(x.get("description","") for x in genres[:2]),
+                "url":f"https://store.steampowered.com/app/{appid}/"}
+    except Exception as e:
+        print(f"Steam metadata {appid} unavailable: {e}",flush=True);return {}
+
+def collect_steam(now):
+    endpoint="https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/"
+    payload=get_json(endpoint);response=payload.get("response",{})
+    ranks=response.get("ranks") or response.get("top_games") or []
+    if not isinstance(ranks,list) or not 10<=len(ranks)<=100:raise ValueError("Steam chart must contain 10-100 rows")
+    ids=[str(x.get("appid") or x.get("app_id") or "") for x in ranks]
+    if any(not x for x in ids) or len(ids)!=len(set(ids)):raise ValueError("Steam chart has missing or duplicate app IDs")
+    details={}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures={pool.submit(steam_metadata,i):i for i in ids}
+        for f in as_completed(futures):details[futures[f]]=f.result()
+    games=[]
+    for i,row in enumerate(ranks,1):
+        appid=str(row.get("appid") or row.get("app_id"));meta=details.get(appid,{})
+        games.append({"id":appid,"rank":int(row.get("rank") or i),"name":meta.get("name") or row.get("name") or f"Steam App {appid}",
+          "players":int(row.get("players",row.get("current_players",0)) or 0),"last_week_rank":row.get("last_week_rank"),
+          "creator":meta.get("creator",""),"image":meta.get("image",""),"genre":meta.get("genre",""),
+          "url":meta.get("url",f"https://store.steampowered.com/app/{appid}/")})
+    games.sort(key=lambda x:x["rank"])
+    source={"provider":"Steam Web API / ISteamChartsService","source_type":"steam_official_most_played","endpoint":endpoint,
+      "platform":"Steam PC","chart":"Most Played Games","fetched_at":now,"entry_count":len(games),"sha256":sha(games)}
+    return games,source
+
+def collect_roblox(now):
+    endpoint="https://bloxscout.net/api/v1/rankings/playing?size=100"
+    payload=get_json(endpoint);data=payload.get("data",payload)
+    if isinstance(data,dict):data=data.get("games") or data.get("items") or data.get("rankings") or data.get("results") or []
+    if not isinstance(data,list) or not 10<=len(data)<=100:raise ValueError("Roblox API must return 10-100 games")
+    games=[]
+    for i,g in enumerate(data,1):
+        gid=str(g.get("universeId") or g.get("universe_id") or g.get("id") or "")
+        name=g.get("name") or g.get("title");players=g.get("playing",g.get("players",g.get("playerCount",g.get("concurrentPlayers"))))
+        if not gid or not name or players is None:continue
+        creator=g.get("creator") or g.get("owner") or {}
+        if isinstance(creator,dict):creator=creator.get("name") or creator.get("username") or ""
+        image=g.get("icon") or g.get("image") or g.get("thumbnail") or g.get("iconUrl") or ""
+        url=g.get("url") or f"https://www.roblox.com/games/{g.get('rootPlaceId') or g.get('placeId') or gid}/"
+        games.append({"id":gid,"rank":int(g.get("rank") or i),"name":name,"players":int(players),
+          "creator":str(creator),"image":image,"genre":g.get("genre") or g.get("genreName") or "","url":url})
+    if not 10<=len(games)<=100:raise ValueError(f"Roblox normalized chart has {len(games)} valid rows")
+    ids=[g["id"] for g in games]
+    if len(ids)!=len(set(ids)):raise ValueError("Roblox chart has duplicate universe IDs")
+    games.sort(key=lambda x:x["rank"]);meta=payload.get("meta",{}) if isinstance(payload,dict) else {}
+    source={"provider":"BloxScout public Roblox rankings API","source_type":"third_party_roblox_public_rankings",
+      "endpoint":endpoint,"platform":"Roblox","chart":"Most Playing","fetched_at":now,"entry_count":len(games),
+      "sha256":sha(games),"attribution":meta.get("attribution") or "Data by BloxScout (https://bloxscout.net) from public Roblox APIs"}
+    return games,source
+
+def save(platform,games,source,now):
+    snapshot={"date":now[:10],"updated_at":now,"platform":platform,"metric":"current_concurrent_players","games":games,"provenance":source}
+    latest=DATA/f"latest-{platform}.json";archive=DATA/f"history-{platform}.json"
+    items=[x for x in load_history(archive) if x.get("date")!=snapshot["date"]]
+    items.append(snapshot);items.sort(key=lambda x:x["date"]);atomic_json(latest,snapshot);atomic_json(archive,items[-HISTORY_DAYS:])
+    print(f"Saved {platform}: {len(games)} games, {len(items[-HISTORY_DAYS:])} snapshots; sha256={source['sha256']}",flush=True)
+
+def main():
+    now=datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+    steam,steam_source=collect_steam(now);roblox,roblox_source=collect_roblox(now)
+    save("steam",steam,steam_source,now);save("roblox",roblox,roblox_source,now)
+if __name__=="__main__":main()
