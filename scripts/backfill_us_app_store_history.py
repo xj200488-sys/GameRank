@@ -39,7 +39,8 @@ def fetch_month(month):
                     f"columns={list(rows[0].keys())}; "
                     f"dates={min(str(x.get('date', '')) for x in rows)}..{max(str(x.get('date', '')) for x in rows)}; "
                     f"charts={sorted({str(x.get('chart', '')) for x in rows})}; "
-                    f"categories={sorted({str(x.get('category', '')) for x in rows})}",
+                    f"categories={sorted({str(x.get('category', '')) for x in rows})}; "
+                    f"games_by_date={ {day: {chart: sum(1 for x in rows if str(x.get('date', ''))[:10] == day and str(x.get('category', '')).lower() == 'games' and str(x.get('chart', '')).lower() == chart) for chart in ('free', 'paid')} for day in sorted({str(x.get('date', ''))[:10] for x in rows})} }",
                     flush=True,
                 )
             return rows, url
