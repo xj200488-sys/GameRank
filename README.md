@@ -1,59 +1,58 @@
-# GameRank — Mobile Game Chart Intelligence
+# GameRank — iPhone Game Chart Intelligence
 
-GameRank tracks public free-game charts across three storefronts:
+GameRank tracks public iPhone game charts in two App Store markets:
 
-1. United States — Apple App Store, Games / Top Free
-2. United States — Google Play, Games / Top Free
-3. China mainland — Apple App Store, Games / Top Free
+1. United States — Games / Top Free and Top Paid
+2. China mainland — Games / Top Free and Top Paid
+
+Google Play is intentionally out of scope. Both markets use the same storefront family, device class, category, and chart types, making the comparison methodology more consistent.
 
 ## What the project measures
 
-- Storefront chart position (rank), not downloads, active players, revenue, or market share.
-- Daily snapshots and day-over-day rank movement where a previous real snapshot exists.
-- Cross-store comparison for same-named games in the US. Matching is heuristic and may miss region-specific titles or naming variants.
-- Seven-day coverage is reported only when seven actual consecutive dated snapshots exist. Missing dates are not interpolated, backfilled from today's ranking, or represented as zero.
+- App Store chart position (rank), not downloads, active players, revenue, or market share.
+- Daily snapshots for Top Free and Top Paid charts.
+- Day-over-day movement only when the previous calendar day's real snapshot exists. If that day is missing, the UI says so instead of comparing against an older date.
+- Search, rank sorting, market/date/chart selection, game details, and rank history sparklines.
+- Seven-day coverage is counted from actual calendar dates. Missing dates are not interpolated, backfilled from today's ranking, or represented as zero.
 
-## Data sources
+## Data source and collection
 
-### Apple App Store (US and China mainland)
-- Apple public RSS Games feeds, Top Free, limit 100, genre 6014.
-- Collector: `scripts/collect.py`.
-- Current and history files: `data/latest-us.json`, `data/history-us.json`, `data/latest.json`, `data/history.json`.
-- US historical backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts daily JSON. Newer daily observations continue to come from Apple's public RSS.
-- Apple data availability and reuse remain subject to Apple's applicable terms.
+### Apple App Store RSS
 
-### Google Play (United States)
-- PastCharts daily archive, Google Play / US / Top Free / Games.
-- Collector: `scripts/collect_google_play.py`.
-- Current and history files: `data/latest-google-play-us.json`, `data/history-google-play-us.json`.
-- PastCharts documents free daily JSON/CSV downloads and asks reusers to credit PastCharts with a link. Its permission covers its own collection/organization; Google Play rankings and app metadata remain subject to Google's terms and their owners' rights. This project credits PastCharts and does not claim affiliation with Google.
+- Public Apple RSS feed, country storefront \`us\` or \`cn\`.
+- Games category (genre ID \`6014\`), Top Free and Top Paid, limit 100.
+- Collector: \`scripts/collect.py\`.
+- Current snapshots: \`data/latest-us.json\`, \`data/latest.json\`.
+- Historical snapshots: \`data/history-us.json\`, \`data/history.json\`.
+- Each current snapshot records the endpoint, storefront, device, category, chart type, fetch time, feed update time, entry count, and SHA-256 digest.
+- US historical free-chart backfill: \`scripts/backfill_us_app_store_history.py\`, using PastCharts daily archive. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
+- Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
 
 ## Automation
 
-GitHub Actions workflow: `.github/workflows/gamerank-daily.yml`.
-- Scheduled daily at 15:30 UTC; can also be started manually from the Actions tab.
-- Pushes to the main branch run tests and collection; data-only commits are ignored to prevent an automation loop.
-- Apple RSS snapshots are collected for US and China.
-- PastCharts backfills up to seven recent completed UTC dates for US App Store and Google Play, keeping up to 90 real dates.
-- A missing or invalid source day is skipped and never replaced with a fabricated record. The workflow reports archive import failures after committing any successful data.
+GitHub Actions workflow: \`.github/workflows/gamerank-daily.yml\`.
+- Scheduled daily at 15:30 UTC; can also be started manually.
+- Runs unit and frontend syntax tests.
+- Collects both chart types for both markets.
+- Backfills recent US App Store Top Free archive dates where available.
+- Keeps up to 90 dated snapshots per market.
+- A missing/invalid source date is skipped; it is never fabricated.
 
-## Local validation
+## Validation
 
-```bash
+\`\`\`bash
 python -m unittest discover -s tests -v
 python scripts/collect.py
 python scripts/backfill_us_app_store_history.py
-python scripts/collect_google_play.py
-```
+\`\`\`
 
 ## Website
 
 https://xj200488-sys.github.io/GameRank/
 
-## Important limitations
+## Limitations
 
-- Google Play has no official public Top Charts API. Historical Google Play snapshots are provided by PastCharts, not Google.
-- China mainland Google Play is not included; the China board is Apple App Store only.
-- PastCharts history starts on 2026-11-06. Historical coverage differs by source. The UI shows actual dates available and does not imply a full week when fewer than seven consecutive snapshots exist.
-- China mainland historical coverage currently grows from Apple's own daily RSS snapshots. A third-party historical source will not be republished without permission for bulk reuse.
-- A rank is a relative position within a specific store, country, category, chart type, and date. Ranks across stores are not directly equivalent measures of demand.
+- China mainland history starts accumulating from the first successful automated collection; no missing past dates are invented.
+- US Top Free backfill is available through PastCharts, but Top Paid historical backfill is not assumed. Paid history accumulates from the project's own daily Apple RSS collection.
+- Storefront charts are relative rankings, not direct measures of demand. Rank #1 in one market does not imply the same number of downloads as rank #1 in another.
+- App metadata and artwork are displayed as references to App Store entries. GameRank is independent and is not affiliated with Apple.
