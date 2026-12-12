@@ -59,7 +59,6 @@ async def main():
             assert us["date"] in download.suggested_filename
 
             await page.locator("#movementFilter").select_option("all")
-            await page.locator("#chart-paid").count() if False else asyncio.sleep(0)
             await page.locator('[data-chart="paid"]').click()
             await page.wait_for_function(
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
