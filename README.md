@@ -25,7 +25,7 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 - Current snapshots: `data/latest-us.json`, `data/latest.json`.
 - Historical snapshots: `data/history-us.json`, `data/history.json`.
 - Each current snapshot records the endpoint, storefront, device, category, chart type, fetch time, feed update time, entry count, and SHA-256 digest.
-- US historical Top Free and Top Paid backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts monthly archives. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
+- US historical Top Free and Top Paid backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts monthly archives. Only dates with verified rows are imported; recent coverage in the source is sparse, so this does not guarantee a complete seven-day series. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
 - Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
 
 ## Automation
