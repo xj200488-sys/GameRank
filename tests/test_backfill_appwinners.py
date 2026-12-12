@@ -25,6 +25,19 @@ class ArchiveParserTests(unittest.TestCase):
         self.assertEqual(backfill.clean_fallback_name("1 NEW白银之城 · Games"), "白银之城")
         self.assertEqual(backfill.clean_fallback_name("12 3游戏名称 · Games"), "游戏名称")
 
+    def test_parse_chart_requires_date_and_exact_count(self):
+        rows = "".join(
+            f'<a href="/app/ios/{1000000000 + i}/app"><span class="rank">{i + 1}</span><span class="name">Game {i}</span></a>'
+            for i in range(10)
+        )
+        html = "Snapshot from 07 Dec 2026 · 10 apps " + rows
+        games, source = backfill.parse_chart(
+            html, "2026-12-07", "free", "https://appwinners.eu/example", {}
+        )
+        self.assertEqual(len(games), 10)
+        self.assertEqual(games[0]["id"], "1000000000")
+        self.assertEqual(source["source_type"], "third_party_archive")
+
 
 if __name__ == "__main__":
     unittest.main()
