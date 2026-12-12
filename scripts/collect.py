@@ -53,7 +53,7 @@ def main():
     paid = fetch_chart("paid")
     latest = {"updated_at": now, "free": free, "paid": paid}
     DATA.mkdir(exist_ok=True)
-    (DATA / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (DATA / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     history_path = DATA / "history.json"
     try:
         history = json.loads(history_path.read_text(encoding="utf-8"))
@@ -62,7 +62,7 @@ def main():
     day = now[:10]
     history = [entry for entry in history if entry.get("date") != day]
     history.append({"date": day, "updated_at": now, "free": free, "paid": paid})
-    history_path.write_text(json.dumps(history[-30:], ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    history_path.write_text(json.dumps(history[-30:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {len(free)} free Games and {len(paid)} paid Games.", flush=True)
 
 if __name__ == "__main__":
