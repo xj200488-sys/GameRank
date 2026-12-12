@@ -96,7 +96,7 @@ def normalize_monthly(rows, day, chart):
     ranks = [item["rank"] for item in normalized]
     if len(ranks) != len(set(ranks)):
         raise ValueError(f"Duplicate ranks in US Games {chart} archive for {day}")
-    return normalized
+    return normalized[:20]
 
 
 def normalize(payload, day):
@@ -135,7 +135,7 @@ def normalize(payload, day):
     ids = [item["id"] for item in rows]
     if len(ids) != len(set(ids)):
         raise ValueError(f"Duplicate app IDs for {day}")
-    return rows
+    return rows[:20]
 
 
 def source_metadata(chart, rows, url, fetched_at):
