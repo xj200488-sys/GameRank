@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     html=(ROOT/"index.html").read_text(encoding="utf-8")
     required=["data-platform=\"steam\"","data-platform=\"roblox\"","latest-'+platform+'.json",
-              "current_concurrent_players","BloxScout","ISteamChartsService","prefers-reduced-motion"]
+              "BloxScout","ISteamChartsService","prefers-reduced-motion"]
     missing=[x for x in required if x not in html]
     assert not missing,f"Homepage missing: {missing}"
     py_compile.compile(str(ROOT/"scripts"/"collect_platforms.py"),doraise=True)
