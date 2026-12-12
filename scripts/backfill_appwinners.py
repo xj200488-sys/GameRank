@@ -99,11 +99,17 @@ def parse_chart(html, expected_date, chart, url, current_by_id):
     display_date = datetime.strptime(expected_date, "%Y-%m-%d").strftime("%d %b %Y")
     if not re.search(r"Snapshot from\s+" + re.escape(display_date), html, re.I):
         raise ValueError(f"page does not confirm snapshot date {expected_date}")
+    count_match = re.search(r"Snapshot from\\s+" + re.escape(display_date) + r"\\s*·\\s*(\\d+)\\s+apps", html, re.I)
+    if not count_match:
+        raise ValueError("snapshot page does not expose its chart entry count")
+    expected_count = int(count_match.group(1))
+    if not 10 <= expected_count <= 100:
+        raise ValueError(f"invalid advertised chart size: {expected_count}")
     parser = ChartLinkParser()
     parser.feed(html)
-    rows = parser.items[:100]
-    if not 10 <= len(rows) <= 100:
-        raise ValueError(f"expected 10-100 chart rows, found {len(rows)}")
+    rows = parser.items[:expected_count]
+    if len(rows) != expected_count:
+        raise ValueError(f"expected {expected_count} chart rows, found {len(rows)}")
 
     games, seen = [], set()
     for rank, row in enumerate(rows, 1):
@@ -112,7 +118,7 @@ def parse_chart(html, expected_date, chart, url, current_by_id):
             raise ValueError(f"duplicate app id {app_id}")
         seen.add(app_id)
         known = current_by_id.get(app_id, {})
-        name = row.get("name") or known.get("name") or clean_fallback_name(row["text"])
+        name = row.get("name") or known.get("name") or row["attrs"].get("aria-label") or row["attrs"].get("title") or clean_fallback_name(row["text"])
         if not name:
             name = f"App {app_id}"
         games.append({
