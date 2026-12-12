@@ -62,7 +62,7 @@ def bounded_load_test():
 def main():
     data_result = check_data()
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    required = ["freeTab", "paidTab", "changeMarkup", "findPrevious", "DATA_URL", "prefers-reduced-motion"]
+    required = ["data-kind=\"free\"", "data-kind=\"paid\"", "conic-gradient", "genreColors", "data-genre", "class=\"micro\"", "prefers-reduced-motion"]
     missing = [token for token in required if token not in html]
     assert not missing, f"Homepage missing expected features: {missing}"
     py_compile = __import__("py_compile")
