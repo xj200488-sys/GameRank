@@ -34,7 +34,7 @@ jobs:
       - name: Collect Apple App Store charts for US and China
         if: github.event_name != 'pull_request'
         run: python scripts/collect.py
-      - name: Backfill recent US Top Free history
+      - name: Backfill recent US Top Free and Top Paid history
         if: github.event_name != 'pull_request'
         id: us_history
         continue-on-error: true
@@ -54,5 +54,5 @@ jobs:
       - name: Report historical backfill status
         if: github.event_name != 'pull_request' && steps.us_history.outcome != 'success'
         run: |
-          echo "::warning::US Top Free historical backfill did not complete. Existing verified snapshots were preserved."
+          echo "::warning::US App Store historical backfill did not complete. Existing verified snapshots were preserved."
           exit 1
