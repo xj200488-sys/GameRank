@@ -28,6 +28,9 @@ class FrontendContractTests(unittest.TestCase):
             "SHA-256",
             "PastCharts 月度 CSV 归档",
             "来源说明",
+            "AppWinners 原始历史归档",
+            "https://appwinners.eu/charts/ios/",
+            "GameRank 暂不批量复制其完整榜单",
             "daydot",
         ):
             self.assertIn(feature, html)
