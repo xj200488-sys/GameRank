@@ -19,18 +19,18 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 
 ### Apple App Store RSS
 
-- Public Apple RSS feed, country storefront \`us\` or \`cn\`.
-- Games category (genre ID \`6014\`), Top Free and Top Paid, limit 100.
-- Collector: \`scripts/collect.py\`.
-- Current snapshots: \`data/latest-us.json\`, \`data/latest.json\`.
-- Historical snapshots: \`data/history-us.json\`, \`data/history.json\`.
+- Public Apple RSS feed, country storefront `us` or `cn`.
+- Games category (genre ID `6014`), Top Free and Top Paid, limit 100.
+- Collector: `scripts/collect.py`.
+- Current snapshots: `data/latest-us.json`, `data/latest.json`.
+- Historical snapshots: `data/history-us.json`, `data/history.json`.
 - Each current snapshot records the endpoint, storefront, device, category, chart type, fetch time, feed update time, entry count, and SHA-256 digest.
-- US historical free-chart backfill: \`scripts/backfill_us_app_store_history.py\`, using PastCharts daily archive. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
+- US historical free-chart backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts daily archive. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
 - Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
 
 ## Automation
 
-GitHub Actions workflow: \`.github/workflows/gamerank-daily.yml\`.
+GitHub Actions workflow: `.github/workflows/gamerank-daily.yml`.
 - Scheduled daily at 15:30 UTC; can also be started manually.
 - Runs unit and frontend syntax tests.
 - Collects both chart types for both markets.
@@ -40,11 +40,11 @@ GitHub Actions workflow: \`.github/workflows/gamerank-daily.yml\`.
 
 ## Validation
 
-\`\`\`bash
+```bash
 python -m unittest discover -s tests -v
 python scripts/collect.py
 python scripts/backfill_us_app_store_history.py
-\`\`\`
+```
 
 ## Website
 
