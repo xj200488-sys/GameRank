@@ -28,8 +28,7 @@ def sha(items):
 def atomic_json(path,value):
     path.parent.mkdir(parents=True,exist_ok=True);fd,tmp=tempfile.mkstemp(prefix=path.name,dir=path.parent)
     try:
-        with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write("
-")
+        with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write("\n")
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
