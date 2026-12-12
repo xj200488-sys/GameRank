@@ -11,7 +11,7 @@ GameRank 已升级为双平台游戏热度观察站，聚焦 Steam PC 游戏与 
 - Steam 当前榜单不提供任意日期的官方回溯接口；GameRank 从首次成功采集起建立自己的逐日历史。
 
 ### Roblox
-- 数据源：BloxScout 公共 Roblox 排名 API /api/v1/rankings/playing。
+- 数据源：DevStack 公共 Roblox 榜单 API /api/lists/top-playing-now。
 - 指标：当前正在游玩人数（concurrent players），不是日活、访问量或收入。
 - 这是第三方数据服务，不是 Roblox 官方认证榜单；页面和数据文件保留服务商署名与来源信息。接口可用性、字段和排序口径可能变化。
 
