@@ -26,12 +26,12 @@ def chart_url(kind, country="cn"):
     if country not in MARKETS:
         raise ValueError(f"Unsupported storefront: {country}")
     slug = "topfreeapplications" if kind == "free" else "toppaidapplications"
-    return f"https://itunes.apple.com/{country}/rss/{slug}/limit=100/genre={GENRE_ID}/json"
+    return f"https://itunes.apple.com/{country}/rss/{slug}/limit=20/genre={GENRE_ID}/json"
 
 
 def validate_chart(apps, kind):
-    if not 10 <= len(apps) <= 100:
-        raise ValueError(f"{kind}: expected 10-100 games, got {len(apps)}")
+    if not 10 <= len(apps) <= 20:
+        raise ValueError(f"{kind}: expected 10-20 games, got {len(apps)}")
     ids = [x.get("id") for x in apps]
     if any(not x for x in ids):
         raise ValueError(f"{kind}: missing game ID")
