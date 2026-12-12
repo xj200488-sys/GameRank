@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect auditable daily Apple China App Store Games chart snapshots."""
+"""Collect auditable daily Apple App Store Games charts for China and the US."""
 import hashlib
 import json
 import os
@@ -14,14 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TZ = timezone(timedelta(hours=8))
 GENRE_ID = "6014"
-BASE = "https://itunes.apple.com/cn/rss"
 PROVIDER = "Apple App Store RSS"
 HISTORY_DAYS = 90
+MARKETS = {
+    "cn": {"name": "China mainland", "label": "China"},
+    "us": {"name": "United States", "label": "United States"},
+}
 
 
-def chart_url(kind):
+def chart_url(kind, country="cn"):
+    if country not in MARKETS:
+        raise ValueError(f"Unsupported storefront: {country}")
     slug = "topfreeapplications" if kind == "free" else "toppaidapplications"
-    return f"{BASE}/{slug}/limit=100/genre={GENRE_ID}/json"
+    return f"https://itunes.apple.com/{country}/rss/{slug}/limit=100/genre={GENRE_ID}/json"
 
 
 def validate_chart(apps, kind):
@@ -37,13 +42,13 @@ def validate_chart(apps, kind):
             raise ValueError(f"{kind}: invalid name or App Store URL for {game.get('id')}")
 
 
-def fetch_chart(kind):
-    url = chart_url(kind)
+def fetch_chart(kind, country="cn"):
+    url = chart_url(kind, country)
     last_error = None
     for attempt in range(1, 4):
         try:
             req = Request(url, headers={
-                "User-Agent": "GameRank/4.2 (+https://github.com/xj200488-sys/GameRank)",
+                "User-Agent": "GameRank/5.0 (+https://github.com/xj200488-sys/GameRank)",
                 "Accept": "application/json",
             })
             with urlopen(req, timeout=45) as response:
@@ -66,15 +71,17 @@ def fetch_chart(kind):
                     "artist": entry.get("im:artist", {}).get("label", ""),
                     "url": app_url,
                     "artwork": images[-1].get("label", "") if images else "",
-                    "category": entry.get("category", {}).get("attributes", {}).get("label", "游戏"),
+                    "category": entry.get("category", {}).get("attributes", {}).get("label", "Games"),
                 })
             validate_chart(apps, kind)
             canonical = json.dumps(apps, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
             return apps, {
                 "provider": PROVIDER,
+                "source_type": "apple_official_rss",
                 "endpoint": url,
-                "storefront": "cn",
+                "storefront": country,
                 "platform": "iOS",
+                "device": "iPhone",
                 "category": "Games",
                 "chart": "Top Free" if kind == "free" else "Top Paid",
                 "genre_id": GENRE_ID,
@@ -85,10 +92,10 @@ def fetch_chart(kind):
             }
         except (TimeoutError, URLError, HTTPError, json.JSONDecodeError, ValueError) as exc:
             last_error = exc
-            print(f"{kind} attempt {attempt}/3 failed: {exc}", flush=True)
+            print(f"{country} {kind} attempt {attempt}/3 failed: {exc}", flush=True)
             if attempt < 3:
                 time.sleep(attempt * 5)
-    raise RuntimeError(f"Could not fetch {kind} chart: {last_error}")
+    raise RuntimeError(f"Could not fetch {country} {kind} chart: {last_error}")
 
 
 def atomic_json(path, value):
@@ -114,34 +121,57 @@ def load_history(path):
     return []
 
 
-def main():
-    now = datetime.now(TZ).isoformat(timespec="seconds")
-    free, free_source = fetch_chart("free")
-    paid, paid_source = fetch_chart("paid")
-    snapshot = {
+def market_paths(country):
+    if country == "cn":
+        return DATA / "latest.json", DATA / "history.json"
+    if country == "us":
+        return DATA / "latest-us.json", DATA / "history-us.json"
+    raise ValueError(f"Unsupported storefront: {country}")
+
+
+def build_snapshot(country, now, free, free_source, paid, paid_source):
+    return {
         "date": now[:10],
         "updated_at": now,
-        "market": {"country": "China mainland", "storefront": "cn", "platform": "iOS", "category": "Games"},
+        "market": {
+            "country": MARKETS[country]["name"],
+            "country_code": country,
+            "storefront": country,
+            "platform": "iOS",
+            "device": "iPhone",
+            "category": "Games",
+            "genre_id": GENRE_ID,
+        },
         "free": free,
         "paid": paid,
         "provenance": {"free": free_source, "paid": paid_source},
     }
 
-    history_path = DATA / "history.json"
-    history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
-    history.append(snapshot)
-    history.sort(key=lambda x: x.get("date", ""))
-    history = history[-HISTORY_DAYS:]
 
-    # Publish only after both chart feeds have passed validation.
-    atomic_json(DATA / "latest.json", snapshot)
-    atomic_json(history_path, history)
-    print(
-        f"Saved {len(free)} free + {len(paid)} paid games for {snapshot['date']}; "
-        f"{len(history)} dated snapshots retained. "
-        f"SHA256 free={free_source['sha256']} paid={paid_source['sha256']}",
-        flush=True,
-    )
+def main():
+    now = datetime.now(TZ).isoformat(timespec="seconds")
+    collected = {}
+    # Fetch and validate all four feeds before publishing either market.
+    for country in MARKETS:
+        free, free_source = fetch_chart("free", country)
+        paid, paid_source = fetch_chart("paid", country)
+        collected[country] = build_snapshot(country, now, free, free_source, paid, paid_source)
+
+    for country, snapshot in collected.items():
+        latest_path, history_path = market_paths(country)
+        history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
+        history.append(snapshot)
+        history.sort(key=lambda x: x.get("date", ""))
+        history = history[-HISTORY_DAYS:]
+        atomic_json(latest_path, snapshot)
+        atomic_json(history_path, history)
+        print(
+            f"Saved {country}: {len(snapshot['free'])} free + {len(snapshot['paid'])} paid "
+            f"games for {snapshot['date']}; {len(history)} dated snapshots retained. "
+            f"SHA256 free={snapshot['provenance']['free']['sha256']} "
+            f"paid={snapshot['provenance']['paid']['sha256']}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
