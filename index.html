@@ -198,19 +198,31 @@ async function loadAll(){
  $("#status").textContent="● 正在连接数据";
  await Promise.all(Object.entries(CFG).map(async([key,cfg])=>{
   try{
-   const [lr,hr]=await Promise.all([fetch(cfg.latest,{cache:"no-store"}),fetch(cfg.history,{cache:"no-store"})]);
-   if(!lr.ok)throw new Error("latest unavailable");
-   const latest=await lr.json(),history=hr.ok?await hr.json():[];
-   const byDate=new Map((Array.isArray(history)?history:[]).map(x=>[iso(x.date),x]));
+   // latest.json and history.json are independent assets: a missing or stale
+   // latest file must never hide valid archived snapshots for that market.
+   const [lr,hr]=await Promise.all([
+    fetch(cfg.latest,{cache:"no-store"}).catch(()=>null),
+    fetch(cfg.history,{cache:"no-store"}).catch(()=>null)
+   ]);
+   let latest=null,history=[];
+   if(hr?.ok){
+    try{const payload=await hr.json();if(Array.isArray(payload))history=payload}catch(e){}
+   }
+   if(lr?.ok){
+    try{const payload=await lr.json();if(payload&&payload.date)latest=payload}catch(e){}
+   }
+   const byDate=new Map(history.filter(x=>x&&x.date).map(x=>[iso(x.date),x]));
    if(latest)byDate.set(iso(latest.date),latest);
-   S.all[key]={latest,history:[...byDate.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date)))};
+   const ordered=[...byDate.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date)));
+   if(!ordered.length)throw new Error("latest and history are unavailable or empty");
+   S.all[key]={latest:latest||ordered.at(-1),history:ordered};
   }catch(e){S.all[key]={latest:null,history:[],error:String(e)}}
  }));
  const arr=snapshots(S.board);
  S.selected=arr.length?arr.at(-1).date:"";
- const ok=Object.values(S.all).some(x=>x.history.length);
+ const connected=Object.values(S.all).filter(x=>x.history.length).length;
  S.lastLoaded=new Date().toLocaleString("zh-CN");
- $("#status").textContent=ok?"● 数据已连接":"● 暂无可用数据";
+ $("#status").textContent=connected?("● 已连接 "+connected+" / 2 个市场"):"● 暂无可用数据";
  S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="刷新数据";
  render();
 }
