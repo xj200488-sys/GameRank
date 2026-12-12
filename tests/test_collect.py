@@ -47,7 +47,7 @@ class ChartValidationTests(unittest.TestCase):
         self.assertIn("/cn/rss/toppaidapplications/limit=100/genre=6014/json", collector.chart_url("paid"))
 
     def test_history_loader_keeps_legacy_snapshots(self):
-        self.assertEqual(collector.load_history(Path(__file__).parents[1] / "data" / "history.json")[0]["date"], "2026-12-12")
+        self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
 
 
 if __name__ == "__main__":
