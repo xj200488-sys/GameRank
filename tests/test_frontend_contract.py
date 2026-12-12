@@ -42,7 +42,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("/limit=20/genre={GENRE_ID}/json", collector)
         self.assertIn("if not 10 <= len(apps) <= 20:", collector)
         self.assertIn("真实返回条目 / Top 20", html)
-        self.assertNotIn("id=\\\"more\\\"", html)
+        self.assertNotIn('id="more"', html)
 
     def test_page_javascript_parses(self):
         node = shutil.which("node")
