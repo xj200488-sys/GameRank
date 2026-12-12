@@ -35,7 +35,7 @@ def fetch_chart(kind):
                     "id": entry.get("id", {}).get("attributes", {}).get("im:id"),
                     "name": entry.get("im:name", {}).get("label", "未知游戏"),
                     "artist": entry.get("im:artist", {}).get("label", ""),
-                    "url": entry.get("link", {}).get("attributes", {}).get("href", ""),
+                    "url": next((link.get("attributes", {}).get("href", "") for link in (entry.get("link") or []) if isinstance(link, dict)), ""),
                     "artwork": images[-1].get("label", "") if images else "",
                     "category": category,
                 })
