@@ -20,7 +20,7 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 ### Apple App Store RSS
 
 - Public Apple RSS feed, country storefront `us` or `cn`.
-- Games category (genre ID `6014`), Top Free and Top Paid, limit 100.
+- Games category (genre ID `6014`), Top Free and Top Paid, limit 20.
 - Collector: `scripts/collect.py`.
 - Current snapshots: `data/latest-us.json`, `data/latest.json`.
 - Historical snapshots: `data/history-us.json`, `data/history.json`.
