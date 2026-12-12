@@ -1609,12 +1609,15 @@
   },
   {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T00:51:40+08:00",
+    "updated_at": "2026-12-13T00:55:45+08:00",
     "market": {
       "country": "China mainland",
+      "country_code": "cn",
       "storefront": "cn",
       "platform": "iOS",
-      "category": "Games"
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
     },
     "free": [
       {
@@ -3223,27 +3226,31 @@
     "provenance": {
       "free": {
         "provider": "Apple App Store RSS",
+        "source_type": "apple_official_rss",
         "endpoint": "https://itunes.apple.com/cn/rss/topfreeapplications/limit=100/genre=6014/json",
         "storefront": "cn",
         "platform": "iOS",
+        "device": "iPhone",
         "category": "Games",
         "chart": "Top Free",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T00:51:41+08:00",
-        "feed_updated_at": "2026-12-12T08:50:25-07:00",
+        "fetched_at": "2026-12-13T00:55:46+08:00",
+        "feed_updated_at": "2026-12-12T08:55:45-07:00",
         "entry_count": 100,
         "sha256": "b06606d5f28a6c4324ed8557581ababb9617b9134c036cf2811c3c543e0783c1"
       },
       "paid": {
         "provider": "Apple App Store RSS",
+        "source_type": "apple_official_rss",
         "endpoint": "https://itunes.apple.com/cn/rss/toppaidapplications/limit=100/genre=6014/json",
         "storefront": "cn",
         "platform": "iOS",
+        "device": "iPhone",
         "category": "Games",
         "chart": "Top Paid",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T00:51:41+08:00",
-        "feed_updated_at": "2026-12-12T08:50:26-07:00",
+        "fetched_at": "2026-12-13T00:55:47+08:00",
+        "feed_updated_at": "2026-12-12T08:55:46-07:00",
         "entry_count": 100,
         "sha256": "92b71e3434703af39aeb0d884b79017929c262e7bee6c07b3dc4fe3a213158d8"
       }
