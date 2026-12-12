@@ -37,6 +37,23 @@ class HistoricalDataIntegrityTests(unittest.TestCase):
     def test_us_history_is_valid(self):
         self.check_history("history-us.json", "us")
 
+    def test_pastcharts_monthly_snapshots_keep_auditable_provenance(self):
+        history = json.loads((ROOT / "data" / "history-us.json").read_text(encoding="utf-8"))
+        monthly = [
+            item for item in history
+            if item.get("provenance", {}).get("free", {}).get("source_type") == "pastcharts_monthly_archive"
+        ]
+        self.assertGreaterEqual(len(monthly), 20)
+        for item in monthly:
+            for chart in ("free", "paid"):
+                rows = item[chart]
+                source = item["provenance"][chart]
+                self.assertEqual(source["provider"], "PastCharts")
+                self.assertEqual(source["source_type"], "pastcharts_monthly_archive")
+                self.assertTrue(source["endpoint"].endswith(".csv.gz"))
+                self.assertEqual(source["entry_count"], len(rows))
+                self.assertEqual(len(source["sha256"]), 64)
+
     def test_latest_files_match_latest_history_dates(self):
         for latest_name, history_name in (("latest.json", "history.json"), ("latest-us.json", "history-us.json")):
             latest = json.loads((ROOT / "data" / latest_name).read_text(encoding="utf-8"))
