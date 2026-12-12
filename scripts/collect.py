@@ -112,6 +112,48 @@ def atomic_json(path, value):
             os.unlink(tmp)
 
 
+def top20_rows(rows):
+    """Return a stable, de-duplicated Top 20 while preserving source ranks."""
+    ranked = []
+    seen = set()
+    for index, game in enumerate(rows if isinstance(rows, list) else [], start=1):
+        if not isinstance(game, dict) or not game.get("id"):
+            continue
+        app_id = str(game["id"])
+        if app_id in seen:
+            continue
+        seen.add(app_id)
+        try:
+            rank = int(game.get("rank") or index)
+        except (TypeError, ValueError):
+            rank = index
+        if rank < 1:
+            rank = index
+        ranked.append((rank, index, game))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    return [{**game, "id": str(game["id"]), "rank": rank}
+            for rank, _, game in ranked[:20]]
+
+
+def normalize_history_snapshot(snapshot):
+    """Normalize every stored snapshot to the same Top 20 contract."""
+    item = dict(snapshot)
+    provenance = dict(item.get("provenance") or {})
+    for chart in ("free", "paid"):
+        rows = top20_rows(item.get(chart))
+        item[chart] = rows
+        metadata = provenance.get(chart)
+        if isinstance(metadata, dict):
+            metadata = dict(metadata)
+            canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            metadata["entry_count"] = len(rows)
+            metadata["sha256"] = hashlib.sha256(canonical).hexdigest()
+            metadata["stored_limit"] = 20
+            provenance[chart] = metadata
+    item["provenance"] = provenance
+    return item
+
+
 def load_history(path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -153,10 +195,10 @@ def collect_market(country, now):
     # Keep free and paid charts for a market in one validated daily snapshot.
     free, free_source = fetch_chart("free", country)
     paid, paid_source = fetch_chart("paid", country)
-    snapshot = build_snapshot(country, now, free, free_source, paid, paid_source)
+    snapshot = normalize_history_snapshot(build_snapshot(country, now, free, free_source, paid, paid_source))
 
     latest_path, history_path = market_paths(country)
-    history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
+    history = [normalize_history_snapshot(x) for x in load_history(history_path) if x.get("date") != snapshot["date"]]
     history.append(snapshot)
     history.sort(key=lambda x: x.get("date", ""))
     history = history[-HISTORY_DAYS:]
