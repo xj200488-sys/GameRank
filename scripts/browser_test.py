@@ -47,7 +47,7 @@ async def main():
             await page.locator("#search").fill("")
             await page.locator("#ranking .game").first.click()
             assert await page.locator("#ranking .detail").is_visible()
-            assert "近 7 天小时玩家趋势" in await page.locator("#ranking .detail").inner_text()
+            assert "可用小时历史趋势" in await page.locator("#ranking .detail").inner_text()
             assert await page.locator("#ranking .detail svg.spark").count()==1
             await page.locator("#insightTab").click()
             assert await page.locator("#backdrop").is_visible()
