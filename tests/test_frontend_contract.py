@@ -35,6 +35,15 @@ class FrontendContractTests(unittest.TestCase):
         ):
             self.assertIn(feature, html)
 
+    def test_top_20_scope_is_consistent(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
+        self.assertIn("/limit=20/genre=6014/json", html)
+        self.assertIn("/limit=20/genre={GENRE_ID}/json", collector)
+        self.assertIn("if not 10 <= len(apps) <= 20:", collector)
+        self.assertIn("真实返回条目 / Top 20", html)
+        self.assertNotIn("id=\\\"more\\\"", html)
+
     def test_page_javascript_parses(self):
         node = shutil.which("node")
         if not node:
