@@ -191,8 +191,8 @@ def load_history(path):
 
 
 def collect():
-    # PastCharts dates are UTC. The last completed UTC date is the safe backfill boundary.
-    latest_completed = datetime.now(timezone.utc).date() - timedelta(days=1)
+    # PastCharts dates are UTC. Try today as well; unpublished rows simply fail validation and are skipped.
+    latest_completed = datetime.now(timezone.utc).date()
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     history_path = DATA / "history-us.json"
     latest_path = DATA / "latest-us.json"
