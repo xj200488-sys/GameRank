@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-11",
-    "updated_at": "2026-12-12T17:46:16Z",
+    "updated_at": "2026-12-12T17:46:59Z",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -817,7 +817,7 @@
       "source_type": "pastcharts_daily_archive",
       "endpoint": "https://pastcharts.com/charts/google-play/us/free/games/2026-12-11/data.json",
       "source_note": "Daily archived public chart; rankings and app metadata remain subject to Google Play terms.",
-      "fetched_at": "2026-12-12T17:46:16Z",
+      "fetched_at": "2026-12-12T17:46:59Z",
       "entry_count": 100,
       "sha256": "7c4b9b2e0c7776e51c788aeeec4cefdffee868cc749a8e3d0a38ff462f763d92"
     }
