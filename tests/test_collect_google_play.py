@@ -49,6 +49,12 @@ class GooglePlayNormalizationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector.normalize(data, "2026-12-12")
 
+    def test_rejects_non_game_category(self):
+        data = self.payload()
+        data["category"] = "All apps"
+        with self.assertRaises(ValueError):
+            collector.normalize(data, "2026-12-12")
+
     def test_snapshot_keeps_source_provenance(self):
         rows = collector.normalize(self.payload(), "2026-12-12")
         snap = collector.snapshot_for("2026-12-12", rows, "https://pastcharts.com/example", "2026-12-13T00:00:00Z")
