@@ -32,20 +32,18 @@ SHA-256 用于发现归档文件内容是否发生变化，不代表 Apple 对�
 
 使用第三方记录回填前，必须逐条核实：日期、国家 storefront、iOS 平台、Games 分类、免费/付费类型、完整榜单条目和稳定 App ID。若只公开 Top 10、周度变化摘要或历史排名摘要，则不足以恢复 Top 100 的逐日快照。
 
-## 4. AppWinners 可核验逐日档案
+## 4. 第三方历史来源与使用边界
 
-AppWinners 提供中国区 iPhone Games 免费榜和付费榜的每日历史页，页面逐日列出榜位，并说明其每日约 06:00 UTC 从公开商店榜单采样。GameRank 的回填程序 `scripts/backfill_appwinners.py` 只读取明确标注日期的归档页，提取稳定 App Store ID 和榜单顺序，并分别保存免费榜、付费榜的来源 URL、观测日期、抓取时间、条目数及 SHA-256。归档来源标记为 `source_type: third_party_archive`，不伪装为 Apple RSS。
+AppWinners 提供中国区 iPhone Games 免费榜和付费榜的逐日档案页，可用于人工核对日期和榜单口径：[免费榜档案](https://appwinners.eu/charts/ios/cn/free/games/archive)、[付费榜档案](https://appwinners.eu/charts/ios/cn/paid/games/archive)、[采集方法](https://appwinners.eu/methodology)。其 FAQ 说明每日约 06:00 UTC 采样；但其使用条款明确禁止对站点/数据主机进行过量自动请求，并禁止转售为批量数据集。因此，在取得提供方明确许可前，GameRank 不会自动抓取并公开复制其整份 Top 100 档案。仅有网页可见并不等于获得批量再发布许可。
 
-- [AppWinners 免费榜历史目录](https://appwinners.eu/charts/ios/cn/free/games/archive)
-- [AppWinners 付费榜历史目录](https://appwinners.eu/charts/ios/cn/paid/games/archive)
-- [采集方法说明](https://appwinners.eu/methodology)
+PastCharts 提供免密钥的公开 CSV/JSON 历史下载，但其当前公开的按国家批量文件清单不包含中国 storefront；因此不能将其他国家数据代替中国区数据。[数据下载说明](https://pastcharts.com/data/)。Appdex 提供可自由使用并要求署名的每日榜单文件，但目前公开数据不是可核验的中国区 Games 免费榜/付费榜七日逐日完整归档。[Appdex 数据说明](https://tools.appdex.co/app-store-data)。
 
-如果某日已有 Apple 官方快照，回填程序不会覆盖它，只会附加第三方交叉核验信息。免费榜和付费榜必须同日都成功解析、且各自有 10–100 个唯一 App ID，才会导入该日期；任一榜单缺失则整日跳过。每日工作流会在官方采集后运行回填程序，补齐最近七个自然日中可核验的归档日。
+在获得书面授权或找到许可明确、口径完全匹配的来源前，第三方数据只用于交叉核验和来源研究，不进入 GameRank 主历史文件。
 
 ## 5. 历史回填政策
 
-- 只导入可直接核验的逐日榜单记录。
-- 第三方回填必须保留原始来源 URL、来源采样时间、导入时间和来源标识，并标注 source_type: third_party_archive，不能伪装成 Apple RSS 实时抓取。
+- 只导入可直接核验且许可允许再发布的逐日榜单记录。
+- 第三方回填必须保留原始来源 URL、来源采样时间、导入时间和来源标识，并标注 `source_type: third_party_archive`，不能伪装成 Apple RSS 实时抓取。
 - 不得将跨国家、跨平台、畅销榜、非 Games 分类或周度摘要拼接成 GameRank 的每日免费榜/付费榜。
 - 无法核实的日期留空；折线图不得插值，连续上升分析不得跨越缺失日期。
 
