@@ -35,8 +35,9 @@ For audit date 2026-12-13, the seven calendar dates are Dec 7–13 inclusive.
 
 - AppWinners displayed Dec 7, 8, 9, 10, 11 and 12 for all four chart archives (6 of 7 dates); Dec 6 was absent and Dec 13 had not yet appeared in the archive.
 - GameRank's own Apple RSS snapshot for Dec 13 is a separate observation and applies only to that exact date.
-- This does not make a continuous seven-day series: Dec 6 remains missing, and third-party snapshots must not be bulk-imported without permission.
-- GameQuant's open dataset ends Dec 7 and only includes Top Free Games at Top 25, so it cannot fill Dec 6 or the paid charts.
+- Combining AppWinners' six archived dates (Dec 7–12) with GameRank's own Apple RSS snapshot on Dec 13 gives source-level observations for all seven calendar dates, for each of the four charts.
+- This is not yet a seven-day series inside GameRank: its own stored data remains 2/7 for each chart. The six AppWinners snapshots are not mirrored into GameRank because bulk-reuse permission is not confirmed.
+- Dec 6 is outside the requested Dec 7–13 window. GameQuant's open dataset ends Dec 7 and only includes Top Free Games at Top 25, so it does not add useful coverage to the current seven-day window.
 
 ## Implementation decision
 
