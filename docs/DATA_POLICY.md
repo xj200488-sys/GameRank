@@ -13,7 +13,7 @@ The collector requests up to 100 entries per chart. The feed may return fewer th
 
 The US Top Free backfill script uses the PastCharts daily archive when an archive exists and passes validation. Such records retain provider, source_type, endpoint, timestamp, digest, and an attribution note. This does not establish a general license to redistribute every underlying Apple field.
 
-No equivalent historical source is assumed for US Top Paid or China Top Free / Top Paid. Those series accumulate from successful daily collection unless a source is separately evaluated and approved.
+No equivalent historical source is currently listed for China Top Free / Top Paid. Those series accumulate from successful daily collection unless a source is separately evaluated and approved. PastCharts' published App Store country list currently includes the US but not mainland China.
 
 ## Missing dates
 
