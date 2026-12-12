@@ -31,7 +31,7 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 ## Historical source audit
 
 - See [docs/SOURCE_AUDIT.md](docs/SOURCE_AUDIT.md) for the free-source, coverage and reuse-rights audit.
-- AppWinners publishes daily archives for all four requested iPhone Games charts and currently lists six of the seven dates from 2026-12-07 through 2026-12-13. Its terms allow quoting individual ranks with a link but do not clearly authorize bulk republication, so GameRank links to the original archive pages rather than mirroring the full charts.
+- AppWinners publishes daily archives for all four requested iPhone Games charts and currently lists 2026-12-07 through 2026-12-12. Combined with GameRank's own Apple RSS snapshot for 2026-12-13, source-level observations exist for all seven dates from 2026-12-07 through 2026-12-13. AppWinners' terms allow quoting individual ranks with a link but do not clearly authorize bulk republication, so GameRank links to the original archive pages rather than mirroring the full charts; its internal data files still show only 2/7 days for each chart.
 - Original archives: [US Top Free](https://appwinners.eu/charts/ios/us/free/games/archive) · [US Top Paid](https://appwinners.eu/charts/ios/us/paid/games/archive) · [China Top Free](https://appwinners.eu/charts/ios/cn/free/games/archive) · [China Top Paid](https://appwinners.eu/charts/ios/cn/paid/games/archive).
 
 ## Automation
