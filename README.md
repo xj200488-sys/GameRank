@@ -56,3 +56,33 @@ https://xj200488-sys.github.io/GameRank/
 - US Top Free backfill is available through PastCharts, but Top Paid historical backfill is not assumed. Paid history accumulates from the project's own daily Apple RSS collection.
 - Storefront charts are relative rankings, not direct measures of demand. Rank #1 in one market does not imply the same number of downloads as rank #1 in another.
 - App metadata and artwork are displayed as references to App Store entries. GameRank is independent and is not affiliated with Apple.
+
+
+## Product features
+
+- Movement filters for rising, falling, new entries, and unchanged games.
+- Per-game best / worst observed rank and real sample count.
+- Seven-day coverage calendar for the selected market and chart.
+- Source timestamps and SHA-256 digest shown with the selected snapshot.
+- CSV export for the selected chart date.
+- Manual refresh for the static JSON snapshots.
+
+## Project documentation
+
+- [Product specification and roadmap](docs/PRODUCT_SPEC.md)
+- [Data source, integrity, and rights policy](docs/DATA_POLICY.md)
+- [One-minute evaluation demo script](docs/DEMO_SCRIPT.md)
+
+## Quality checks
+
+The project includes Python unit tests, front-end JavaScript syntax checks, static data-integrity checks, and Playwright browser smoke tests for the US / China storefront and free / paid chart flows.
+
+Run locally:
+
+\`\`\`bash
+python -m unittest discover -s tests -v
+python scripts/quality_test.py
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser_test.py
+\`\`\`
