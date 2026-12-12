@@ -1,0 +1,49 @@
+import json
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parents[1]
+
+
+class HistoricalDataIntegrityTests(unittest.TestCase):
+    def check_history(self, filename, storefront):
+        path = ROOT / "data" / filename
+        history = json.loads(path.read_text(encoding="utf-8"))
+        self.assertIsInstance(history, list)
+        dates = [item.get("date") for item in history]
+        self.assertEqual(dates, sorted(set(dates)), f"{filename}: dates must be unique and sorted")
+        for item in history:
+            date.fromisoformat(item["date"])
+            market = item.get("market", {})
+            if market:
+                self.assertEqual(market.get("storefront"), storefront)
+                self.assertEqual(market.get("platform"), "iOS")
+                self.assertEqual(market.get("category"), "Games")
+            for chart in ("free", "paid"):
+                rows = item.get(chart, [])
+                self.assertIsInstance(rows, list)
+                if rows:
+                    self.assertGreaterEqual(len(rows), 10)
+                    self.assertLessEqual(len(rows), 100)
+                    ids = [str(row.get("id", "")) for row in rows]
+                    self.assertTrue(all(ids))
+                    self.assertEqual(len(ids), len(set(ids)), f"{filename} {item['date']} {chart}: duplicate IDs")
+                    self.assertTrue(all(row.get("name") for row in rows))
+
+    def test_china_history_is_valid(self):
+        self.check_history("history.json", "cn")
+
+    def test_us_history_is_valid(self):
+        self.check_history("history-us.json", "us")
+
+    def test_latest_files_match_latest_history_dates(self):
+        for latest_name, history_name in (("latest.json", "history.json"), ("latest-us.json", "history-us.json")):
+            latest = json.loads((ROOT / "data" / latest_name).read_text(encoding="utf-8"))
+            history = json.loads((ROOT / "data" / history_name).read_text(encoding="utf-8"))
+            self.assertTrue(history)
+            self.assertEqual(latest["date"], history[-1]["date"])
+
+
+if __name__ == "__main__":
+    unittest.main()
