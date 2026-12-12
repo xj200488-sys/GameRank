@@ -99,7 +99,7 @@ def parse_chart(html, expected_date, chart, url, current_by_id):
     display_date = datetime.strptime(expected_date, "%Y-%m-%d").strftime("%d %b %Y")
     if not re.search(r"Snapshot from\s+" + re.escape(display_date), html, re.I):
         raise ValueError(f"page does not confirm snapshot date {expected_date}")
-    count_match = re.search(r"Snapshot from\\s+" + re.escape(display_date) + r"\\s*·\\s*(\\d+)\\s+apps", html, re.I)
+    count_match = re.search(r"Snapshot from\s+" + re.escape(display_date) + r"\s*·\s*(\d+)\s+apps", html, re.I)
     if not count_match:
         raise ValueError("snapshot page does not expose its chart entry count")
     expected_count = int(count_match.group(1))
