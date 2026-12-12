@@ -18,6 +18,20 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("Google Play", html)
         self.assertNotIn("us-android", html)
 
+    def test_analytics_controls_and_transparency_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for feature in (
+            'id="movementFilter"',
+            'id="exportCsv"',
+            'id="refreshData"',
+            "历史排名趋势",
+            "SHA-256",
+            "PastCharts 月度 CSV 归档",
+            "来源说明",
+            "daydot",
+        ):
+            self.assertIn(feature, html)
+
     def test_page_javascript_parses(self):
         node = shutil.which("node")
         if not node:
