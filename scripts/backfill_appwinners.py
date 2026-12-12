@@ -96,7 +96,8 @@ def clean_fallback_name(text):
 
 
 def parse_chart(html, expected_date, chart, url, current_by_id):
-    if not re.search(r"Snapshot from\s+" + re.escape(expected_date), html, re.I):
+    display_date = datetime.strptime(expected_date, "%Y-%m-%d").strftime("%d %b %Y")
+    if not re.search(r"Snapshot from\s+" + re.escape(display_date), html, re.I):
         raise ValueError(f"page does not confirm snapshot date {expected_date}")
     parser = ChartLinkParser()
     parser.feed(html)
