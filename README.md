@@ -1,62 +1,35 @@
-# GameRank 5.0
+# GameRank 6.0 — Steam + Roblox
 
-GameRank 是一个面向 Apple App Store iPhone Games 分类的双市场游戏排行榜与趋势观察平台，覆盖中国区（CN）和美国区（US）。
+GameRank 已升级为双平台游戏热度观察站，聚焦 Steam PC 游戏与 Roblox 热门体验。两类榜单分别展示，不混算跨平台市场份额。
 
-## 数据功能
+## 平台与指标
 
-- 中国区、美国区分别展示免费榜与付费榜，各最多 100 款。
-- 两个市场均使用 Apple 官方公开 RSS，Games 分类 genre ID 6014。
-- 按真实采集日期浏览历史快照；缺失日期保持缺失，不补零、不插值、不伪造。
-- 使用稳定的 App Store ID 对比相邻两个成功采集日。
-- 每份榜单快照保留来源、storefront、iPhone 平台、Games 分类、采集时间、Apple feed 更新时间、条目数和 SHA-256。
-- 每日采集两地四份榜单；四份榜单全部通过校验后才写入两个市场的归档文件。
-- 每个市场独立保留最近 90 个真实采集日期。
+### Steam
+- 数据源：Steam 官方 Web API ISteamChartsService/GetMostPlayedGames。
+- 展示 Steam 官方 Most Played 排名；当前在线人数只在数据源明确返回时记录，不使用估算值。
+- 游戏名称、开发者、封面和商店链接由 Steam Store 公共应用详情补充。
+- Steam 当前榜单不提供任意日期的官方回溯接口；GameRank 从首次成功采集起建立自己的逐日历史。
 
-## 数据口径与来源
+### Roblox
+- 数据源：BloxScout 公共 Roblox 排名 API /api/v1/rankings/playing。
+- 指标：当前正在游玩人数（concurrent players），不是日活、访问量或收入。
+- 这是第三方数据服务，不是 Roblox 官方认证榜单；页面和数据文件保留服务商署名与来源信息。接口可用性、字段和排序口径可能变化。
 
-**主数据源：Apple App Store 官方公开 RSS。**
+## 历史与自动更新
+- data/latest-steam.json / data/history-steam.json：Steam 最新快照与历史。
+- data/latest-roblox.json / data/history-roblox.json：Roblox 最新快照与历史。
+- 每日 UTC 13:00（北京时间 21:00）由 GitHub Actions 自动采集，也支持手动触发。
+- 每个平台保留最近 90 个真实采集日期；同一天重跑会替换当天快照。
+- 每份榜单记录来源、接口、采集时间、条目数和 SHA-256。
+- 历史不补零、不插值、不伪造；满七个真实日期后才具备七日历史覆盖。
 
-| 市场 | 免费榜 | 付费榜 |
-|---|---|---|
-| 中国区 | https://itunes.apple.com/cn/rss/topfreeapplications/limit=100/genre=6014/json | https://itunes.apple.com/cn/rss/toppaidapplications/limit=100/genre=6014/json |
-| 美国区 | https://itunes.apple.com/us/rss/topfreeapplications/limit=100/genre=6014/json | https://itunes.apple.com/us/rss/toppaidapplications/limit=100/genre=6014/json |
-
-排名按 RSS 返回顺序从 1 开始。榜单代表 Apple 在采集时点公开的榜单顺序，不是下载量或收入数据。Apple 榜单可能在一天内多次变化，因此 GameRank 的每日快照是固定采集时点的观测值，不代表全天最高/最终排名。
-
-## 数据文件
-
-- 中国区：`data/latest.json`、`data/history.json`
-- 美国区：`data/latest-us.json`、`data/history-us.json`
-
-两个市场分开归档，避免同一日期的不同 storefront 相互覆盖。每个快照的 `provenance.free` 与 `provenance.paid` 保存请求 endpoint、storefront、平台、设备、分类、榜单类型、genre ID、采集时间、feed 更新时间、返回条目数和规范化榜单 SHA-256。
-
-第三方历史页面只用于日期与榜位交叉核验。未经提供方明确许可，不会自动抓取并批量再发布第三方完整 Top 100。
-
-## 历史数据完整性
-
-历史文件只保存实际采集的日期。七日趋势必须有七个真实日期的可用快照；中间缺日时，界面和分析应明确显示实际覆盖天数，不得把周度变化摘要当作逐日数据。
-
-旧版中国区快照保留原样，不追溯伪造来源元数据或哈希。美国区从双市场采集器首次成功运行后开始建立独立历史；不会把第三方页面中的排名伪装成 Apple 官方采集。
-
-## 自动更新
-
-GitHub Actions 工作流位于 `.github/workflows/daily-gamerank.yml`。
-
-- 每日北京时间 21:00 自动运行（UTC 13:00）。
-- 支持在 GitHub Actions 页面手动运行。
-- 运行前执行单元测试；采集后分别校验 CN/US 的榜单条数、来源、storefront、设备、分类、哈希和日期唯一性。
-- 只有中国和美国四份榜单全部采集并通过校验后才发布快照。
-- 仅在数据文件变化时提交更新。
+## 指标边界
+Steam 与 Roblox 的玩家统计定义和平台范围不同，不可直接相加或解释为全球玩家市场份额。榜位变化只表示榜单位置变化，不等同于新增玩家、下载量、收入或用户留存。
 
 ## 本地测试
-
 ```bash
 python -m unittest discover -s tests -v
-python scripts/collect.py
+python scripts/collect_platforms.py
 ```
-
-## GitHub Pages
-
-Settings → Pages → Deploy from a branch → main → /(root)。
 
 网站：https://xj200488-sys.github.io/GameRank/
