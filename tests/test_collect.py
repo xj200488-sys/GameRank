@@ -71,6 +71,19 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(mocked.call_count, 2)
         self.assertEqual([call.args[0] for call in mocked.call_args_list], ["cn", "us"])
 
+    def test_history_snapshots_are_normalized_to_top_twenty(self):
+        rows = [{"id": str(i), "name": f"Game {i}", "rank": i} for i in range(1, 31)]
+        snap = collector.normalize_history_snapshot({"date": "2026-12-13", "free": rows, "paid": rows, "provenance": {}})
+        self.assertEqual(len(snap["free"]), 20)
+        self.assertEqual(snap["free"][0]["rank"], 1)
+        self.assertEqual(snap["free"][-1]["rank"], 20)
+
+    def test_history_normalization_removes_duplicate_ids(self):
+        rows = [{"id": "1", "name": "Game A", "rank": 1}, {"id": "1", "name": "Duplicate", "rank": 2}]
+        normalized = collector.top20_rows(rows)
+        self.assertEqual(len(normalized), 1)
+        self.assertEqual(normalized[0]["name"], "Game A")
+
     def test_history_loader_keeps_legacy_snapshots(self):
         self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
 
