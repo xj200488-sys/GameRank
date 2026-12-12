@@ -97,7 +97,7 @@ function boardGames(board){
  const snap=chosenFor(board);return snap?.games||[];
 }
 function chosenFor(board){
- const arr=snapshots(board);return arr.find(x=>iso(x.date)===iso(S.selectedForBoard?.[board]||S.all[board]?.latest?.date))||arr.at(-1)||null;
+ const arr=snapshots(board);return arr.find(x=>iso(x.date)===iso(S.selected))||arr.at(-1)||null;
 }
 function renderMetrics(snap){
  const games=snap?.games||[],moves=games.map(g=>rankMove(g,snap)).filter(x=>x!==null);
@@ -123,7 +123,7 @@ function findCounterpart(game,otherBoard){
  return other.games.find(x=>x.name.trim().toLocaleLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,"")===key)||null;
 }
 function renderHistory(snap){
- const arr=snapshots(S.board),days=arr.length,week=arr.slice(-7),complete=week.length===7;
+ const arr=snapshots(S.board),days=arr.length,week=arr.slice(-7),complete=week.length===7&&((Date.parse(week.at(-1).date+"T00:00:00Z")-Date.parse(week[0].date+"T00:00:00Z"))/86400000===6);
  $("#historyCount").textContent=days+" 个归档日期";
  $("#historyAnalysis").innerHTML='<div class="analysisgrid"><div class="analysiscard"><b>七日覆盖</b><strong>'+(complete?"7 / 7":week.length+" / 7")+'</strong><small>'+(complete?"最近七个归档日期均有数据":"只统计已存在的真实归档，不生成虚假历史")+'</small></div><div class="analysiscard"><b>历史区间</b><strong style="font-size:15px">'+(arr.length?iso(arr[0].date)+" — "+iso(arr.at(-1).date):"暂无")+'</strong><small>数据来源：'+(CFG[S.board].type==="google"?"PastCharts":"Apple App Store RSS")+'</small></div></div>';
 }
@@ -133,7 +133,7 @@ function renderComparison(){
  const map=new Map(android.games.map(g=>[g.name.trim().toLowerCase(),g]));
  const shared=ios.games.map(g=>({ios:g,android:map.get(g.name.trim().toLowerCase())})).filter(x=>x.android);
  $("#compareCount").textContent=shared.length+" 款共同上榜";
- $("#comparison").innerHTML=shared.length?'<div class="compare"><table><thead><tr><th>共同上榜游戏</th><th>App Store</th><th>Google Play</th><th>名次差</th></tr></thead><tbody>'+shared.slice(0,15).map(x=>'<tr><td>'+esc(x.ios.name)+'</td><td>#'+x.ios.rank+'</td><td>#'+x.android.rank+'</td><td>'+Math.abs(x.ios.rank-x.android.rank)+' 位</td></tr>').join("")+'</tbody></table></div><p class="note">按游戏名称进行自动匹配，名称差异或地区版本不同可能造成漏配；两家商店的名次口径独立，不能视为下载量的直接比较。</p>':'<div class="empty">当前两个 Top 100 没有匹配到同名游戏。</div>';
+ $("#comparison").innerHTML=shared.length?'<p class="note">对比日期：App Store '+iso(ios.date)+' · Google Play '+iso(android.date)+'</p><div class="compare"><table><thead><tr><th>共同上榜游戏</th><th>App Store</th><th>Google Play</th><th>名次差</th></tr></thead><tbody>'+shared.slice(0,15).map(x=>'<tr><td>'+esc(x.ios.name)+'</td><td>#'+x.ios.rank+'</td><td>#'+x.android.rank+'</td><td>'+Math.abs(x.ios.rank-x.android.rank)+' 位</td></tr>').join("")+'</tbody></table></div><p class="note">按游戏名称进行自动匹配，名称差异或地区版本不同可能造成漏配；两家商店的名次口径独立，不能视为下载量的直接比较。</p>':'<div class="empty">当前两个 Top 100 没有匹配到同名游戏。</div>';
 }
 function render(){
  const snap=chosen(),cfg=CFG[S.board];
