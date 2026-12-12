@@ -47,6 +47,7 @@
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div><button class="more" id="more" hidden>加载更多</button>
 </section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
+<section class="panel"><div class="panelhead"><div><h2>中美共同上榜</h2><p>按 App Store 应用 ID 匹配同一款游戏</p></div><span class="hint" id="sharedCount"></span></div><div id="marketCompare"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
 <footer class="foot">GameRank · 独立数据观察项目，非 Apple 官方产品。<br>排名代表商店公开榜位，不代表下载量、活跃玩家数或收入。<br><a href="https://www.apple.com/itunes/affiliates/resources/documentation/itunes-store-web-service-search-api.html" target="_blank" rel="noopener">Apple RSS 文档</a> · <a href="https://pastcharts.com/data/" target="_blank" rel="noopener">PastCharts 历史数据</a> · <a href="https://pastcharts.com/about/" target="_blank" rel="noopener">PastCharts 使用说明</a></footer>
@@ -70,7 +71,7 @@ function normalize(raw){
 }
 function snapshots(board){
  const raw=S.all[board]?.history||[];
- return raw.map(x=>normalizeFor(x,S.chart)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date));
+ return raw.map(x=>normalizeFor(x,S.chart)).filter(x=>x&&x.games.length>0).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function normalizeFor(raw,chart){
  if(!raw)return null;
@@ -145,6 +146,19 @@ function renderInsights(snap){
  $("#changeDate").textContent=snap.date+" vs "+prev.date;
  $("#insights").innerHTML='<div class="insight"><b>排名上升 / 下降</b><strong><span class="up">'+up+'</span> / <span class="down">'+down+'</span></strong><small>同一游戏 ID 与前一自然日比较；排名越靠前视为上升。</small></div><div class="insight"><b>新上榜 / 保持不变</b><strong>'+newCount+' / '+same+'</strong><small>新上榜仅在前一自然日快照存在时判定。</small></div>';
 }
+function renderMarketCompare(snap){
+ const otherBoard=S.board==="us-ios"?"cn-ios":"us-ios";
+ const other=snapshots(otherBoard).find(x=>x.date===snap?.date);
+ if(!snap||!other){
+  $("#sharedCount").textContent="缺少同日快照";
+  $("#marketCompare").innerHTML='<div class="empty">两个市场需要有相同日期的榜单快照，才能进行公平的同日比较。</div>';
+  return;
+ }
+ const otherById=new Map(other.games.map(g=>[g.id,g]));
+ const shared=snap.games.map(g=>({active:g,other:otherById.get(g.id)})).filter(x=>x.other);
+ $("#sharedCount").textContent=shared.length+" 款共同上榜";
+ $("#marketCompare").innerHTML=shared.length?'<div class="sourcebox"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th style="text-align:left;padding:8px">游戏</th><th style="text-align:right;padding:8px">'+(S.board==="us-ios"?"美国":"中国")+'</th><th style="text-align:right;padding:8px">'+(S.board==="us-ios"?"中国":"美国")+'</th><th style="text-align:right;padding:8px">名次差</th></tr></thead><tbody>'+shared.slice(0,12).map(x=>'<tr style="border-top:1px solid #e9eaf0"><td style="padding:8px">'+esc(x.active.name)+'</td><td style="text-align:right;padding:8px">#'+x.active.rank+'</td><td style="text-align:right;padding:8px">#'+x.other.rank+'</td><td style="text-align:right;padding:8px">'+Math.abs(x.active.rank-x.other.rank)+' 位</td></tr>').join("")+'</tbody></table><p class="note">按 Apple App Store 应用 ID 匹配，避免中英文名称差异造成误配。只比较同一天、同一榜单类型的名次；榜位不是下载量或收入。</p></div>':'<div class="empty">这两个市场当天没有相同 App ID 的游戏同时进入当前 Top 100。</div>';
+}
 function renderHistory(snap){
  const arr=snapshots(S.board),last=arr.at(-1),week=last?arr.filter(x=>Date.parse(last.date+"T00:00:00Z")-Date.parse(x.date+"T00:00:00Z")<7*86400000):[];
  const days=week.length,complete=days===7&&((Date.parse(week.at(-1).date+"T00:00:00Z")-Date.parse(week[0].date+"T00:00:00Z"))/86400000===6);
@@ -168,7 +182,7 @@ function render(){
  $("#date").value=S.selected||"";
  document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderList();renderInsights(snap);renderHistory(snap);renderSource(snap);
+ renderMetrics(snap);renderList();renderInsights(snap);renderMarketCompare(snap);renderHistory(snap);renderSource(snap);
 }
 async function loadAll(){
  $("#status").textContent="● 正在连接数据";
@@ -182,14 +196,14 @@ async function loadAll(){
    S.all[key]={latest,history:[...byDate.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date)))};
   }catch(e){S.all[key]={latest:null,history:[],error:String(e)}}
  }));
- const arr=S.all[S.board]?.history||[];
- S.selected=arr.length?iso(arr.at(-1).date):"";
+ const arr=snapshots(S.board);
+ S.selected=arr.length?arr.at(-1).date:"";
  const ok=Object.values(S.all).some(x=>x.history.length);
  $("#status").textContent=ok?"● 数据已连接":"● 暂无可用数据";
  render();
 }
-document.querySelectorAll(".board").forEach(b=>b.onclick=()=>{S.board=b.dataset.board;const arr=S.all[S.board]?.history||[];S.selected=arr.length?iso(arr.at(-1).date):"";S.limit=30;S.open=null;render()});
-document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{S.chart=b.dataset.chart;S.limit=30;S.open=null;render()});
+document.querySelectorAll(".board").forEach(b=>b.onclick=()=>{S.board=b.dataset.board;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.limit=30;S.open=null;render()});
+document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.limit=30;S.open=null;render()});
 $("#date").onchange=()=>{S.selected=$("#date").value;S.open=null;render()};
 $("#search").oninput=()=>{S.limit=30;renderList()};
 $("#sort").onchange=()=>renderList();
