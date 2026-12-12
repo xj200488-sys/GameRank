@@ -25,7 +25,7 @@ Google Play is intentionally out of scope. Both markets use the same storefront 
 - Current snapshots: `data/latest-us.json`, `data/latest.json`.
 - Historical snapshots: `data/history-us.json`, `data/history.json`.
 - Each current snapshot records the endpoint, storefront, device, category, chart type, fetch time, feed update time, entry count, and SHA-256 digest.
-- US historical free-chart backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts daily archive. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
+- US historical Top Free and Top Paid backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts monthly archives. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
 - Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
 
 ## Automation
@@ -53,7 +53,7 @@ https://xj200488-sys.github.io/GameRank/
 ## Limitations
 
 - China mainland history starts accumulating from the first successful automated collection; no missing past dates are invented.
-- US Top Free backfill is available through PastCharts, but Top Paid historical backfill is not assumed. Paid history accumulates from the project's own daily Apple RSS collection.
+- US Top Free and Top Paid history can be backfilled from PastCharts monthly archives where rows are available. China mainland history accumulates from the project's own daily Apple RSS collection.
 - Storefront charts are relative rankings, not direct measures of demand. Rank #1 in one market does not imply the same number of downloads as rank #1 in another.
 - App metadata and artwork are displayed as references to App Store entries. GameRank is independent and is not affiliated with Apple.
 
