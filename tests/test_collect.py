@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("collector", Path(__file__).parents[1] / "scripts" / "collect.py")
@@ -58,6 +59,13 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(snap["market"]["storefront"], "us")
         self.assertEqual(snap["market"]["category"], "Games")
         self.assertEqual(snap["provenance"]["free"]["storefront"], "us")
+
+    def test_one_market_failure_does_not_skip_the_other(self):
+        with patch.object(collector, "collect_market", side_effect=[RuntimeError("US feed down"), None]) as mocked:
+            with self.assertRaises(RuntimeError):
+                collector.main()
+        self.assertEqual(mocked.call_count, 2)
+        self.assertEqual([call.args[0] for call in mocked.call_args_list], ["cn", "us"])
 
     def test_history_loader_keeps_legacy_snapshots(self):
         self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
