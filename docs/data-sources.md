@@ -46,7 +46,9 @@ Ludens 页面说明游戏名称、描述、图标与商标归各自权利人所�
 
 ### App Store Tracker
 
-- [App Store Tracker 方法说明](https://www.appstoretracker.com/methodology)：覆盖 114 个 storefront 与 22 个 App Store 分类，Top Free 日历史从 2025-03-09 开始；未采集 Top Paid 或 Top Grossing。可作为中国/美国免费榜单的历史核验候选，但在确认其批量数据获取与再发布许可前，不自动抓取或公开复制。\n\n## 5. 历史回填政策
+- [App Store Tracker 方法说明](https://www.appstoretracker.com/methodology)：覆盖 114 个 storefront 与 22 个 App Store 分类，Top Free 日历史从 2025-03-09 开始；未采集 Top Paid 或 Top Grossing。可作为中国/美国免费榜单的历史核验候选，但在确认其批量数据获取与再发布许可前，不自动抓取或公开复制。
+
+## 5. 历史回填政策
 
 - 只导入可直接核验且许可允许再发布的逐日榜单记录。
 - 第三方回填必须保留原始来源 URL、来源采样时间、导入时间、来源标识，并标注 `source_type: third_party_archive`，不能伪装成 Apple RSS 实时抓取。
