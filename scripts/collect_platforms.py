@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """Collect daily Steam and Roblox popularity snapshots with provenance."""
-import hashlib,json,os,tempfile
+import hashlib,json,os,tempfile,time
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone
 from pathlib import Path
-from urllib.request import Request,urlopen
+from urllib.request import Request,urlopen\nfrom urllib.error import HTTPError,URLError
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"data";HISTORY_DAYS=90
 UA="GameRank/6.0 (+https://github.com/xj200488-sys/GameRank)"
 
 def get_json(url,timeout=30):
-    req=Request(url,headers={"User-Agent":UA,"Accept":"application/json"})
-    with urlopen(req,timeout=timeout) as r:return json.load(r)
+    last_error=None
+    for attempt in range(3):
+        try:
+            req=Request(url,headers={"User-Agent":UA,"Accept":"application/json"})
+            with urlopen(req,timeout=timeout) as r:return json.load(r)
+        except (HTTPError,URLError,TimeoutError) as exc:
+            last_error=exc
+            if isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504):raise
+            if attempt<2:time.sleep(2*(attempt+1))
+    raise RuntimeError(f"API request failed after retries: {url}: {last_error}")
 
 def sha(items):
     raw=json.dumps(items,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
@@ -77,7 +85,7 @@ def collect_steam(now):
     return games,source
 
 def collect_roblox(now):
-    endpoint="https://bloxscout.net/api/v1/rankings/playing?size=100"
+    endpoint="https://www.bloxscout.net/api/v1/rankings/playing?size=100"
     payload=get_json(endpoint);data=payload.get("data",payload)
     if isinstance(data,dict):data=data.get("items") or data.get("games") or data.get("rankings") or data.get("results") or []
     if not isinstance(data,list) or not 10<=len(data)<=100:raise ValueError("Roblox API must return 10-100 games")
