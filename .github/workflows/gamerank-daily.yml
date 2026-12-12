@@ -1,4 +1,4 @@
-name: GameRank daily market charts
+name: GameRank daily App Store charts
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: gamerank-daily-market-charts
+  group: gamerank-daily-app-store
   cancel-in-progress: false
 
 jobs:
@@ -26,18 +26,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run unit tests
+      - name: Run unit and frontend tests
         run: python -m unittest discover -s tests -v
-      - name: Collect Apple App Store US and China charts
+      - name: Collect Apple App Store charts for US and China
         run: python scripts/collect.py
-      - name: Backfill US App Store seven-day history
-        id: app_store_history
+      - name: Backfill recent US Top Free history
+        id: us_history
         continue-on-error: true
         run: python scripts/backfill_us_app_store_history.py
-      - name: Import seven-day Google Play US archive
-        id: google_play
-        continue-on-error: true
-        run: python scripts/collect_google_play.py
       - name: Commit verified snapshots
         run: |
           git config user.name "github-actions[bot]"
@@ -46,11 +42,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "No chart data changes."
           else
-            git commit -m "chore(data): update daily app store game charts"
+            git commit -m "chore(data): update daily App Store game charts"
             git push
           fi
-      - name: Report archive import status
-        if: steps.google_play.outcome != 'success' || steps.app_store_history.outcome != 'success'
+      - name: Report historical backfill status
+        if: steps.us_history.outcome != 'success'
         run: |
-          echo "::warning::At least one PastCharts historical import did not complete. Existing valid snapshots were preserved."
+          echo "::warning::US Top Free historical backfill did not complete. Existing verified snapshots were preserved."
           exit 1
