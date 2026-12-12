@@ -56,7 +56,7 @@ An app entry includes its stable App Store ID, display name, developer, App Stor
             v
     GitHub Pages <- static HTML + JSON data files
 
-The US Top Free archive backfill is a separate, explicitly attributed path. It does not imply that equivalent historical data is available for the other three chart series.
+The US Top Free and Top Paid monthly archive backfill is a separate, explicitly attributed path. It does not imply that equivalent historical data is available for the China storefront.
 
 ## Success criteria
 
