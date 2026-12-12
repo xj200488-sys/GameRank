@@ -26,14 +26,14 @@ async def main():
         assert free_first == expected_free_first, f"Free tab content mismatch: {free_first} != {expected_free_first}"
         await page.locator("#paidTab").click()
         await page.wait_for_function("document.querySelector('#paidTab').getAttribute('aria-selected') === 'true'")
-        await page.wait_for_function("(expected) => document.querySelector('.game-name')?.textContent?.trim() === expected", expected_paid_first)
+        await page.wait_for_function("(expected) => document.querySelector('.game-name')?.textContent?.trim() === expected", arg=expected_paid_first)
         paid_count = await page.locator(".game").count()
         assert paid_count == 100, f"Expected 100 paid games, got {paid_count}"
         paid_first = (await page.locator(".game-name").first.inner_text()).strip()
         assert paid_first == expected_paid_first, f"Paid tab content mismatch: {paid_first} != {expected_paid_first}"
         await page.locator("#freeTab").click()
         await page.wait_for_function("document.querySelector('#freeTab').getAttribute('aria-selected') === 'true'")
-        await page.wait_for_function("(expected) => document.querySelector('.game-name')?.textContent?.trim() === expected", expected_free_first)
+        await page.wait_for_function("(expected) => document.querySelector('.game-name')?.textContent?.trim() === expected", arg=expected_free_first)
         assert await page.locator(".game").count() == 100, "Switching back to free chart failed"
         app_links = await page.locator(".game-info a[href^='https://apps.apple.com/']").count()
         assert app_links > 0, "No App Store links rendered"
