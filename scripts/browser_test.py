@@ -20,10 +20,15 @@ async def main():
             browser=await p.chromium.launch()
             page=await browser.new_page(viewport={"width":390,"height":844},device_scale_factor=2)
             page.on("pageerror",lambda e:errors.append(str(e)))
+            async def mock_roblox_history(route):
+                await route.fulfill(status=200,content_type="application/json",body=json.dumps(roblox_fixture,ensure_ascii=False))
+            await page.route("**/data/latest-roblox.json",mock_roblox_history)
             response=await page.goto(f"http://127.0.0.1:{PORT}/",wait_until="domcontentloaded")
             assert response and response.status==200
             await page.locator("#ranking .game").first.wait_for(timeout=15000)
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip()==steam["games"][0]["name"]
+            if steam["games"][0].get("last_week_rank",0)>0:
+                assert "周排名" in await page.locator("#ranking .game").first.locator(".badges").inner_text()
             assert await page.locator("#ranking .game").count()==30
             await page.locator("#ranking .game").first.click()
             await page.locator("#ranking .detail").wait_for(timeout=3000)
@@ -35,15 +40,22 @@ async def main():
             await page.locator("#search").fill(roblox["games"][0]["name"])
             assert await page.locator("#ranking .game").count()>=1
             await page.locator("#search").fill("")
+            await page.locator("#ranking .game").first.click()
+            assert await page.locator("#ranking .detail").is_visible()
+            assert "近 7 天小时玩家趋势" in await page.locator("#ranking .detail").inner_text()
+            assert await page.locator("#ranking .detail svg.spark").count()==1
             await page.locator("#insightTab").click()
             assert await page.locator("#backdrop").is_visible()
             await page.locator("#close").click()
             width=await page.evaluate("({inner:innerWidth,scroll:document.documentElement.scrollWidth})")
             assert width["scroll"]<=width["inner"],f"Mobile horizontal overflow: {width}"
+            navigation=await page.evaluate("performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||0")
+            assert navigation<8000,f"DOM content loaded too slowly: {navigation}ms"
             assert not errors,f"JavaScript errors: {errors}"
             print({"http":response.status,"steam_top":steam["games"][0]["name"],"roblox_top":roblox["games"][0]["name"],
                    "steam_rows":100,"roblox_rows":len(roblox["games"]),"detail":"PASS","load_more":"PASS",
-                   "platform_switch":"PASS","search":"PASS","modal":"PASS","mobile_width":width,
+                   "platform_switch":"PASS","search":"PASS","modal":"PASS","mobile_width":width,"dom_content_loaded_ms":round(navigation,1),
+                   "roblox_7d_sparkline":"PASS","steam_weekly_rank":"PASS",
                    "javascript_errors":errors,"result":"PASS"})
             await browser.close()
     finally:
