@@ -34,7 +34,7 @@
 <div class="metrics" id="metrics"></div>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国 App Store 游戏榜</h2><p id="listSubtitle">按商店公开免费游戏排名</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><input id="date" class="date" type="date" aria-label="选择历史日期"></div>
+<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div><button class="more" id="more" hidden>加载更多</button>
 </section>
 <section class="panel analysis"><div class="panelhead"><div><h2>七日数据质量</h2><p>只统计真实归档日期，不补齐缺失数据</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div id="historyAnalysis"></div></section>
@@ -112,7 +112,8 @@ function renderList(){
   const move=rankMove(g,snap),movement=move===null?'<small>暂无前日对照</small>':move>0?'<small class="up">↑ '+move+' 位</small>':move<0?'<small class="down">↓ '+Math.abs(move)+' 位</small>':'<small>排名不变</small>';
   const expanded=S.open===g.id;
   const counterpart=S.board==="cn-ios"?null:findCounterpart(g,S.board==="us-ios"?"us-android":"us-ios");
-  return '<article class="game" data-id="'+esc(g.id)+'"><div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div><img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt=""><div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag purple">'+(S.board==="us-android"?"GOOGLE PLAY":"APP STORE")+'</span><span class="tag">'+(counterpart?"另一平台 #"+counterpart.rank:"免费游戏榜")+'</span></div></div><div class="movement">'+movement+'</div>'+(expanded?'<div class="detail"><div class="detailtop">七日排名趋势 <small>'+rankHistory(g).length+' 个真实日期样本</small></div>'+spark(g)+'<div class="note">排名表示商店榜单位置，不是下载量、玩家数或收入。缺失日期不会补值。<br><a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开商店页面 ↗</a></div></div>':'')+'</article>';
+  const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\\\'hidden\\\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800;background:#f0efff">'+esc(g.name.slice(0,1))+'</div>';
+  return '<article class="game" data-id="'+esc(g.id)+'"><div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+cover+'<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag purple">'+(S.board==="us-android"?"GOOGLE PLAY":"APP STORE")+'</span><span class="tag">'+(counterpart?"另一平台 #"+counterpart.rank:"免费游戏榜")+'</span></div></div><div class="movement">'+movement+'</div>'+(expanded?'<div class="detail"><div class="detailtop">七日排名趋势 <small>'+rankHistory(g).length+' 个真实日期样本</small></div>'+spark(g)+'<div class="note">排名表示商店榜单位置，不是下载量、玩家数或收入。缺失日期不会补值。<br><a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开商店页面 ↗</a></div></div>':'')+'</article>';
  }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'这个日期没有可用的真实榜单快照。请选取有归档数据的日期。')+'</div>';
  document.querySelectorAll(".game").forEach(el=>el.onclick=e=>{if(e.target.closest(".detail a"))return;S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()});
  $("#more").hidden=list.length<=S.limit;
@@ -140,6 +141,8 @@ function render(){
  $("#listTitle").textContent=cfg.label+" 游戏榜";
  $("#listSubtitle").textContent="免费游戏 Top 100 · 商店公开榜单位置";
  $("#snapshotLabel").textContent=snap?"数据日期 · "+iso(snap.date):"该日期无数据";
+ const available=snapshots(S.board).slice().reverse();
+ $("#date").innerHTML=available.length?available.map(x=>'<option value="'+iso(x.date)+'">'+iso(x.date)+'</option>').join(""):'<option value="">暂无历史日期</option>';
  $("#date").value=S.selected||"";
  renderMetrics(snap);renderList();renderHistory(snap);renderComparison();
 }
