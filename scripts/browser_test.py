@@ -45,8 +45,13 @@ async def main():
             assert response and response.status == 200
             await page.locator("#ranking .game").first.wait_for(timeout=15000)
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
-            assert await page.locator("#metrics .metric").count() == 4
-            assert await page.locator("#date option").count() >= 1
+            assert await page.locator("#metrics .metric").count() == 0
+            assert await page.locator("header.top").count() == 0
+            assert await page.locator(".boards").count() == 0
+            assert await page.locator("#dateStrip .date-chip").count() >= 1
+            strip = page.locator("#dateStrip")
+            strip_dimensions = await strip.evaluate("(el) => ({client: el.clientWidth, scroll: el.scrollWidth, overflow: getComputedStyle(el).overflowX})")
+            assert strip_dimensions["overflow"] == "auto" and strip_dimensions["scroll"] >= strip_dimensions["client"]
             assert await page.locator("#ranking .game").count() == 10
             assert await page.locator("#more").count() == 0
 
@@ -70,7 +75,7 @@ async def main():
             # both chart types instead of clicking the retired China market tab.
             target = next((x for x in history if x.get("date") == "2026-12-10"), None)
             assert target and len(target.get("free", [])) >= 10 and len(target.get("paid", [])) >= 10
-            await page.locator("#date").select_option("2026-12-10")
+            await page.locator("#dateStrip [data-date=\"2026-12-10\"]").click()
             await page.wait_for_function(
                 "() => document.querySelector('#snapshotLabel')?.textContent?.includes('2026-12-10')",
                 timeout=5000
@@ -114,7 +119,7 @@ async def main():
                 "us_free_source_rows": len(us["free"]), "us_paid_source_rows": len(us["paid"]),
                 "ui_rows": 10,
                 "details": "PASS", "CSV_export": "PASS", "chart_switching": "PASS",
-                "historical_date_switching": "PASS", "search": "PASS", "refresh": "PASS",
+                "historical_date_switching": "PASS", "swipeable_date_strip": strip_dimensions, "compact_header_metrics": "PASS", "search": "PASS", "refresh": "PASS",
                 "mobile_width": width, "dom_content_loaded_ms": round(navigation, 1),
                 "javascript_errors": errors, "result": "PASS"
             })
