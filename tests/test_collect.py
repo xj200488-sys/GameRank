@@ -48,8 +48,8 @@ class ChartValidationTests(unittest.TestCase):
             collector.validate_chart(rows, "free")
 
     def test_chart_urls_are_explicit_games_feeds(self):
-        self.assertIn("/us/rss/topfreeapplications/limit=20/genre=6014/json", collector.chart_url("free", "us"))
-        self.assertIn("/us/rss/toppaidapplications/limit=20/genre=6014/json", collector.chart_url("paid", "us"))
+        self.assertIn("/us/rss/topfreeapplications/limit=10/genre=6014/json", collector.chart_url("free", "us"))
+        self.assertIn("/us/rss/toppaidapplications/limit=10/genre=6014/json", collector.chart_url("paid", "us"))
 
     def test_us_only_market_scope_and_history_paths(self):
         self.assertEqual(list(collector.MARKETS), ["us"])
