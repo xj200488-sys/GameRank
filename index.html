@@ -1102,9 +1102,14 @@ function renderAdvancedAnalytics(snap){
  if(segment.length)segments.push(segment);
  const grid=[1,5,10].map(rank=>'<line x1="12" y1="'+(12+(rank-1)/9*100)+'" x2="289" y2="'+(12+(rank-1)/9*100)+'" stroke="#ececf1" stroke-dasharray="3 4"/><text x="3" y="'+(15+(rank-1)/9*100)+'" font-size="8" fill="#969baa">'+rank+'</text>').join("");
  const paths=segments.filter(s=>s.length>1).map(s=>'<polyline points="'+s.map(p=>p.x+','+p.y).join(" ")+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>').join("");
- const dots=points.map((p,i)=>p.rank===null?'':'<circle cx="'+(12+i*46.2)+'" cy="'+(12+(p.rank-1)/9*100)+'" r="3.8" fill="#6658d8"><title>'+p.date+' · 第 '+p.rank+' 名</title></circle>').join("");
- const xlabels=points.map((p,i)=>'<text x="'+(12+i*46.2)+'" y="128" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
-  chart.innerHTML='<svg class="rank-chart" viewBox="0 0 300 137" role="img" aria-label="'+esc(chosenGame.name)+' 最近七天排名走势">'+grid+paths+dots+xlabels+'</svg><div class="trend-states"><div class="trend-states-heading">逐日记录 <span>封面对应当前追踪游戏</span></div>'+points.map(p=>'<div class="trend-state" data-trend-date="'+p.date+'">'+coverMarkup(chosenGame,"trend-small")+'<b>'+p.date.slice(5)+'</b><span>'+p.state+'</span></div>').join("")+'</div>';
+ const dots=points.map((p,i)=>p.rank===null?'':'<g class="trend-point" data-point-index="'+i+'" tabindex="0" role="button" aria-label="'+p.date+'，第 '+p.rank+' 名"><circle cx="'+(12+i*46.2)+'" cy="'+(12+(p.rank-1)/9*100)+'" r="10" fill="transparent"/><circle cx="'+(12+i*46.2)+'" cy="'+(12+(p.rank-1)/9*100)+'" r="4.2" fill="#6658d8" stroke="#fff" stroke-width="1.5"/></g>').join("");
+const xlabels=points.map((p,i)=>'<text x="'+(12+i*46.2)+'" y="128" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
+chart.innerHTML='<svg class="rank-chart" viewBox="0 0 300 137" role="group" aria-label="'+esc(chosenGame.name)+' 最近七天排名走势">'+grid+paths+dots+xlabels+'</svg><div class="trend-point-tooltip" id="trendPointTooltip" aria-live="polite">点击折线上的圆点，查看当天排名</div>';
+chart.querySelectorAll(".trend-point").forEach(point=>{
+ const reveal=()=>{const p=points[Number(point.dataset.pointIndex)];const tip=chart.querySelector("#trendPointTooltip");if(tip)tip.innerHTML='<strong>'+p.date+'</strong><span>第 '+p.rank+' 名</span>';chart.querySelectorAll(".trend-point").forEach(el=>el.classList.toggle("selected",el===point));};
+ point.addEventListener("click",reveal);
+ point.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal();}});
+});
  desc.textContent=chosenGame.name+" · "+snap.date+" 向前七个自然日 · 可选择历史样本中的游戏 · 纵轴越靠上排名越高；断点代表未进 Top 10 或无快照";
 }
 
@@ -1316,3 +1321,10 @@ loadAll();
 <script src="./scripts/product-experience.js"></script>
 </body>
 </html>
+/* Tap a chart point to reveal its exact date and rank. */
+.trend-point{cursor:pointer;outline:none}
+.trend-point circle:last-child{transition:r .15s,stroke-width .15s}
+.trend-point:hover circle:last-child,.trend-point:focus circle:last-child,.trend-point.selected circle:last-child{r:6;stroke:#dcd8ff;stroke-width:3}
+.trend-point-tooltip{display:flex;align-items:center;justify-content:center;gap:12px;min-height:37px;margin:2px 0 0;padding:8px 12px;border:1px solid #e9e7fb;border-radius:11px;background:#f7f6ff;color:#77758b;font-size:10px}
+.trend-point-tooltip strong{color:#6558d8;font-size:11px}
+.trend-point-tooltip span{color:#242638;font-weight:850;font-size:12px}
