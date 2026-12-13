@@ -84,13 +84,14 @@ class FrontendContractTests(unittest.TestCase):
         for feature in (
             'id="highlightSubtitle"',
             "function renderHighlights(snap)",
-            "BIGGEST CLIMBER",
-            "BIGGEST DROP",
-            "NEW ENTRIES",
-            "STEADY GAMES",
+            "排名上升",
+            "排名回落",
+            "新进 Top 10",
+            "排名持平",
+            "spotlight-full-row",
+            "prev.games.find(x=>x.id===game.id)",
+            "old.rank-game.rank",
             "priorCalendarDay(snap)",
-            "movement(g,snap)",
-            "genreStats(snap)",
         ):
             self.assertIn(feature, html)
 
