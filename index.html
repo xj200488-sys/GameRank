@@ -88,7 +88,7 @@ function normalizeFor(raw,chart){
  if(!raw)return null;
  const rows=Array.isArray(raw[chart])?raw[chart]:[];
  const games=rows.map((g,i)=>({id:String(g.id||""),rank:Number(g.rank)||i+1,name:g.name||"",developer:g.artist||g.developer||"",image:g.artwork||"",url:g.url||"",category:g.category||"Games"}))
-  .filter(g=>g.id&&g.name&&Number.isFinite(g.rank)).sort((a,b)=>a.rank-b.rank);
+  .filter(g=>g.id&&g.name&&Number.isFinite(g.rank)).sort((a,b)=>a.rank-b.rank).slice(0,10);
  return {date:iso(raw.date),updated_at:raw.updated_at||"",market:raw.market||{},games,source:raw.provenance?.[chart]||null};
 }
 function chosen(){
@@ -160,7 +160,8 @@ function renderInsights(snap){
 }
 function renderHistory(snap){
  const arr=snapshots(S.board),coverage=sevenDayCoverage(S.board),days=coverage.completeDates.length,dates=coverage.completeDates,complete=days===7;
- const daySlots=Array.from({length:7},(_,i)=>{const d=new Date(Date.parse((last?.date||new Date().toISOString().slice(0,10))+"T00:00:00Z")-(6-i)*86400000).toISOString().slice(0,10);return '<span class="daydot '+(dates.includes(d)?"hit ":"")+(d===last?.date?"today":"")+'">'+d.slice(5)+'</span>'}).join("");
+ const lastDate=coverage.expected.at(-1)||"";
+ const daySlots=coverage.expected.map(d=>'<span class="daydot '+(dates.includes(d)?"hit ":"")+(d===lastDate?"today":"")+'">'+d.slice(5)+'</span>').join("");
  $("#historyCount").textContent=arr.length+" 个归档日期";
  $("#historyAnalysis").innerHTML='<div class="insight"><b>最近七日覆盖</b><strong>'+days+' / 7</strong><small>'+(complete?"最近七个自然日均有快照。":"尚未覆盖完整七天；缺失日期不会补造。")+'</small><div class="qualityline"><span style="width:'+(days/7*100)+'%"></span></div><div class="coverage">'+daySlots+'</div></div><div class="insight"><b>历史区间</b><strong style="font-size:14px">'+(arr.length?arr[0].date+" — "+arr.at(-1).date:"暂无")+'</strong><small>当前榜单类型：'+(S.chart==="free"?"免费榜":"付费榜")+'；按真实日期归档。当前累计 '+arr.length+' 天。</small></div>';
 }
