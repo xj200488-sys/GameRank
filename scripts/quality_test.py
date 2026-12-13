@@ -54,6 +54,13 @@ def main():
     for retired in ("Google Play", "us-android", "Steam", "Roblox"):
         assert retired not in html, f"Retired product scope still appears in homepage: {retired}"
 
+    product_js = (ROOT / "scripts" / "product-experience.js").read_text(encoding="utf-8")
+    product_css = (ROOT / "styles" / "product-experience.css").read_text(encoding="utf-8")
+    assert '["home","今日概览","01"]' in product_js and '["lab","游戏研究室","04"]' in product_js
+    assert "function renderRace()" in product_js and "function renderHome()" in product_js
+    assert "setInterval" in product_js and "clearInterval" in product_js
+    assert ".product-view[hidden]" in product_css and "prefers-reduced-motion" in product_css
+
     # The only automated chart collector is the official Apple RSS client.
     collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
     assert "CHART_LIMIT = 10" in collector, "daily collector must request Top 10"
