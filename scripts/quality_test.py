@@ -44,10 +44,13 @@ def main():
         "新进 Top 10",
         "类型趋势观察", "function genreOf(g)", "function genreStats(snap)",
         "function renderGenreTrends(snap)", "角色扮演 RPG", "待识别",
-        ".up{color:var(--red)}", ".down{color:var(--green)}", "— 持平", "↑ +", "↓ -",
+        ".up{color:var(--red)}", ".down{color:var(--green)}", "— 持平", "↑ ", "↓ ",
+        
     ]
     missing = [item for item in required if item not in html]
     assert not missing, f"Homepage missing current product features: {missing}"
+    assert "↑ +" not in html and "↓ -" not in html, "Rank movement must use absolute numbers without plus/minus signs"
+    assert "↑ '+m.value+' 位" in html and "↓ '+Math.abs(m.value)+' 位" in html, "Rank movement labels must show direction and unsigned values"
     for retired in ("Google Play", "us-android", "Steam", "Roblox"):
         assert retired not in html, f"Retired product scope still appears in homepage: {retired}"
 
