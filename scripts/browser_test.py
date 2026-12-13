@@ -126,6 +126,9 @@ async def main():
             assert await page.locator(".highlight-panel").is_visible()
             assert await page.locator("#spotlights .spotlight-card").count() == 4
             assert "稳定游戏" in await page.locator("#spotlights").inner_text()
+            spotlight_games = page.locator("#spotlights .spotlight-game")
+            assert await spotlight_games.count() >= 1
+            assert await page.locator("#spotlights .spotlight-game .spotlight-cover").count() == await spotlight_games.count()
             await page.locator('[data-product-view="trend"]').click()
             assert await page.locator("#view-trend").is_visible()
             assert await page.locator("#advancedAnalytics").is_visible()
@@ -134,6 +137,8 @@ async def main():
             assert await page.locator("#trendSummary .trend-summary-item").count() == 4
             await page.locator("#trendGame").select_option(value=us["free"][0]["id"])
             assert us["free"][0]["name"] in await page.locator("#trendDescription").inner_text()
+            assert await page.locator("#trendGameIdentity .trend-cover").count() == 1
+            assert us["free"][0]["name"] in await page.locator("#trendGameIdentity").inner_text()
             assert await page.locator("#marketRadar").count() == 0
             assert await page.locator("#competitorCompare").count() == 0
             await page.locator('[data-product-view="ranking"]').click()
