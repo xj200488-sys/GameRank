@@ -7,7 +7,8 @@ GameRank tracks the United States iPhone App Store Games charts: Top Free and To
 - US storefront only; Games genre ID 6014.
 - Collects exactly 10 entries per chart (Top 10).
 - Daily JSON snapshots are saved in the repository.
-- Website supports chart switching, date selection, rank movement, source and update timestamps.
+- Website supports chart switching, date selection, Top 10 rank movement, source and update timestamps.
+- A game marked as newly appearing means it entered the observed Top 10 sample; it does not prove the game was absent from lower ranks.
 - GitHub Actions runs the official Apple RSS collector daily; GitHub Pages serves the static site.
 
 ## Data sources and collection policy
