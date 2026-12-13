@@ -14,11 +14,13 @@ GameRank is an evidence-led dashboard for the United States iPhone App Store Gam
 - Switch between Top Free and Top Paid.
 - Browse dates containing real snapshots.
 - Search by game title or developer.
-- Sort and filter by rank movement.
+- Switch among three focused views: Rankings, Rank Changes, and Seven-day Trends.
 - Expand a game to inspect observed rank history.
-- Inspect recent seven-calendar-day coverage and source provenance.
+- Inspect the daily spotlight: biggest climber, biggest drop, new Top 10 entries, and most represented game genre, when comparable snapshots exist.
+- Inspect a selected game's seven-calendar-day rank path, with missing snapshots and out-of-Top-10 days shown as gaps rather than invented ranks.
 - Export the selected snapshot to CSV.
-- View market movement radar, same-chart competitor comparison, and Top 10 genre-seat observations derived from saved snapshots.
+- View the market movement radar and same-chart two-game comparison, both derived from saved snapshots.
+- Select from games present in the saved history, not only games in today's Top 10, for seven-day trend inspection.
 
 ## Data model
 A daily snapshot contains date, timezone-aware update time, US market metadata, free and paid arrays, and separate provenance for each chart. Each app entry includes stable App Store ID, rank, display name, developer, App Store URL, artwork URL when available, and category.
@@ -30,7 +32,7 @@ Apple App Store RSS -> Python collector -> validation / retry / SHA-256 -> daily
 The verified latest seven-calendar-day window is 2026-12-07 through 2026-12-13. Both Top Free and Top Paid contain at least 10 rows on each date. The window contains multiple source types: manual AppWinners/project-owner-supplied records (Dec 7–10), retained PastCharts archive records (Dec 11–12), and Apple official RSS (Dec 13). These sources are individually labeled and are not represented as one uniform Apple-origin history.
 
 ## Success criteria
-- Two chart views: Top Free and Top Paid.
+- Two chart types: Top Free and Top Paid; three focused product views: Rankings, Rank Changes, and Seven-day Trends.
 - Each accepted chart has at least 10 valid games.
 - Date selector lists only real snapshot dates.
 - Previous-day movement appears only when the previous calendar day's snapshot exists.
