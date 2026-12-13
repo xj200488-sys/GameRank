@@ -51,7 +51,7 @@ async def main():
             assert await page.locator("#dateStrip .date-chip").count() >= 1
             strip = page.locator("#dateStrip")
             strip_dimensions = await strip.evaluate("(el) => ({client: el.clientWidth, scroll: el.scrollWidth, overflow: getComputedStyle(el).overflowX})")
-            assert strip_dimensions["overflow"] == "auto" and strip_dimensions["scroll"] >= strip_dimensions["client"]
+            assert strip_dimensions["overflow"] == "auto" and strip_dimensions["scroll"] > strip_dimensions["client"]
             assert await page.locator("#ranking .game").count() == 10
             assert await page.locator("#more").count() == 0
 
