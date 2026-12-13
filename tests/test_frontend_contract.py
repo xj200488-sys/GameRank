@@ -58,6 +58,36 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('if(!ordered.length)throw new Error("latest and history are unavailable or empty")', html)
         self.assertIn('latest:latest||ordered.at(-1)', html)
 
+
+    def test_ranking_is_primary_and_observations_are_grouped_after_it(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        ranking = html.index('id="listTitle"')
+        spotlight = html.index('id="spotlights"')
+        genre = html.index('id="genreTrends"')
+        movement = html.index('id="insights"')
+        history = html.index('id="historyAnalysis"')
+        source = html.index('id="sourceInfo"')
+        self.assertLess(ranking, spotlight)
+        self.assertLess(spotlight, genre)
+        self.assertLess(genre, movement)
+        self.assertLess(movement, history)
+        self.assertLess(history, source)
+
+    def test_daily_spotlight_uses_real_rank_comparisons(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for feature in (
+            'id="highlightSubtitle"',
+            "function renderHighlights(snap)",
+            "BIGGEST CLIMBER",
+            "BIGGEST DROP",
+            "NEW ENTRIES",
+            "LEADING GENRE",
+            "priorCalendarDay(snap)",
+            "movement(g,snap)",
+            "genreStats(snap)",
+        ):
+            self.assertIn(feature, html)
+
     def test_page_javascript_parses(self):
         node = shutil.which("node")
         if not node:
