@@ -173,6 +173,21 @@ body{background:#f7f7f8;color:var(--ink)}
  .chart-copy small{font-size:7px}
 }
 
+
+/* Editorial spotlight: turn raw movement into an immediately readable story */
+.spotlight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.spotlight-card{position:relative;min-width:0;overflow:hidden;border:1px solid #e8e9ef;border-radius:17px;background:#fff;padding:16px;box-shadow:0 4px 15px #24243006}
+.spotlight-card:after{content:"";position:absolute;width:88px;height:88px;right:-39px;bottom:-45px;border-radius:50%;background:#f2f0ff}
+.spotlight-kicker{font-size:9px;letter-spacing:1px;color:#8a8f9c;font-weight:850}
+.spotlight-value{display:block;margin:10px 0 5px;font-size:22px;font-weight:850;letter-spacing:-.7px;line-height:1.2;overflow-wrap:anywhere}
+.spotlight-caption{font-size:10px;color:#858a98;line-height:1.6;overflow-wrap:anywhere}
+.spotlight-card .spotlight-move{font-size:12px;font-weight:850}
+.spotlight-card .spotlight-move.up{color:#d94450}
+.spotlight-card .spotlight-move.down{color:#11865f}
+.spotlight-card .spotlight-move.flat{color:#858a96}
+.spotlight-empty{grid-column:1/-1;border:1px dashed #e4e5ec;border-radius:15px;background:#fff;padding:18px;color:#858a98;font-size:11px;line-height:1.8}
+@media(max-width:760px){.spotlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.spotlight-card{padding:13px;border-radius:15px}.spotlight-value{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -187,15 +202,25 @@ body{background:#f7f7f8;color:var(--ink)}
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
 <div class="metrics" id="metrics"></div>
-<section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
+<section class="panel highlight-panel">
+<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
+<div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
+</section>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
+<section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
+
+
+
+
+
+
 <footer class="foot">GameRank · 独立数据观察项目，非 Apple 官方产品。<br>排名代表商店公开榜位，不代表下载量、活跃玩家数或收入。<br><a href="https://www.apple.com/itunes/affiliates/resources/documentation/itunes-store-web-service-search-api.html" target="_blank" rel="noopener">Apple RSS 文档</a> · <a href="https://pastcharts.com/data/" target="_blank" rel="noopener">PastCharts 历史数据</a> · <a href="https://pastcharts.com/about/" target="_blank" rel="noopener">PastCharts 使用说明</a></footer>
 </div>
 <script>
@@ -302,6 +327,27 @@ function spark(game){
  const labels=pts.map((p,i)=>'<text x="'+(i/(pts.length-1)*320).toFixed(1)+'" y="94" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
  return '<svg class="spark" viewBox="0 0 320 102" preserveAspectRatio="none"><polyline points="'+coords+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+labels+'</svg>';
 }
+function renderHighlights(snap){
+ const root=$("#spotlights"),subtitle=$("#highlightSubtitle"),games=snap?.games||[],prev=priorCalendarDay(snap);
+ if(subtitle)subtitle.textContent=snap?"榜单日期 "+snap.date+" · "+(prev?"与前一自然日真实快照比较":"暂无前一自然日快照，暂不计算名次变化"):"当前日期暂无榜单数据";
+ if(!root)return;
+ if(!games.length){root.innerHTML='<div class="spotlight-empty">当前日期没有可用榜单数据，暂时无法生成焦点观察。</div>';return}
+ const changes=prev?games.map(g=>({game:g,...movement(g,snap)})):[];
+ const rising=changes.filter(x=>x.kind==="change"&&x.value>0).sort((a,b)=>b.value-a.value);
+ const falling=changes.filter(x=>x.kind==="change"&&x.value<0).sort((a,b)=>a.value-b.value);
+ const entrants=changes.filter(x=>x.kind==="new");
+ const genre=genreStats(snap).sort((a,b)=>b.count-a.count||a.avg-b.avg)[0];
+ const cards=[];
+ if(prev&&rising.length){
+  const x=rising[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST CLIMBER · 最大跃升</div><strong class="spotlight-value">'+esc(x.game.name)+'</strong><div class="spotlight-caption"><span class="spotlight-move up">↑ '+x.value+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
+ }else cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST CLIMBER · 最大跃升</div><strong class="spotlight-value">暂不可比</strong><div class="spotlight-caption">需要前一自然日的真实快照</div></article>');
+ if(prev&&falling.length){
+  const x=falling[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+esc(x.game.name)+'</strong><div class="spotlight-caption"><span class="spotlight-move down">↓ '+Math.abs(x.value)+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
+ }else cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+(prev?"暂无下降":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?"当前 Top 10 没有排名下降的游戏":"需要前一自然日的真实快照")+'</div></article>');
+ cards.push('<article class="spotlight-card"><div class="spotlight-kicker">NEW ENTRIES · 新进 Top 10</div><strong class="spotlight-value">'+(prev?entrants.length+" 款":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?(entrants.length?entrants.slice(0,2).map(x=>esc(x.game.name)).join("、"):"本日没有新进榜游戏"):"需要前一自然日的真实快照")+'</div></article>');
+ cards.push('<article class="spotlight-card"><div class="spotlight-kicker">LEADING GENRE · 收录最多类型</div><strong class="spotlight-value">'+(genre?esc(genre.tag):"暂无")+'</strong><div class="spotlight-caption">'+(genre?genre.count+" 款 · 当前 Top 10 平均排名 #"+genre.avg.toFixed(1):"当前榜单暂无可归类游戏")+'</div></article>');
+ root.innerHTML=cards.join("");
+}
 function renderMetrics(snap){
  const games=snap?.games||[],moves=games.map(g=>movement(g,snap)),known=moves.filter(x=>x.kind==="change");
  const rising=known.filter(x=>x.value>0).length,falling=known.filter(x=>x.value<0).length,arr=snapshots(S.board);
@@ -372,7 +418,7 @@ function render(){
  $("#movementFilter").value=$("#movementFilter").value||"all";
  document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderGenreTrends(snap);renderList();renderInsights(snap);renderHistory(snap);renderSource(snap);
+ renderMetrics(snap);renderHighlights(snap);renderList();renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
 }
 async function loadAll(){
  if(S.loading)return;
