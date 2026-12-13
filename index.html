@@ -709,7 +709,8 @@ function restoreCachedData(){
   const arr=snapshots(S.board);
   S.selected=arr.length?arr.at(-1).date:"";
   $("#status").textContent="● 已显示本地缓存 · 正在检查更新";
-  render();
+  // Wait until the following market-intelligence script has defined its render hooks.
+  document.addEventListener("DOMContentLoaded",()=>render(),{once:true});
  }
 }
 function persistCachedData(key,data){
