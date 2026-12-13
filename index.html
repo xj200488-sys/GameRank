@@ -692,17 +692,46 @@ function render(){
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
  renderMarketIntelligence(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
 }
+const CACHE_PREFIX="gamerank-cache-v2:";
+function restoreCachedData(){
+ let restored=0;
+ for(const [key] of Object.entries(CFG)){
+  try{
+   const raw=localStorage.getItem(CACHE_PREFIX+key);
+   if(!raw)continue;
+   const cached=JSON.parse(raw);
+   if(!Array.isArray(cached.history)||!cached.history.length)continue;
+   S.all[key]={latest:cached.latest||cached.history.at(-1),history:cached.history,cached:true};
+   restored++;
+  }catch(e){}
+ }
+ if(restored){
+  const arr=snapshots(S.board);
+  S.selected=arr.length?arr.at(-1).date:"";
+  $("#status").textContent="● 已显示本地缓存 · 正在检查更新";
+  render();
+ }
+}
+function persistCachedData(key,data){
+ try{
+  localStorage.setItem(CACHE_PREFIX+key,JSON.stringify({
+   latest:data.latest,history:data.history,saved_at:new Date().toISOString()
+  }));
+ }catch(e){
+  // Storage can be unavailable or full; the live session still works normally.
+ }
+}
 async function loadAll(){
  if(S.loading)return;
  S.loading=true;$("#refreshData").disabled=true;$("#refreshData").textContent="更新中…";
- $("#status").textContent="● 正在连接数据";
+ if(!S.all[S.board]?.history?.length)$("#status").textContent="● 正在连接数据";
  await Promise.all(Object.entries(CFG).map(async([key,cfg])=>{
   try{
-   // latest.json and history.json are independent assets: a missing or stale
-   // latest file must never hide valid archived snapshots for that market.
+   // Revalidate cached static assets instead of bypassing the browser cache.
+   // This keeps daily updates fresh while allowing the browser/CDN to reuse connections.
    const [lr,hr]=await Promise.all([
-    fetch(cfg.latest,{cache:"no-store"}).catch(()=>null),
-    fetch(cfg.history,{cache:"no-store"}).catch(()=>null)
+    fetch(cfg.latest,{cache:"no-cache"}).catch(()=>null),
+    fetch(cfg.history,{cache:"no-cache"}).catch(()=>null)
    ]);
    let latest=null,history=[];
    if(hr?.ok){
@@ -715,11 +744,15 @@ async function loadAll(){
    if(latest)byDate.set(iso(latest.date),latest);
    const ordered=[...byDate.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date)));
    if(!ordered.length)throw new Error("latest and history are unavailable or empty");
-   S.all[key]={latest:latest||ordered.at(-1),history:ordered};
-  }catch(e){S.all[key]={latest:null,history:[],error:String(e)}}
+   S.all[key]={latest:latest||ordered.at(-1),history:ordered,cached:false};
+   persistCachedData(key,S.all[key]);
+  }catch(e){
+   // Keep a usable cached snapshot when the network is offline or temporarily unavailable.
+   if(!S.all[key]?.history?.length)S.all[key]={latest:null,history:[],error:String(e)};
+  }
  }));
  const arr=snapshots(S.board);
- S.selected=arr.length?arr.at(-1).date:"";
+ if(!S.selected||!arr.some(x=>x.date===S.selected))S.selected=arr.length?arr.at(-1).date:"";
  const connected=Object.values(S.all).filter(x=>x.history.length).length;
  S.lastLoaded=new Date().toLocaleString("zh-CN");
  $("#status").textContent=connected?"● 美国区数据已连接":"● 暂无可用数据";
@@ -743,6 +776,7 @@ $("#exportCsv").onclick=()=>{
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="gamerank-"+S.board+"-"+S.chart+"-"+snap.date+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 };
+restoreCachedData();
 loadAll();
 </script>
 <script src="./scripts/market-intelligence.js"></script>
