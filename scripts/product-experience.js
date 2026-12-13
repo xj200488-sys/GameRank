@@ -20,7 +20,7 @@
   make("ranking","view-ranking").append($("#rankingPanel"));
   make("movement","view-movement").append($(".highlight-panel"));
   make("trend","view-trend").append($("#advancedAnalytics"));
-  ["#marketRadar","#competitorCompare","#marketOpportunity","#genreTrends","#topPodium"].forEach(sel=>$(sel)?.remove());
+  ["#marketRadar","#competitorCompare","#marketOpportunity","#genreTrends"].forEach(sel=>$(sel)?.remove());
   const mh=$(".highlight-panel .panelhead h2");if(mh)mh.textContent="今天，哪些游戏发生了变化？";
   const ms=$("#highlightSubtitle");if(ms)ms.textContent="只比较相邻自然日都有真实快照的排名。";
   const th=$("#advancedAnalytics .panelhead h2");if(th)th.textContent="一款游戏，最近七天的排名轨迹";
