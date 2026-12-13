@@ -70,7 +70,10 @@ async def main():
             assert await second_row.get_attribute("aria-expanded") == "true"
             await second_row.focus()
             await page.keyboard.press("Space")
-            assert await page.locator("#ranking .game").nth(1).get_attribute("aria-expanded") == "false"
+            await page.wait_for_function(
+                "() => document.querySelectorAll('#ranking .game')[1]?.getAttribute('aria-expanded') === 'false'",
+                timeout=3000
+            )
             if await page.locator("#ranking .game img").count():
                 await page.locator("#ranking .game img").first.evaluate("(img) => img.onerror()")
                 assert await page.locator("#ranking .game .cover-fallback").count() >= 1
