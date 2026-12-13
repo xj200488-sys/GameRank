@@ -525,6 +525,83 @@ body[data-view="compare"] #advancedAnalytics .trend-state span{display:block;mar
  body[data-view="compare"] #advancedAnalytics .trend-state span{font-size:8px}
 }
 
+
+/* Final visual polish: clear hierarchy, legible rank storytelling, and compact mobile rhythm. */
+.highlight-panel{
+ padding:18px;border:1px solid #e9e7f3;border-radius:20px;
+ background:linear-gradient(145deg,#fbfaff 0%,#fff 58%,#f8fbff 100%);
+ box-shadow:0 10px 28px #29234d08;
+}
+.highlight-panel .panelhead{align-items:center;margin-bottom:14px}
+.highlight-panel .panelhead h2{font-size:19px;letter-spacing:-.5px}
+.highlight-panel .panelhead p{font-size:10px;line-height:1.6}
+.highlight-panel .hint{padding:6px 9px;border-radius:30px;background:#f0edff;color:#6558c8;font-size:8px;letter-spacing:.8px}
+.highlight-panel .spotlight-card{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ min-height:116px;padding:15px;border-radius:15px;
+ border:1px solid #eeedf3;border-top:3px solid #bcb5f0;
+ background:#fff;box-shadow:0 5px 16px #25213d08;
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.highlight-panel .spotlight-card:nth-child(1){border-top-color:#d95c69}
+.highlight-panel .spotlight-card:nth-child(2){border-top-color:#299c79}
+.highlight-panel .spotlight-card:nth-child(3){border-top-color:#8a79df}
+.highlight-panel .spotlight-card:nth-child(4){border-top-color:#6e9ec7}
+.highlight-panel .spotlight-card:after{width:70px;height:70px;right:-34px;bottom:-40px;background:#f6f4ff}
+.highlight-panel .spotlight-kicker{font-size:8px;letter-spacing:.65px;line-height:1.4}
+.highlight-panel .spotlight-value{font-size:16px;line-height:1.35;margin:9px 0 6px}
+.highlight-panel .spotlight-caption{font-size:10px;line-height:1.55}
+#advancedAnalytics .analytics-card.wide{
+ padding:18px;border-color:#e5e2f5;
+ background:linear-gradient(160deg,#fff 0%,#fbfaff 100%);
+}
+#advancedAnalytics .analytics-card.wide h3{font-size:15px;letter-spacing:-.3px}
+#advancedAnalytics .analytics-card.wide>p{margin-bottom:10px}
+#advancedAnalytics .trend-toolbar{
+ padding:9px 11px;border:1px solid #eeedf4;border-radius:12px;background:#fff;
+}
+#advancedAnalytics .trend-toolbar select{flex:1;min-width:0;max-width:100%;font-weight:750}
+.trend-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.trend-summary-item{min-width:0;padding:10px 11px;border:1px solid #eeedf4;border-radius:12px;background:#fff}
+.trend-summary-item span{display:block;font-size:9px;color:#858a98;line-height:1.4}
+.trend-summary-item strong{display:block;margin-top:5px;font-size:17px;line-height:1.2;letter-spacing:-.35px;color:#343648;overflow-wrap:anywhere}
+.trend-summary-item strong.is-current{color:#5b50c8}
+#sevenDayChart{padding:11px 10px 9px;border:1px solid #efedf6;border-radius:14px;background:linear-gradient(180deg,#fff,#faf9ff)}
+#sevenDayChart .rank-chart{height:180px}
+#sevenDayChart .trend-state{background:#f4f3f8;border:1px solid #eeedf4;padding:9px 3px}
+#sevenDayChart .trend-state span{font-weight:800;color:#51449f}
+#advancedAnalytics .trend-legend2{margin:11px 2px 0}
+#advancedAnalytics .trend-legend{padding:10px 12px;border-radius:11px;background:#f4f3f8;color:#777d89}
+#rankingPanel .source-panel{margin-top:22px;padding-top:16px;border-top:1px solid #eeedf1}
+#rankingPanel .source-panel .panelhead h2{font-size:15px}
+.podium-card{min-height:76px}
+.podium-number{font-variant-numeric:tabular-nums}
+.view-tab:focus-visible,.chart-btn:focus-visible,.date-chip:focus-visible,.toolbtn:focus-visible,.trend-toolbar select:focus-visible{
+ outline:3px solid #bdb5f5;outline-offset:2px
+}
+@media(max-width:640px){
+ .highlight-panel{padding:13px;border-radius:17px}
+ .highlight-panel .panelhead{align-items:flex-start}
+ .highlight-panel .panelhead h2{font-size:17px}
+ .highlight-panel .spotlight-card{min-height:106px;padding:11px}
+ .highlight-panel .spotlight-value{font-size:14px}
+ .highlight-panel .spotlight-caption{font-size:9px}
+ .trend-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .trend-summary-item{padding:9px}
+ .trend-summary-item strong{font-size:16px}
+ #advancedAnalytics .analytics-card.wide{padding:12px}
+ #sevenDayChart{padding:7px 5px}
+ #sevenDayChart .rank-chart{height:158px}
+}
+@media(max-width:360px){
+ .highlight-panel .hint{font-size:7px;padding:5px 7px}
+ .highlight-panel .spotlight-kicker{font-size:7px}
+ .trend-summary-item span{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .highlight-panel .spotlight-card{transition:none}
+}
+
 </style>
 </head>
 <body data-view="ranking">
@@ -544,7 +621,7 @@ body[data-view="compare"] #advancedAnalytics .trend-state span{display:block;mar
 <div class="panel source-panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></div>
 </section>
 <section class="panel highlight-panel">
-<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
+<div class="panelhead"><div><h2>当日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
 <div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
 </section>
 <section class="panel mi-panel" id="marketRadar">
@@ -562,7 +639,7 @@ body[data-view="compare"] #advancedAnalytics .trend-state span{display:block;mar
  <article class="analytics-card"><h3>飙升榜</h3><p>仅统计与前一自然日都在 Top 10 的游戏，按排名提升位数排序。</p><div id="surgeList" class="surge-list"><div class="analytics-empty">正在分析排名变化…</div></div></article>
  <article class="analytics-card wide"><h3>七日排名走势</h3><p id="trendDescription">按自然日展示所选游戏最近七天的真实排名；不在 Top 10 与没有快照会分别标记。</p>
   <div class="trend-toolbar"><label for="trendGame">选择游戏</label><select id="trendGame" aria-label="选择七日趋势游戏"></select></div>
-  <div id="sevenDayChart"><div class="analytics-empty">正在绘制七日走势…</div></div>
+  <div id="trendSummary" class="trend-summary" aria-live="polite"></div><div id="sevenDayChart"><div class="analytics-empty">正在绘制七日走势…</div></div>
   <div class="trend-legend2"><span><i></i>有排名记录</span><span><i class="gap"></i>无排名点（未进 Top 10 或无快照，见下方逐日状态）</span></div>
  </article>
 </div>
@@ -730,7 +807,7 @@ function renderAdvancedAnalytics(snap){
  const life=$("#lifecycleList"),surge=$("#surgeList"),select=$("#trendGame"),chart=$("#sevenDayChart"),desc=$("#trendDescription");
  if(!games.length){
   life.innerHTML=surge.innerHTML=chart.innerHTML='<div class="analytics-empty">当前日期没有可用榜单数据。</div>';
-  select.innerHTML="";desc.textContent="暂无可绘制的七日走势。";return;
+  select.innerHTML="";desc.textContent="暂无可绘制的七日走势。";$("#trendSummary").innerHTML="";return;
  }
  life.innerHTML=games.map(g=>{
   const x=lifecycleStats(g,snap);
@@ -753,8 +830,17 @@ function renderAdvancedAnalytics(snap){
  select.innerHTML=catalog.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join("");
  if(catalog.some(g=>g.id===currentId))select.value=currentId;
  const chosenGame=catalog.find(g=>g.id===select.value)||catalog[0];
- if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';return}
+ if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';$("#trendSummary").innerHTML="";return}
  const points=sevenDayPoints(chosenGame,snap);
+ const valid=points.filter(p=>p.rank!==null),best=valid.length?Math.min(...valid.map(p=>p.rank)):null;
+ const selectedPoint=points[points.length-1];
+ const summary=[
+  ["所选日期排名",selectedPoint?.rank?"#"+selectedPoint.rank:selectedPoint?.state||"暂无"],
+  ["近七日最佳",best?"#"+best:"暂无记录"],
+  ["有效排名日",valid.length+" / 7 天"],
+  ["数据覆盖",points.filter(p=>p.state!=="无快照").length+" / 7 天"]
+ ];
+ $("#trendSummary").innerHTML=summary.map(([label,value],i)=>'<div class="trend-summary-item"><span>'+label+'</span><strong class="'+(i===0&&selectedPoint?.rank?'is-current':'')+'">'+value+'</strong></div>').join("");
  const coords=points.map((p,i)=>p.rank===null?null:{x:12+i*46.2,y:12+(p.rank-1)/9*100,rank:p.rank}).filter(Boolean);
  const segments=[];let segment=[];
  points.forEach((p,i)=>{if(p.rank===null){if(segment.length)segments.push(segment);segment=[];}else segment.push({x:12+i*46.2,y:12+(p.rank-1)/9*100,rank:p.rank,date:p.date})});
