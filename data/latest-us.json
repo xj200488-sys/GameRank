@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T03:30:15+08:00",
+  "updated_at": "2026-12-13T12:12:40+08:00",
   "market": {
     "country": "United States",
     "country_code": "us",
@@ -21,20 +21,20 @@
       "rank": 1
     },
     {
-      "id": "6829605223",
-      "name": "Tidy House: Clean Room Sort",
-      "artist": "Shycheese",
-      "url": "https://apps.apple.com/us/app/tidy-house-clean-room-sort/id6829605223?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 2
-    },
-    {
       "id": "329218549",
       "name": "Chess.com - Play and Learn",
       "artist": "Chess.com",
       "url": "https://apps.apple.com/us/app/chess-com-play-and-learn/id329218549?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/3f/46/bb3f460a-584c-323f-f054-cf0a05dc8adc/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 2
+    },
+    {
+      "id": "6829605223",
+      "name": "Tidy House: Clean Room Sort",
+      "artist": "Shycheese",
+      "url": "https://apps.apple.com/us/app/tidy-house-clean-room-sort/id6829605223?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 3
     },
@@ -75,20 +75,20 @@
       "rank": 7
     },
     {
-      "id": "6812166638",
-      "name": "Sort Streak: Color Puzzle",
-      "artist": "Oakever Games",
-      "url": "https://apps.apple.com/us/app/sort-streak-color-puzzle/id6812166638?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/a0/79/daa079f5-1bbf-fb67-8d44-8c9472a2da7e/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 8
-    },
-    {
       "id": "6744975195",
       "name": "Sled Surfers",
       "artist": "Crazy Labs",
       "url": "https://apps.apple.com/us/app/sled-surfers/id6744975195?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/91/32/a7913239-5fc8-29d9-c1fd-c0716fe58eca/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
+      "category": "Games",
+      "rank": 8
+    },
+    {
+      "id": "6812166638",
+      "name": "Sort Streak: Color Puzzle",
+      "artist": "Oakever Games",
+      "url": "https://apps.apple.com/us/app/sort-streak-color-puzzle/id6812166638?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/a0/79/daa079f5-1bbf-fb67-8d44-8c9472a2da7e/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 9
     },
@@ -129,40 +129,13 @@
       "rank": 13
     },
     {
-      "id": "6740699102",
-      "name": "Hole It 3D",
-      "artist": "SUPERSONIC STUDIOS LTD",
-      "url": "https://apps.apple.com/us/app/hole-it-3d/id6740699102?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/51/c2/d451c25f-9e58-9c72-5fb7-9319832f55ff/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 14
-    },
-    {
       "id": "6483539426",
       "name": "Fortnite",
       "artist": "Epic Games Inc.",
       "url": "https://apps.apple.com/us/app/fortnite/id6483539426?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/e5/2a/0fe52ad8-fc20-ad6c-8b42-cb67dfe235ac/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
       "category": "Games",
-      "rank": 15
-    },
-    {
-      "id": "6760530627",
-      "name": "Mahjong Clash: Win Real Cash",
-      "artist": "Aviagames Inc.",
-      "url": "https://apps.apple.com/us/app/mahjong-clash-win-real-cash/id6760530627?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/c3/c1/d4c3c11d-315f-5f2e-41ef-0e062f4fe381/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 16
-    },
-    {
-      "id": "6747492600",
-      "name": "Mahjong Blast",
-      "artist": "Nebula Studio",
-      "url": "https://apps.apple.com/us/app/mahjong-blast/id6747492600?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/47/f3/99/47f399c9-ce08-a902-b0fd-102167d563c2/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 17
+      "rank": 14
     },
     {
       "id": "6747033069",
@@ -171,23 +144,50 @@
       "url": "https://apps.apple.com/us/app/shoot-hide/id6747033069?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/99/d0/3099d0db-033e-4b4b-0b5f-6c5081519591/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
       "category": "Games",
+      "rank": 15
+    },
+    {
+      "id": "6740699102",
+      "name": "Hole It 3D",
+      "artist": "SUPERSONIC STUDIOS LTD",
+      "url": "https://apps.apple.com/us/app/hole-it-3d/id6740699102?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/51/c2/d451c25f-9e58-9c72-5fb7-9319832f55ff/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 16
+    },
+    {
+      "id": "6755425214",
+      "name": "Pocket Sort: Coin Merge Puzzle",
+      "artist": "SayGames LTD",
+      "url": "https://apps.apple.com/us/app/pocket-sort-coin-merge-puzzle/id6755425214?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/59/70/7d59702f-1ab8-f746-0908-4e2ba5043397/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 17
+    },
+    {
+      "id": "1423046460",
+      "name": "Paper.io 2",
+      "artist": "Voodoo",
+      "url": "https://apps.apple.com/us/app/paper-io-2/id1423046460?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4b/c8/a5/4bc8a592-0041-a83d-b0fc-d6ed01d37459/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "Games",
       "rank": 18
     },
     {
-      "id": "6783815362",
-      "name": "Word Tiles - Relaxing Puzzle",
-      "artist": "Agave Games",
-      "url": "https://apps.apple.com/us/app/word-tiles-relaxing-puzzle/id6783815362?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/76/cc/f976cc23-f32c-c563-59ca-b2038514d397/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "id": "1443446174",
+      "name": "Magic Tiles 3™: Piano Game",
+      "artist": "Amanotes Pte. Ltd.",
+      "url": "https://apps.apple.com/us/app/magic-tiles-3-piano-game/id1443446174?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/99/de/f2/99def2b8-4d43-00e2-608c-435fd94fd4d0/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 19
     },
     {
-      "id": "6755183085",
-      "name": "Yarn Loop: Knit Puzzle",
-      "artist": "Combo Games",
-      "url": "https://apps.apple.com/us/app/yarn-loop-knit-puzzle/id6755183085?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/f0/aa/62f0aa34-12d0-4592-7e27-38769dd86be2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "id": "6818054527",
+      "name": "Slice Away! - Physics Puzzle",
+      "artist": "Pickcel Games",
+      "url": "https://apps.apple.com/us/app/slice-away-physics-puzzle/id6818054527?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5b/68/41/5b68410b-ec47-a00b-f762-bc6535905e13/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 20
     }
@@ -252,18 +252,9 @@
       "name": "Pou",
       "artist": "Zakeh Limited",
       "url": "https://apps.apple.com/us/app/pou/id575154654?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/77/ee/d1/77eed166-d9c7-4537-4b6e-76a4d18ff7ed/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/100x100bb.png",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0d/85/b0/0d85b059-9ed4-f43e-a2b9-4e5d27c34f67/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 7
-    },
-    {
-      "id": "763692274",
-      "name": "Grand Theft Auto: San Andreas",
-      "artist": "Rockstar Games",
-      "url": "https://apps.apple.com/us/app/grand-theft-auto-san-andreas/id763692274?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 8
     },
     {
       "id": "1406710800",
@@ -271,6 +262,15 @@
       "artist": "ConcernedApe",
       "url": "https://apps.apple.com/us/app/stardew-valley/id1406710800?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/df/12/0edf1230-3f6e-fbb3-7f72-f2aa844d100a/AppIcons-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 8
+    },
+    {
+      "id": "763692274",
+      "name": "Grand Theft Auto: San Andreas",
+      "artist": "Rockstar Games",
+      "url": "https://apps.apple.com/us/app/grand-theft-auto-san-andreas/id763692274?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 9
     },
@@ -311,31 +311,13 @@
       "rank": 13
     },
     {
-      "id": "1491530147",
-      "name": "Slay the Spire",
-      "artist": "Balor Games",
-      "url": "https://apps.apple.com/us/app/slay-the-spire/id1491530147?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/0c/92/910c920a-0ab6-1939-e297-083995b640c7/AppIcon-1x_U007emarketing-0-11-0-0-85-220-0.png/100x100bb.png",
-      "category": "Games",
-      "rank": 14
-    },
-    {
       "id": "1596736236",
       "name": "Red's First Flight",
       "artist": "Rovio Entertainment Oyj",
       "url": "https://apps.apple.com/us/app/reds-first-flight/id1596736236?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/86/b7/4c86b75c-b454-06fd-c854-1517ddfac1c7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
-      "rank": 15
-    },
-    {
-      "id": "1631859420",
-      "name": "After Inc.",
-      "artist": "Ndemic Creations",
-      "url": "https://apps.apple.com/us/app/after-inc/id1631859420?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3e/3b/4a/3e3b4ac5-4135-78c5-87da-bc72bc2d20e9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 16
+      "rank": 14
     },
     {
       "id": "6759664029",
@@ -343,6 +325,24 @@
       "artist": "Ironhide S.A.",
       "url": "https://apps.apple.com/us/app/kingdom-rush-6-genesis-td/id6759664029?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/f2/30/bbf2303e-e977-4be5-830b-9d36f8dc853f/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.png",
+      "category": "Games",
+      "rank": 15
+    },
+    {
+      "id": "1491530147",
+      "name": "Slay the Spire",
+      "artist": "Balor Games",
+      "url": "https://apps.apple.com/us/app/slay-the-spire/id1491530147?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/0c/92/910c920a-0ab6-1939-e297-083995b640c7/AppIcon-1x_U007emarketing-0-11-0-0-85-220-0.png/100x100bb.png",
+      "category": "Games",
+      "rank": 16
+    },
+    {
+      "id": "1631859420",
+      "name": "After Inc.",
+      "artist": "Ndemic Creations",
+      "url": "https://apps.apple.com/us/app/after-inc/id1631859420?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3e/3b/4a/3e3b4ac5-4135-78c5-87da-bc72bc2d20e9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 17
     },
@@ -385,10 +385,10 @@
       "category": "Games",
       "chart": "Top Free",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T03:30:16+08:00",
-      "feed_updated_at": "2026-12-12T11:30:16-07:00",
+      "fetched_at": "2026-12-13T12:12:40+08:00",
+      "feed_updated_at": "2026-12-12T20:12:40-07:00",
       "entry_count": 20,
-      "sha256": "fe88abb2c4cfafdde747936bbf3b1fd8e02464d103ea9a2d5555b9c83ebad13d",
+      "sha256": "7775e71cdcf3beaed1583df27bf70141ee0f7ec4b086debfc552940b06a64ae9",
       "stored_limit": 20
     },
     "paid": {
@@ -401,10 +401,10 @@
       "category": "Games",
       "chart": "Top Paid",
       "genre_id": "6014",
-      "fetched_at": "2026-12-13T03:30:17+08:00",
-      "feed_updated_at": "2026-12-12T11:30:17-07:00",
+      "fetched_at": "2026-12-13T12:12:41+08:00",
+      "feed_updated_at": "2026-12-12T20:12:40-07:00",
       "entry_count": 20,
-      "sha256": "45b4b67b5501491db3f25b031f4e3ff4dce4e2d879abb2ac5c9332124ba695c5",
+      "sha256": "78b70480020cf89d56ce3413cbad70f80a631b5d6d85f489db8d2f3abb5bca21",
       "stored_limit": 20
     }
   }
