@@ -25,6 +25,8 @@
 .foot{padding:25px 0 40px;text-align:center;font-size:9px;color:#a0a4af;line-height:2}.foot a{color:var(--purple);text-decoration:none}
 @media(max-width:640px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 14px}.hero{padding-top:30px}.boards{gap:7px}.board{padding:11px;min-height:72px}.board strong{font-size:12px}.board small{font-size:9px}.board .symbol{font-size:18px}.game{grid-template-columns:23px 42px minmax(0,1fr) 70px;gap:8px;padding:8px}.cover{width:42px;height:42px}.name{font-size:12px}.developer{font-size:9px}.movement{font-size:11px}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:19px}.date{width:132px;padding:9px 7px;font-size:10px}.sort{width:88px;padding:9px 6px;font-size:10px}.insights{gap:7px}.insight{padding:10px}.insight strong{font-size:18px}}
 @media(max-width:370px){.game{grid-template-columns:19px 37px minmax(0,1fr) 64px;gap:6px}.cover{width:37px;height:37px}.chart-btn{padding:8px 13px}.date{width:118px}}
+@media(max-width:640px){.genre-trends{grid-template-columns:repeat(2,minmax(0,1fr))}.genre-card{padding:12px}.genre-card strong{font-size:21px}.game{grid-template-columns:23px 42px minmax(0,1fr) 76px;gap:8px;padding:9px}.cover{width:42px;height:42px}}
+@media(max-width:370px){.genre-trends{grid-template-columns:1fr}.genre-card{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -40,7 +42,7 @@
 <button class="chart-btn" data-chart="paid">付费榜</button>
 </div>
 <div class="metrics" id="metrics"></div>
-<section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。未能可靠识别的游戏会标记为「待识别」。</div></section>
+<section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
@@ -101,7 +103,7 @@ const GENRE_RULES=[
  {tag:"竞速体育",keys:["racing","race","car","drift","football","soccer","basketball","golf","tennis","f1","motorsport","sports","skate","snowboard"]},
  {tag:"休闲模拟",keys:["cooking","makeover","design","decor","pet","animal","dress","fashion","idle","life","home","clean","draw","paint","cafe","restaurant"]}
 ];
-const GENRE_OVERRIDES={"479516143":"动作冒险","623592465":"派对问答","625334537":"动作冒险","525818839":"策略经营","6831317859":"益智解谜","329218549":"棋类桌游","6829605223":"益智解谜","6752672568":"益智解谜","6761760135":"益智解谜","431946152":"沙盒创作","6499209744":"益智解谜","6744975195":"动作冒险","6468921495":"益智解谜"};
+const GENRE_OVERRIDES={"479516143":"动作冒险","623592465":"派对问答","625334537":"动作冒险","525818839":"策略经营","6831317859":"益智解谜","329218549":"棋类桌游","6829605223":"益智解谜","6752672568":"益智解谜","6761760135":"益智解谜","431946152":"沙盒创作","6499209744":"益智解谜","6744975195":"动作冒险","6468921495":"益智解谜","1118115766":"策略经营","6502453075":"卡牌桌游","1406710800":"休闲模拟","575154654":"休闲模拟","763692274":"动作冒险","1477966166":"卡牌桌游"};
 function genreOf(g){
  if(GENRE_OVERRIDES[g.id])return GENRE_OVERRIDES[g.id];
  const name=String(g.name||"").toLowerCase();
@@ -175,7 +177,7 @@ function renderList(){
  });
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="missing"?'<small class="flat">— 前日缺档</small>':m.kind==="new"?'<small class="up">↑ 新进 Top 10</small>':m.value>0?'<small class="up">↑ +'+m.value+' 位</small>':m.value<0?'<small class="down">↓ -'+Math.abs(m.value)+' 位</small>':'<small class="flat">— 持平</small>';
+  const m=movement(g,snap),mv=m.kind==="missing"?'<small class="flat">— 前日缺档</small>':m.kind==="new"?'<small class="up">NEW · 新进 Top 10</small>':m.value>0?'<small class="up">↑ +'+m.value+' 位</small>':m.value<0?'<small class="down">↓ -'+Math.abs(m.value)+' 位</small>':'<small class="flat">— 持平</small>';
   const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
   const expanded=S.open===g.id;
   const source=snap?.source?.provider||"来源信息缺失";
