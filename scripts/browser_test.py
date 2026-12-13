@@ -48,8 +48,8 @@ async def main():
             assert await page.locator("#metrics .metric").count() == 0
             assert await page.locator("header.top").count() == 0
             assert await page.locator(".boards").count() == 0
-            hero_style = await page.locator(".hero").evaluate("(el) => ({background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color})")
-            assert hero_style["background"] == "rgb(255, 255, 255)"
+            hero_style = await page.locator(".hero").evaluate("(el) => ({background: getComputedStyle(el).backgroundImage, color: getComputedStyle(el).color})")
+            assert hero_style["background"].startswith("linear-gradient")
             assert hero_style["color"] != "rgb(0, 0, 0)"
             assert await page.locator("#dateStrip .date-chip").count() >= 1
             strip = page.locator("#dateStrip")
