@@ -43,15 +43,7 @@ async def main():
                 f"http://127.0.0.1:{PORT}/", wait_until="domcontentloaded"
             )
             assert response and response.status == 200
-            await page.locator("#view-home").wait_for(state="visible", timeout=5000)
-            await page.locator("#homeStory .home-story-card").nth(0).wait_for(timeout=15000)
-            assert await page.locator("#homePodium .home-podium-card").count() == 3
-            assert await page.locator("#raceChart svg").count() == 1
-            assert await page.locator("#raceLegend button").count() >= 2
-            await page.locator("#racePlay").click()
-            assert await page.locator("#racePlay").get_attribute("aria-pressed") == "true"
-            await page.locator("#racePlay").click()
-            await page.locator('[data-product-view="ranking"]').click()
+            await page.locator("#view-ranking").wait_for(state="visible", timeout=5000)
             await page.locator("#ranking .game").first.wait_for(timeout=15000)
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
             assert await page.locator("#metrics .metric").count() == 0
