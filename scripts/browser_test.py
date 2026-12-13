@@ -104,6 +104,8 @@ async def main():
             # The app uses focused views; exercise each panel through its visible navigation.
             await page.locator('[data-view="movement"]').click()
             assert await page.locator("#marketRadar").is_visible()
+            assert await page.locator(".highlight-panel").is_visible()
+            assert await page.locator("#spotlights .spotlight-card").count() == 4
             await page.locator("#marketRadar").scroll_into_view_if_needed()
             await page.locator("#radarList").wait_for(timeout=5000)
             assert await page.locator("#opportunityList .mi-op-genre").count() >= 2
@@ -113,6 +115,10 @@ async def main():
             else:
                 await page.locator('[data-view="compare"]').click()
             assert await page.locator("#competitorCompare").is_visible()
+            assert await page.locator("#advancedAnalytics").is_visible()
+            assert await page.locator("#trendGame option").count() >= 2
+            assert await page.locator("#sevenDayChart svg").count() == 1
+            assert "最近七个自然日" in await page.locator("#trendDescription").inner_text()
             assert await page.locator("#competitorA option").count() >= 2
             assert await page.locator("#competitorB option").count() >= 2
             await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
