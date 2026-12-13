@@ -41,6 +41,7 @@ def main():
         "真实展示条目 / Top 10",
         "sourceType===\"manual_single_page_entry\"",
         "function sevenDayCoverage(board)",
+        "新进 Top 10",
     ]
     missing = [item for item in required if item not in html]
     assert not missing, f"Homepage missing current product features: {missing}"
