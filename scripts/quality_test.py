@@ -38,6 +38,9 @@ def main():
         'data-chart="free"', 'data-chart="paid"',
         'id="movementFilter"', 'id="exportCsv"', 'id="refreshData"',
         "历史数据质量", "SHA-256", "prefers-reduced-motion",
+        "真实展示条目 / Top 10",
+        "sourceType===\"manual_single_page_entry\"",
+        "function sevenDayCoverage(board)",
     ]
     missing = [item for item in required if item not in html]
     assert not missing, f"Homepage missing current product features: {missing}"
@@ -45,6 +48,11 @@ def main():
         assert retired not in html, f"Retired product scope still appears in homepage: {retired}"
 
     # The only automated chart collector is the official Apple RSS client.
+    collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
+    assert "CHART_LIMIT = 10" in collector, "daily collector must request Top 10"
+    assert "limit={CHART_LIMIT}/genre={GENRE_ID}" in collector, "Apple RSS URL must use the Top 10 cap"
+    assert "if len(apps) != CHART_LIMIT:" in collector, "new daily snapshots must contain exactly 10 games"
+    assert ".slice(0,10)" in html, "the page must display only Top 10 entries"
     py_compile.compile(str(ROOT / "scripts" / "collect.py"), doraise=True)
 
     latest = json.loads((ROOT / "data" / "latest-us.json").read_text(encoding="utf-8"))
@@ -52,7 +60,7 @@ def main():
     assert history[-1]["date"] == latest["date"], "latest/history mismatch"
     for chart in ("free", "paid"):
         rows = latest.get(chart, [])
-        assert 10 <= len(rows) <= 100, f"latest {chart}: invalid current chart size"
+        assert 10 <= len(rows) <= 20, f"latest {chart}: invalid current chart size"
         assert len({str(row["id"]) for row in rows}) == len(rows)
 
     print("STATIC CHECK: PASS (US iPhone charts, Apple RSS collector, current UI controls, data integrity)")
