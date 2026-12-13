@@ -540,7 +540,7 @@ function render(){
  $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong><small>'+x.date.slice(0,4)+'</small></button>').join(""):'<span class="empty">暂无历史日期</span>';
  const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
  $("#movementFilter").value=$("#movementFilter").value||"all";
- document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
+
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
  renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
 }
@@ -578,9 +578,9 @@ async function loadAll(){
  S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="刷新数据";
  render();
 }
-document.querySelectorAll(".board").forEach(b=>b.onclick=()=>{S.board=b.dataset.board;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.open=null;render()});
+
 document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{const selected=S.selected;S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.some(x=>x.date===selected)?selected:(arr.length?arr.at(-1).date:"");S.open=null;render()});
-$("#date").onchange=()=>{S.selected=$("#date").value;S.open=null;render()};
+ $("#dateStrip").onclick=e=>{const chip=e.target.closest("[data-date]");if(!chip)return;S.selected=chip.dataset.date;S.open=null;render()};
 $("#search").oninput=()=>{renderList()};
 $("#sort").onchange=()=>renderList();
 $("#movementFilter").onchange=()=>{renderList()};
