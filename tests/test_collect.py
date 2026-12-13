@@ -20,13 +20,13 @@ class ChartValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collector.validate_chart(self.valid()[:9], "free")
 
-    def test_rejects_more_than_twenty(self):
-        rows = [{"id": str(i), "name": f"Game {i}", "url": f"https://apps.apple.com/app/id{i}"} for i in range(30)]
+    def test_rejects_more_than_ten(self):
+        rows = [{"id": str(i), "name": f"Game {i}", "url": f"https://apps.apple.com/app/id{i}"} for i in range(11)]
         with self.assertRaises(ValueError):
             collector.validate_chart(rows, "paid")
 
-    def test_accepts_exactly_twenty_games(self):
-        rows = [{"id": str(i), "name": f"Game {i}", "url": f"https://apps.apple.com/app/id{i}"} for i in range(20)]
+    def test_accepts_exactly_ten_games(self):
+        rows = self.valid()
         collector.validate_chart(rows, "free")
 
     def test_rejects_duplicate_ids(self):
@@ -71,16 +71,16 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(mocked.call_count, 1)
         self.assertEqual(mocked.call_args.args[0], "us")
 
-    def test_history_snapshots_are_normalized_to_top_twenty(self):
+    def test_new_snapshot_normalization_keeps_top_ten(self):
         rows = [{"id": str(i), "name": f"Game {i}", "rank": i} for i in range(1, 31)]
         snap = collector.normalize_history_snapshot({"date": "2026-12-13", "free": rows, "paid": rows, "provenance": {}})
-        self.assertEqual(len(snap["free"]), 20)
+        self.assertEqual(len(snap["free"]), 10)
         self.assertEqual(snap["free"][0]["rank"], 1)
-        self.assertEqual(snap["free"][-1]["rank"], 20)
+        self.assertEqual(snap["free"][-1]["rank"], 10)
 
     def test_history_normalization_removes_duplicate_ids(self):
         rows = [{"id": "1", "name": "Game A", "rank": 1}, {"id": "1", "name": "Duplicate", "rank": 2}]
-        normalized = collector.top20_rows(rows)
+        normalized = collector.top10_rows(rows)
         self.assertEqual(len(normalized), 1)
         self.assertEqual(normalized[0]["name"], "Game A")
 
