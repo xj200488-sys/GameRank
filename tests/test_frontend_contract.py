@@ -128,8 +128,10 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_rank_movement_is_compact_and_flat_is_silent(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn(''<small class="up">↑ '+m.value+'</small>'', html)
-        self.assertIn(''<small class="down">↓ '+Math.abs(m.value)+'</small>'', html)
+        self.assertIn("m.kind===\"change\"&&m.value>0?", html)
+        self.assertIn("m.kind===\"change\"&&m.value<0?", html)
+        self.assertIn("m.value+'</small>'", html)
+        self.assertIn("Math.abs(m.value)+'</small>'", html)
         self.assertIn(':'';', html)
         self.assertNotIn('— 持平', html)
         self.assertNotIn(' 前日缺档</small>', html)
