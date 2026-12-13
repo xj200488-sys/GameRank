@@ -25,7 +25,7 @@ class HistoricalDataIntegrityTests(unittest.TestCase):
                 self.assertIsInstance(rows, list)
                 if rows:
                     self.assertGreaterEqual(len(rows), 10)
-                    self.assertLessEqual(len(rows), 100)
+                    self.assertLessEqual(len(rows), 20)
                     ids = [str(row.get("id", "")) for row in rows]
                     self.assertTrue(all(ids))
                     self.assertEqual(len(ids), len(set(ids)), f"{filename} {item['date']} {chart}: duplicate IDs")
