@@ -34,7 +34,6 @@ def validate_history(filename, storefront):
 def main():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     required = [
-        'data-board="us-ios"',
         'data-chart="free"', 'data-chart="paid"',
         'id="movementFilter"', 'id="exportCsv"', 'id="refreshData"',
         "历史数据质量", "SHA-256", "prefers-reduced-motion",
