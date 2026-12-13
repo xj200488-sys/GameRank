@@ -21,7 +21,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,11 +31,13 @@ jobs:
           python-version: "3.11"
       - name: Run unit and frontend tests
         run: python -m unittest discover -s tests -v
-      - name: Collect US Apple App Store Games Top Free and Top Paid
-        if: github.event_name != 'pull_request'
+      - name: Backfill missing US history from PastCharts archive
+        id: us_history
+        continue-on-error: true
+        run: python scripts/backfill_us_app_store_history.py
+      - name: Collect current US Apple App Store Games Top Free and Top Paid
         run: python scripts/collect.py
       - name: Commit verified snapshots
-        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -43,12 +45,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "No chart data changes."
           else
-            git commit -m "chore(data): update daily App Store game charts"
+            git commit -m "chore(data): backfill and update US App Store charts"
             git pull --rebase origin main
             git push
           fi
       - name: Report historical backfill status
-        if: github.event_name != 'pull_request' && steps.us_history.outcome != 'success'
+        if: steps.us_history.outcome == 'failure'
         run: |
-          echo "::warning::US App Store historical backfill did not complete. Existing verified snapshots were preserved."
-          exit 1
+          echo "::warning::PastCharts backfill failed. Current Apple RSS collection still ran; existing verified snapshots were preserved."
