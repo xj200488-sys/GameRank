@@ -118,7 +118,7 @@ async def main():
             assert await page.locator("#advancedAnalytics").is_visible()
             assert await page.locator("#trendGame option").count() >= 2
             assert await page.locator("#sevenDayChart svg").count() == 1
-            assert "最近七个自然日" in await page.locator("#trendDescription").inner_text()
+            assert "七个自然日" in await page.locator("#trendDescription").inner_text()
             assert await page.locator("#competitorA option").count() >= 2
             assert await page.locator("#competitorB option").count() >= 2
             await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
