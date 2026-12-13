@@ -1,29 +1,28 @@
-# GameRank 数据源与口径（Steam + Roblox）
+# GameRank 数据源与口径（美国区 Apple App Store）
 
-## Steam：官方 Most Played 榜
-- Endpoint: https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/
-- Provider: Steam Web API / ISteamChartsService。
-- 接口提供 Steam Most Played 榜单和官方排名。Steam 官方另有单游戏当前玩家数接口。
-- Steam 当前榜单不是任意历史日期查询服务。官方 `last_week_rank` 字段只用于周排名对照，不能视作玩家数历史。GameRank 从采集启动后逐日归档，不能声称已回填启动前历史。Steam Index 虽有单款 7d 玩家历史接口，但要求 API Key，且其条款限制批量再发布；在未取得明确许可前不把该数据接入公开榜单。
-- Steam Store 公共 appdetails 接口用于补充名称、开发者、封面、类型和商店链接。元数据缺失时保留 App ID 标识，不伪造字段。
+## 榜单范围
+- 平台：Apple App Store，iPhone / iOS。
+- 地区：美国（US storefront）。
+- 分类：Games，Apple genre ID 6014。
+- 榜单：Top Free（免费榜）、Top Paid（付费榜）。
+- 展示范围：每个榜单 Top 10。
 
-## Roblox：第三方公开排名 API
-- Endpoint: https://devstack.works/api/lists/top-playing-now?limit=100
-- Provider: DevStack public Roblox rankings API。
-- Metric: 正在游玩人数（playing / concurrent players）。
-- 七日历史：`GET /api/game/{universeId}/history?range=7d`，每款游戏返回小时级点；每点为 `[unixSeconds, playing, maxInBucket]`。GameRank 按约 1 请求/秒顺序查询，历史点只写入最新榜单文件，避免重复膨胀每日归档。
-- DevStack 文档说明其数据来自 Roblox public endpoints 与自身快照，并提供榜单和历史趋势 API。GameRank 使用其公开榜单与逐款 7d history 接口，并保留 attribution；按其 fair-use 指引约每秒 1 次请求。
-- 该接口不是 Roblox 官方稳定承诺的排行榜 API。接口、覆盖和排序可能变化；采集失败时不发布伪造榜单。
-- Roblox Open Cloud Analytics 主要用于开发者查询自己体验的 DAU、收入、留存等聚合指标，不能直接用来获取全站任意体验的公共 Top 100。参考：https://create.roblox.com/docs/cloud
+## 官方自动数据源
+- 免费榜 RSS：https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json
+- 付费榜 RSS：https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json
+- 图标元数据：Apple iTunes Lookup API（按 US App Store ID 查询 artwork）。
 
-## 历史政策
-- 数据文件分别为 data/latest-steam.json、data/history-steam.json、data/latest-roblox.json、data/history-roblox.json。
-- 每日快照保存 UTC 采集时间、来源 endpoint、条目数和 SHA-256。
-- 90 天滚动保留，日期唯一。不插值、不补齐缺失日期、不把榜位当下载量/收入。
-- 两个平台指标口径不同，不直接计算跨平台总玩家数或市场份额。
+自动采集脚本：`scripts/collect.py`。图标补齐：`scripts/enrich_artwork.py`。采集器校验每榜恰好 10 条记录，并保存来源 URL、抓取时间、RSS 更新时间、条目数和 SHA-256。
 
-## 官方/文档参考
-- Steam Web API: https://partner.steamgames.com/doc/webapi_overview
-- Steam current player endpoint: https://partner.steamgames.com/doc/webapi/ISteamUserStats
-- Roblox Open Cloud: https://create.roblox.com/docs/cloud
-- DevStack API: https://devstack.works/api-docs
+## 历史数据来源
+- 2026-12-07 至 2026-12-10：免费榜为 AppWinners 单日页面人工转录；付费榜为项目提交者提供的排名清单，记录了 AppWinners archive 入口，但缺少日期专属深链接。
+- 2026-12-11 至 2026-12-12：保留的 PastCharts 历史日档案/月度 CSV 记录。
+- 2026-12-13：Apple 官方 RSS 当前快照。
+
+不同来源在 JSON provenance 中保留各自 source_type。PastCharts 记录不是 Apple RSS；提交者提供的清单也不应描述为苹果官方数据。Apple RSS 不支持任意历史日期查询。
+
+## 自动更新
+GitHub Actions 工作流 `.github/workflows/gamerank-daily.yml` 每日 15:30 UTC 运行，也可手动触发。它只自动读取 Apple RSS，运行测试、采集、补图并提交 JSON。历史缺口不自动补抓第三方档案。
+
+## 口径限制
+榜单名次表示公开商店榜单位置，不代表下载量、收入、活跃用户或市场份额。游戏类型标签是项目内部规则归类，不是 Apple 官方 taxonomy。缺失日期或未进入 Top 10 的游戏不插值、不补成第 11 名。
