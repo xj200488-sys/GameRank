@@ -102,6 +102,22 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(len(saved[-1]["free"]), 10)
         self.assertEqual(len(saved[-1]["paid"]), 10)
 
+    def test_history_loader_rejects_corrupted_json(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "history.json"
+            path.write_text("{not valid json", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                collector.load_history(path)
+
+    def test_history_loader_rejects_non_array_json(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "history.json"
+            path.write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                collector.load_history(path)
+
     def test_history_loader_keeps_legacy_snapshots(self):
         self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
 
