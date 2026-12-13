@@ -28,7 +28,7 @@
   [["home","view-home"],["ranking","view-ranking"],["movement","view-movement"],["lab","view-lab"]].forEach(x=>{const el=document.createElement("section");el.className="product-view";el.id=x[1];el.hidden=x[0]!=="home";views[x[0]]=el;main.append(el)});
   const move=id=>$("#"+id);
   views.ranking.append(switcher,move("rankingPanel"));
-  views.movement.append(move("marketRadar"),$(".highlight-panel"));
+  views.movement.append($(".highlight-panel"),move("marketRadar"));
   views.lab.append(move("competitorCompare"),move("advancedAnalytics"),move("marketOpportunity"),$("#genreTrends")?.closest(".panel"));
   const global=document.createElement("div");global.className="global-chart-switch";global.append(switcher);
   wrap.insertBefore(global,n);wrap.insertBefore(main,$(".foot"));
