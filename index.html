@@ -362,6 +362,37 @@ body{background:#f7f7f8;color:var(--ink)}
  .hero-meta{margin-top:14px}
 }
 
+
+/* Scheme A — bright white canvas with refined violet App Store identity */
+:root{--ink:#514b70;--sub:#77728f;--muted:#a19bb7;--line:#ece9f5;--purple:#6858d8;--purple-soft:#f2efff;--bg:#fff}
+html,body{background:#fff!important}
+body{color:#514b70}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ margin:18px 0 22px;padding:30px 38px 29px;
+ border:1px solid #ece8fb;border-radius:22px;
+ background:linear-gradient(115deg,#fff 0%,#fdfcff 58%,#f4f1ff 100%);
+ color:#514b70;box-shadow:0 12px 32px #7464c00d
+}
+.hero:after{width:360px;height:360px;right:-100px;top:-205px;border:1px solid #dcd5fa;background:radial-gradient(circle at center,#b8aaff24 0 22%,transparent 23% 39%,#b8aaff18 40% 40.5%,transparent 41% 55%,#b8aaff12 56% 56.5%,transparent 57%)}
+.hero:before{border-color:#dcd5fa;box-shadow:0 0 0 22px #8c7bea0a,0 0 0 44px #8c7bea07}
+.hero-brand{color:#554a9b}
+.hero-mark{background:linear-gradient(140deg,#9a8cff,#6252ce);box-shadow:0 5px 13px #6959d82b}
+.hero-brand small{color:#9b94b7}
+.hero .eyebrow{color:#8275d6}
+.hero .eyebrow:before{background:#8c7be8;box-shadow:0 0 0 5px #8c7be81c}
+.hero-title-platform{color:#7669bd}
+.hero-title-cn{color:#51449f;text-shadow:none}
+.hero-meta{color:#77719a}
+.hero-meta i{background:#b5a9e8}
+.board.active{background:#f3f0ff;color:#5549a8;border-color:#dcd5fa;box-shadow:0 7px 18px #7161c012}
+.toolbtn.primary{background:#695bd1;border-color:#695bd1;color:#fff}
+.game:nth-child(1) .rank.top{background:#eeeaff;color:#5b4db9}
+@media(max-width:640px){
+ .hero{margin:13px 0 16px;padding:23px 19px 22px;border-radius:18px}
+ .hero:after{width:245px;height:245px;right:-120px;top:-112px}
+}
+
 </style>
 </head>
 <body>
