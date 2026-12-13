@@ -983,7 +983,9 @@ function genreStats(snap){
  }).sort((a,b)=>b.count-a.count||a.avg-b.avg);
 }
 function renderGenreTrends(snap){
- const root=$("#genreTrends"),stats=genreStats(snap);
+ const root=$("#genreTrends");
+ if(!root)return;
+ const stats=genreStats(snap);
  if(!stats.length){root.innerHTML='<div class="empty">当前日期没有可分析的榜单数据。</div>';return}
  const max=Math.max(...stats.map(x=>x.count),1);
  root.innerHTML=stats.slice(0,6).map(x=>{
