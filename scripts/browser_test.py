@@ -89,7 +89,7 @@ async def main():
             assert "不是 Apple 实时 RSS 数据" in await page.locator("#sourceInfo").inner_text()
             assert (await page.locator("#historyAnalysis .insight strong").first.inner_text()).strip() == "7 / 7"
             await page.locator('[data-chart="free"]').click()
-            await page.locator("#search").fill(us["free"][0]["name"])
+            await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
             await page.locator("#refreshData").click()
