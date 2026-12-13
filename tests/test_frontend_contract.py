@@ -40,7 +40,7 @@ class FrontendContractTests(unittest.TestCase):
     def test_top_10_scope_is_consistent(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
-        self.assertIn("/limit=10/genre=6014/json", html)
+        self.assertIn(".slice(0,10)", html)
         self.assertIn("limit={CHART_LIMIT}/genre={GENRE_ID}", collector)
         self.assertIn("if len(apps) != CHART_LIMIT:", collector)
         self.assertIn("真实展示条目 / Top 10", html)
