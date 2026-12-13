@@ -1,0 +1,130 @@
+
+/* GameRank 2.0 — product-level information architecture and interaction design */
+.product-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0 13px;padding:6px;border:1px solid #e8e8ef;border-radius:16px;background:#fff;box-shadow:0 5px 18px #22223a08}
+.product-tab{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:46px;padding:8px 10px;border:0;border-radius:11px;background:transparent;color:#777d8c;font:inherit;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+.product-tab small{font-size:9px;font-weight:850;letter-spacing:.5px;color:#a0a3af}
+.product-tab span{font-size:12px;font-weight:800;white-space:nowrap}
+.product-tab.active{background:#242638;color:#fff;box-shadow:0 4px 12px #20213720}
+.product-tab.active small{color:#bcb5ff}
+.product-tab:focus-visible,.race-play:focus-visible,.home-explore button:focus-visible,.text-action:focus-visible{outline:3px solid #bdb5f5;outline-offset:2px}
+.global-chart-switch{margin:0 0 15px}
+.global-chart-switch .chart-switch{margin:0 auto;max-width:580px}
+.product-views{min-width:0}
+.product-view[hidden]{display:none!important}
+.product-view{animation:productEnter .28s ease both;min-width:0}
+@keyframes productEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.home-dashboard{display:grid;gap:22px}
+.home-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:23px 2px 4px}
+.home-kicker,.section-kicker{display:block;color:#7165d5;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.home-intro h2{font-size:clamp(25px,4vw,36px);line-height:1.16;letter-spacing:-1.25px;margin:9px 0 7px;color:#202234}
+.home-intro p,.product-section-heading p,.home-explore p{margin:0;color:#818695;font-size:11px;line-height:1.7}
+.home-date-pill{flex:0 0 auto;display:grid;gap:5px;padding:11px 14px;border:1px solid #e8e6f5;border-radius:13px;background:#fff}
+.home-date-pill span{font-size:9px;color:#8c91a0}
+.home-date-pill strong{font-size:14px;color:#3e3b67;font-variant-numeric:tabular-nums}
+.home-story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home-story-card{position:relative;overflow:hidden;min-width:0;min-height:142px;padding:16px;border:1px solid #e9e9f0;border-radius:17px;background:linear-gradient(145deg,#fff,#fbfbfe);box-shadow:0 5px 18px #26263b07}
+.home-story-card:after{content:"";position:absolute;width:84px;height:84px;right:-39px;bottom:-45px;border-radius:50%;background:#f0eeff}
+.home-story-card>span{display:block;color:#999dad;font-size:8px;font-weight:900;letter-spacing:1px}
+.home-story-card>small{display:block;margin-top:10px;color:#6e7484;font-size:10px;font-weight:750}
+.home-story-card>strong{position:relative;z-index:1;display:block;margin-top:7px;color:#26283a;font-size:clamp(15px,1.8vw,20px);line-height:1.25;letter-spacing:-.45px;overflow-wrap:anywhere}
+.home-story-card>p{position:relative;z-index:1;margin:7px 0 0;color:#8d92a0;font-size:9px;line-height:1.55}
+.home-story-card.rise{border-top:3px solid #d85b68}.home-story-card.drop{border-top:3px solid #15966b}.home-story-card.new{border-top:3px solid #8a79df}.home-story-card.steady{border-top:3px solid #6997bd}
+.product-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:13px}
+.product-section-heading h3,.home-explore h3{margin:6px 0 5px;color:#222436;font-size:19px;letter-spacing:-.55px}
+.text-action{border:0;background:transparent;color:#6458cf;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.home-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-podium-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 28px;align-items:center;gap:10px;min-width:0;padding:14px;border:1px solid #e9e7f2;border-radius:17px;background:#fff;box-shadow:0 5px 16px #28234c08}
+.home-podium-card.place-1{background:linear-gradient(135deg,#f5f2ff,#fff 78%);border-color:#d9d1fb}
+.home-podium-card.place-2{background:linear-gradient(135deg,#f7f8fc,#fff 78%)}
+.home-podium-card.place-3{background:linear-gradient(135deg,#fff8f1,#fff 78%)}
+.home-podium-card img,.home-art-fallback{width:42px;height:42px;object-fit:cover;border-radius:12px;background:#f0edff}
+.home-art-fallback{display:grid;place-items:center;color:#6558d8;font-weight:900}
+.podium-medal{position:absolute;top:7px;left:8px;padding:2px 5px;border-radius:6px;background:#51449f;color:#fff;font-size:7px;font-weight:900}
+.home-podium-card>div{display:grid;gap:3px;min-width:0}
+.home-podium-card>div small{color:#7165d5;font-size:8px;font-weight:900;letter-spacing:.7px}
+.home-podium-card>div strong{overflow:hidden;color:#282a3a;font-size:11px;line-height:1.35;text-overflow:ellipsis}
+.home-podium-card>div span{overflow:hidden;color:#9297a4;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.home-podium-card>button{width:27px;height:27px;border:1px solid #e8e6f4;border-radius:9px;background:#fff;color:#6659d0;font-size:13px;cursor:pointer}
+.race-module{padding:19px;border:1px solid #e7e5f2;border-radius:21px;background:linear-gradient(150deg,#fff 0%,#fbfaff 100%);box-shadow:0 9px 28px #2520440a}
+.snapshot-count{padding:6px 9px;border-radius:20px;background:#f0eff7;color:#797d8d;font-size:9px;font-weight:800;white-space:nowrap}
+.race-chart-shell{overflow:hidden;border:1px solid #eeedf4;border-radius:15px;background:#fff}
+.race-chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 15px 3px}
+.race-chart-head>div:first-child{display:grid;gap:4px}
+.race-chart-head strong{color:#303246;font-size:12px}
+.race-chart-head small{color:#969baa;font-size:9px}
+.race-chart{width:100%;padding:3px 8px 0}
+.race-chart svg{display:block;width:100%;height:auto;min-height:190px}
+.race-legend{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:66%}
+.race-legend button{display:flex;align-items:center;gap:5px;max-width:140px;padding:4px 6px;border:1px solid transparent;border-radius:7px;background:#f7f7fa;color:#777d8c;font-size:8px;cursor:pointer}
+.race-legend button.selected{border-color:#cfc9f5;background:#f1efff;color:#5145b5}
+.race-legend button i{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--legend)}
+.race-legend button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.race-controls{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:12px;margin-top:12px}
+.race-play{min-height:36px;padding:8px 13px;border:0;border-radius:10px;background:#242638;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.race-play:disabled{opacity:.45;cursor:not-allowed}
+.race-controls input{width:100%;accent-color:#6558d8}
+.race-controls>strong{color:#5b55a3;font-size:10px;font-variant-numeric:tabular-nums}
+.race-footnote{margin:10px 2px 0;color:#999eaa;font-size:9px;line-height:1.65}
+.home-explore{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 20px;border:1px solid #e9e7f2;border-radius:18px;background:linear-gradient(110deg,#f7f5ff,#fff 70%)}
+.home-explore h3{font-size:16px}
+.home-explore-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home-explore-actions button{padding:10px 12px;border:1px solid #e4e0f7;border-radius:10px;background:#fff;color:#5d53bd;font-size:9px;font-weight:800;cursor:pointer}
+.product-view #rankingPanel{margin-top:0}
+.product-view #rankingPanel>.panelhead{padding-top:4px}
+.product-view #rankingPanel .source-panel{margin-top:22px}
+.product-view #marketRadar,.product-view .highlight-panel,.product-view #competitorCompare,.product-view #advancedAnalytics,.product-view #marketOpportunity{margin-top:15px}
+.product-view #advancedAnalytics .analytics-grid{gap:12px}
+.product-view #competitorCompare .mi-card,.product-view #marketRadar .mi-card{box-shadow:0 5px 18px #25204408}
+.product-view #genreTrends{scroll-margin-top:20px}
+@media(max-width:760px){
+ .home-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-story-card{min-height:125px}
+ .home-podium{gap:7px}
+ .home-podium-card{grid-template-columns:34px minmax(0,1fr);gap:7px;padding:11px 9px}
+ .home-podium-card img,.home-art-fallback{width:34px;height:34px;border-radius:10px}
+ .home-podium-card>button{display:none}
+ .home-podium-card>div strong{font-size:9px}
+ .home-podium-card>div span{display:none}
+ .podium-medal{top:5px;left:6px}
+}
+@media(max-width:560px){
+ .product-nav{gap:3px;margin:12px 0 10px;padding:4px;border-radius:13px}
+ .product-tab{min-height:44px;flex-direction:column;gap:2px;padding:5px 2px;border-radius:9px}
+ .product-tab small{font-size:7px}
+ .product-tab span{font-size:10px}
+ .global-chart-switch .chart-switch{gap:7px}
+ .global-chart-switch .chart-btn{min-height:78px;padding:10px 9px}
+ .global-chart-switch .chart-icon{flex-basis:34px;width:34px;height:34px;font-size:18px}
+ .global-chart-switch .chart-copy strong{font-size:14px}
+ .home-dashboard{gap:18px}
+ .home-intro{align-items:flex-start;flex-direction:column;gap:11px;padding-top:17px}
+ .home-intro h2{font-size:26px;letter-spacing:-.9px}
+ .home-date-pill{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 12px}
+ .home-story-grid{gap:7px}
+ .home-story-card{min-height:117px;padding:11px;border-radius:14px}
+ .home-story-card>strong{font-size:15px}
+ .home-story-card>p{font-size:8px}
+ .product-section-heading{align-items:flex-start}
+ .product-section-heading h3{font-size:17px}
+ .product-section-heading p{font-size:9px}
+ .home-podium{grid-template-columns:1fr;gap:7px}
+ .home-podium-card{grid-template-columns:40px minmax(0,1fr) 26px;padding:10px 12px;min-height:65px}
+ .home-podium-card img,.home-art-fallback{width:40px;height:40px}
+ .home-podium-card>button{display:block}
+ .home-podium-card>div strong{font-size:11px}
+ .home-podium-card>div span{display:block}
+ .race-module{padding:12px;border-radius:17px}
+ .race-chart-head{flex-direction:column;padding:11px 10px 2px}
+ .race-legend{justify-content:flex-start;max-width:100%}
+ .race-legend button{max-width:46%}
+ .race-chart svg{min-height:140px}
+ .race-controls{grid-template-columns:auto minmax(50px,1fr);gap:8px}
+ .race-controls>strong{grid-column:2;justify-self:end}
+ .race-play{font-size:9px;padding:8px 9px}
+ .home-explore{align-items:flex-start;flex-direction:column;padding:15px}
+ .home-explore-actions{width:100%}
+ .home-explore-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .product-view,.product-tab,.home-podium-card,.home-story-card{animation:none!important;transition:none!important}
+}
