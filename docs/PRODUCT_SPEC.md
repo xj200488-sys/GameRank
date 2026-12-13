@@ -1,7 +1,7 @@
 # GameRank — Product Specification
 
 ## Product purpose
-GameRank is an evidence-led dashboard for the United States iPhone App Store Games charts: Top Free and Top Paid. Each chart displays up to 20 ranked games.
+GameRank is an evidence-led dashboard for the United States iPhone App Store Games charts: Top Free and Top Paid. Each chart displays the Top 10.
 
 ## Product principles
 1. Evidence before completeness: missing dates remain missing.
@@ -18,12 +18,16 @@ GameRank is an evidence-led dashboard for the United States iPhone App Store Gam
 - Expand a game to inspect observed rank history.
 - Inspect recent seven-calendar-day coverage and source provenance.
 - Export the selected snapshot to CSV.
+- View market movement radar, same-chart competitor comparison, and Top 10 genre-seat observations derived from saved snapshots.
 
 ## Data model
 A daily snapshot contains date, timezone-aware update time, US market metadata, free and paid arrays, and separate provenance for each chart. Each app entry includes stable App Store ID, rank, display name, developer, App Store URL, artwork URL when available, and category.
 
 ## Architecture
 Apple App Store RSS -> Python collector -> validation / retry / SHA-256 -> daily JSON snapshots -> GitHub Actions commit -> GitHub Pages static UI.
+
+## Current historical coverage
+The verified latest seven-calendar-day window is 2026-12-07 through 2026-12-13. Both Top Free and Top Paid contain at least 10 rows on each date. The window contains multiple source types: manual AppWinners/project-owner-supplied records (Dec 7–10), retained PastCharts archive records (Dec 11–12), and Apple official RSS (Dec 13). These sources are individually labeled and are not represented as one uniform Apple-origin history.
 
 ## Success criteria
 - Two chart views: Top Free and Top Paid.
@@ -35,5 +39,8 @@ Apple App Store RSS -> Python collector -> validation / retry / SHA-256 -> daily
 - Workflow runs tests, collects both charts, and commits snapshots.
 - Documentation explains source, method, date range, update process, AI assistance, and unfinished items.
 
-## Known gap
-At the 2026-12-13 audit, the latest seven calendar dates are not continuous. The seven-day requirement remains open until seven consecutive genuine daily snapshots exist or a historical source with suitable reuse permission and verifiable records is approved.
+## Known limitations
+- Apple RSS is a current-chart feed and cannot independently reconstruct arbitrary past dates.
+- Dec 7–10 Top Paid records retain an AppWinners archive entry point rather than date-specific deep links; those rows were manually transcribed from ranking lists supplied by the project owner.
+- Dec 11–12 snapshots are historical PastCharts records, not Apple RSS data.
+- Rankings do not measure downloads, revenue, active users, or market share.
