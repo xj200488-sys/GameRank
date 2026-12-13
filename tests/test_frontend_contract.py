@@ -151,3 +151,31 @@ class FrontendContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_market_intelligence_modules_are_integrated_and_data_derived(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        js = (ROOT / "scripts" / "market-intelligence.js").read_text(encoding="utf-8")
+        for feature in (
+            'id="marketRadar"', 'id="competitorCompare"', 'id="marketOpportunity"',
+            'id="radarList"', 'id="competitorA"', 'id="competitorB"',
+            'id="opportunityList"', 'renderMarketIntelligence(snap)',
+            'scripts/market-intelligence.js',
+        ):
+            self.assertIn(feature, html)
+        for feature in (
+            "function miRadar(snap)", "function miCompare(snap)",
+            "function miOpportunity(snap)", "function miCatalog()",
+            "function miDateRange(end,count=7)", "priorCalendarDay(snap)",
+            "data-mi-compare", "miRows(date,chart)",
+            "没有该榜单快照或游戏未进入 Top 10",
+        ):
+            self.assertIn(feature, js)
+        self.assertNotIn("fetch(", js, "Market intelligence must not add a third-party data fetch")
+        self.assertNotIn("revenue", js.lower())
+        self.assertNotIn("market share", js.lower())
+        node = shutil.which("node")
+        if node:
+            result = subprocess.run([node, "--check", str(ROOT / "scripts" / "market-intelligence.js")],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
