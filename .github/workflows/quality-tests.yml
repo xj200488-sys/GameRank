@@ -1,4 +1,4 @@
-name: GameRank quality tests
+name: GameRank WeChat mini-game quality tests
 on:
   workflow_dispatch:
   pull_request:
@@ -23,5 +23,5 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Run responsive App Store interaction tests
+      - name: Run responsive WeChat mini-game interaction tests
         run: python scripts/browser_test.py
