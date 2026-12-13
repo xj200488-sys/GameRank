@@ -1,49 +1,49 @@
-# GameRank data-source audit
+# GameRank 数据源审计
 
-Audit date: 2026-12-13  
-Scope: US iPhone App Store Games — Top Free and Top Paid  
-Budget: zero-cost collection
+审计日期：2026-12-13  
+范围：美国区 iPhone App Store Games — Top Free / Top Paid  
+自动采集预算：免费
 
-## Approved collection design
+## 数据方案
 
-| Data need | Method | Automation | Policy |
+| 数据需求 | 方式 | 自动化 | 说明 |
 |---|---|---|---|
-| Current daily rankings | Official Apple App Store RSS, US storefront, Games genre 6014 | GitHub Actions daily | Primary source; store endpoint and timestamps |
-| Missing historical dates | Manually transcribe a small number of entries from an individual public chart page into JSON | Manual only | No third-party bulk crawler, no archive downloader |
-| Existing historical records | Preserve original per-record provenance | No new import | Never relabel old data as Apple RSS or manual |
+| 当前每日排名 | Apple 官方 RSS，US storefront，Games genre 6014 | GitHub Actions 每日运行 | 自动采集主数据源 |
+| 历史缺失日期 | 人工核验单日公开页面或提交者提供的历史清单，再录入 JSON | 仅人工 | 不运行第三方批量爬虫 |
+| 已有历史快照 | 保留原始 provenance | 不重新导入 | 不把 PastCharts 记录改标为 Apple 或人工单页来源 |
 
-## Apple official RSS
+## Apple 官方 RSS
 
-- Top Free: https://itunes.apple.com/us/rss/topfreeapplications/limit=20/genre=6014/json
-- Top Paid: https://itunes.apple.com/us/rss/toppaidapplications/limit=20/genre=6014/json
+- Top Free: https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json
+- Top Paid: https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json
 
-The endpoints provide the current chart and do not provide an arbitrary historical-date parameter. The collector requests exactly 10 entries per chart and validates identifiers, names, links, duplicate IDs and row counts. Each new chart records its endpoint, retrieval time, feed update time, entry count and SHA-256. Older archived snapshots are preserved as originally recorded; the website displays only the Top 10.
+接口提供当前榜单，不提供任意历史日期参数。采集器每榜要求恰好 10 条，校验 App ID、名称、链接、重复 ID，并记录 endpoint、抓取时间、feed 更新时间、entry_count 和 SHA-256。写入采用原子方式。旧快照保留原始记录数量和来源；网页只显示前 10 名。
 
-## Manual historical entry
+## 当前七天历史覆盖（2026-12-07 至 2026-12-13）
 
-For a missing day, the operator may inspect the original page for that specific date and chart, then manually transcribe the required Top 10 into `data/history-us.json`. This is deliberately a small, human-reviewed process. No automated script downloads third-party archives or scrapes chart pages in bulk.
+两榜在七个自然日均有至少 10 条记录，但来源并不相同：
+- 12月7日至10日：Top Free 为 AppWinners 单日页面人工转录；Top Paid 为项目提交者提供的当日排名清单，provenance 保存 AppWinners archive 入口链接，但没有日期专属深链接。该付费榜来源可追溯性有限，不能描述为苹果官方历史数据。
+- 12月11日：Top Free 来自 PastCharts daily archive；Top Paid 来自 PastCharts monthly archive。
+- 12月12日：两榜均来自 PastCharts monthly archive。
+- 12月13日：两榜均来自 Apple 官方 RSS。
 
-Each manually entered chart must include:
-- `provider`: the page/source name;
-- `source_type`: `manual_single_page_entry`;
-- `endpoint`: exact original page URL;
-- `chart`: Top Free or Top Paid;
-- `fetched_at`: when the operator transcribed the page;
-- `entry_count` and `sha256`;
-- a note that the values were manually transcribed from one dated page.
+PastCharts 历史记录保留其原始来源类型、endpoint 和 SHA-256。此前自动月度归档回填已从日常工作流移除；现行自动采集只访问 Apple RSS。
 
-The represented chart date must be the page's actual date, not the transcription date. Do not fabricate missing rows, dates, app IDs or ranks. See `docs/MANUAL_HISTORY_GUIDE.md`.
+## 人工历史记录政策
 
-## Third-party source policy
+历史记录仅可少量人工查看和录入。每条记录应保存：
+- provider 和 source_type；
+- 原始页面 URL 或明确标注为提交者提供的清单；
+- 代表的榜单日期；
+- 人工录入时间；
+- 榜单类型、条目数及 SHA-256（可计算时）。
 
-AppWinners and other public chart pages can help a human verify a particular dated page. Public visibility does not automatically grant permission to mirror an entire dataset. AppWinners' terms allow linking and quoting individual ranks but do not clearly grant permission to republish bulk chart data; its FAQ also indicates that bulk research access requires contacting the operator. GameRank therefore does not implement an automated AppWinners scraper.
+不要把归档入口写成日期专属页面；如果来源页面不能独立验证具体日期，应在报告中说明。不得虚构 URL、App ID、名次或日期。没有可靠数据时保持缺失。
 
-PastCharts had previously been used for some historical snapshots. Its automated monthly archive backfill has now been removed from the workflow and repository. Existing PastCharts records retain their original provider labels and are not represented as Apple RSS data.
+## 验收检查
 
-## Acceptance checks
-
-1. Every daily automated record points to an Apple RSS endpoint.
-2. Every manual record points to a dated source page and is labeled `manual_single_page_entry`.
-3. Each chart has at least 10 unique App IDs and unique ranks.
-4. Seven-day completion is counted only when both charts are present for all seven dates.
-5. If a date cannot be verified, it remains missing and is disclosed in the report.
+1. 每条日常自动记录都应指向 Apple RSS。
+2. 手工录入应保留真实来源和人工录入时间，区分用户提供清单与单日网页转录。
+3. 每个榜单至少有 10 个唯一 App ID 和唯一排名。
+4. 连续七天只有在两个榜单每天都有至少 10 条记录时才算完成。
+5. 任何来源无法独立核验的部分必须披露，不得统一标为 Apple 官方数据。
