@@ -1,21 +1,19 @@
-# GameRank — 1-minute Demo Script
+# GameRank — 1分钟以内演示录屏脚本
 
-**0–8 seconds — Introduction**  
-“GameRank tracks US iPhone App Store Games rankings with separate Top Free and Top Paid charts.”
+建议录制时长：50–55 秒。使用已部署网页，开始录制前先刷新页面并确认数据已加载。
 
-**8–18 seconds — Switch charts and dates**  
-Switch between Free and Paid, then select an available date. Explain that only dates with real stored observations are selectable.
+| 时间 | 屏幕操作 | 讲解词 |
+|---|---|---|
+| 0–7秒 | 打开 GameRank 首页，展示标题与美国区范围 | “这是 GameRank，一个追踪美国区 Apple App Store 游戏排行榜的网页。” |
+| 7–15秒 | 点击免费榜、再切换付费榜 | “目前包含免费榜和付费榜，每个榜单展示前十名。” |
+| 15–25秒 | 横向滑动日期栏，选择 12月12日或 12月10日 | “这里可以选择历史日期，查看当天真实保存的排名快照。” |
+| 25–35秒 | 指向排名变化数字，打开一款游戏详情 | “每款游戏会显示相较前一个自然日的名次变化；缺少前一天数据时不会虚构变化。” |
+| 35–45秒 | 展示数据来源、数据日期、更新时间 | “页面会标明数据日期、更新时间和来源。历史数据保留各自的来源标记。” |
+| 45–55秒 | 展示竞品对比或市场异动雷达，再结束 | “系统还提供基于历史快照的竞品和市场观察。后续由 GitHub Actions 每日自动更新。” |
 
-**18–32 seconds — Ranking and movement**  
-Search for a game, sort or filter by movement, and show the comparison with the previous calendar day when that snapshot exists.
-
-**32–45 seconds — Game detail**  
-Expand a game card to show its observed rank history and App Store link.
-
-**45–55 seconds — Data transparency**  
-Show data date, fetch timestamp, source endpoint, and seven-day coverage. Explicitly mention missing dates; do not claim 7/7 until the UI confirms it.
-
-**55–60 seconds — Architecture**  
-Briefly show GitHub Actions and the JSON snapshot directory.
-
-Before recording, open the live site, verify the latest successful workflow, and test CSV export. Recording must be under 60 seconds.
+## 录制检查
+- 总时长必须少于 60 秒。
+- 确保录到榜单切换、日期选择、排名变化、数据日期/更新时间。
+- 不要说所有历史记录都来自 Apple；12月7—12日包含人工录入和 PastCharts 历史来源。
+- 不要把榜单排名描述成下载量或收入。
+- 录制后建议命名为 `GameRank_演示.mp4`。
