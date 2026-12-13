@@ -84,6 +84,24 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(len(normalized), 1)
         self.assertEqual(normalized[0]["name"], "Game A")
 
+    def test_collection_preserves_older_history_and_provenance(self):
+        import tempfile
+        old_rows = [{"id": str(i), "rank": i, "name": f"Old {i}"} for i in range(1, 21)]
+        old_source = {"provider": "PastCharts", "source_type": "pastcharts_monthly_archive", "entry_count": 20, "sha256": "original-hash"}
+        old = {"date": "2026-12-12", "free": old_rows, "paid": old_rows, "provenance": {"free": old_source, "paid": old_source}}
+        source = {"provider": collector.PROVIDER, "source_type": "apple_official_rss", "entry_count": 10}
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(collector, "DATA", Path(temp)):
+                _, history_path = collector.market_paths("us")
+                collector.atomic_json(history_path, [old])
+                with patch.object(collector, "fetch_chart", side_effect=[(self.valid(), source), (self.valid(), source)]):
+                    collector.collect_market("us", "2026-12-13T21:00:00+08:00")
+                saved = json.loads(history_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(saved[0]["free"]), 20)
+        self.assertEqual(saved[0]["provenance"]["free"], old_source)
+        self.assertEqual(len(saved[-1]["free"]), 10)
+        self.assertEqual(len(saved[-1]["paid"]), 10)
+
     def test_history_loader_keeps_legacy_snapshots(self):
         self.assertIn("2026-12-12", [item["date"] for item in collector.load_history(Path(__file__).parents[1] / "data" / "history.json")])
 
