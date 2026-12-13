@@ -195,7 +195,15 @@ async def main():
                             text: (el.innerText || '').slice(0,70)};
                 }).filter(x => x.right > innerWidth + 1 || x.left < -1)
                   .sort((a,b) => b.right - a.right).slice(0,20)""")
-                raise AssertionError(f"Narrow mobile horizontal overflow: {narrow_width}; offenders={offenders}")
+                strip_debug = await page.evaluate("""() => {
+                    const el = document.querySelector('#dateStrip');
+                    const shell = el?.parentElement;
+                    const info = x => x && ({rect: (() => { const r=x.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; })(),
+                        clientWidth:x.clientWidth,scrollWidth:x.scrollWidth,overflowX:getComputedStyle(x).overflowX,
+                        flex:getComputedStyle(x).flex,minWidth:getComputedStyle(x).minWidth});
+                    return {html:info(document.documentElement),body:info(document.body),shell:info(shell),strip:info(el),scrollX};
+                }""")
+                raise AssertionError(f"Narrow mobile horizontal overflow: {narrow_width}; offenders={offenders}; strip={strip_debug}")
             await page.set_viewport_size({"width": 390, "height": 844})
             navigation = await page.evaluate(
                 "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
