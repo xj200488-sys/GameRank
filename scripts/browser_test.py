@@ -93,7 +93,7 @@ async def main():
             assert "us-ios-free" in download.suggested_filename
             assert us["date"] in download.suggested_filename
 
-            assert await page.locator("#topPodium .podium-card").count() == 3
+            assert await page.locator("#topPodium").count() == 0
             await page.locator('[data-chart="paid"]').click()
             await page.wait_for_function(
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
@@ -126,38 +126,25 @@ async def main():
             await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
-            # The app uses focused views; exercise each panel through its visible navigation.
+            # Three essential views: ranking, daily movement, and seven-day trend.
+            assert await page.locator(".product-tab").count() == 3
             await page.locator('[data-product-view="movement"]').click()
-            assert await page.locator("#marketRadar").is_visible()
+            assert await page.locator("#view-movement").is_visible()
             assert await page.locator(".highlight-panel").is_visible()
             assert await page.locator("#spotlights .spotlight-card").count() == 4
-            await page.locator("#marketRadar").scroll_into_view_if_needed()
-            await page.locator("#radarList").wait_for(timeout=5000)
-            assert await page.locator("#opportunityList .mi-op-genre").count() >= 2
-            if await page.locator("#radarList [data-mi-compare]").count():
-                await page.locator("#radarList [data-mi-compare]").first.click()
-                assert await page.locator("#competitorCompare").is_visible()
-            else:
-                await page.locator('[data-product-view="lab"]').click()
-            assert await page.locator("#competitorCompare").is_visible()
+            assert "稳定游戏" in await page.locator("#spotlights").inner_text()
+            await page.locator('[data-product-view="trend"]').click()
+            assert await page.locator("#view-trend").is_visible()
             assert await page.locator("#advancedAnalytics").is_visible()
             assert await page.locator("#trendGame option").count() >= 2
             assert await page.locator("#sevenDayChart svg").count() == 1
             assert await page.locator("#trendSummary .trend-summary-item").count() == 4
-            assert "七个自然日" in await page.locator("#trendDescription").inner_text()
             await page.locator("#trendGame").select_option(value=us["free"][0]["id"])
             assert us["free"][0]["name"] in await page.locator("#trendDescription").inner_text()
-            assert await page.locator("#trendSummary .trend-summary-item strong").count() == 4
-            assert await page.locator("#competitorA option").count() >= 2
-            assert await page.locator("#competitorB option").count() >= 2
-            await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
-            await page.locator("#competitorB").select_option(label=us["free"][2]["name"])
-            assert us["free"][0]["name"] in await page.locator("#competitorResult").inner_text()
-            assert us["free"][2]["name"] in await page.locator("#competitorResult").inner_text()
-            await page.locator('[data-product-view="home"]').click()
-            assert await page.locator("#view-home").is_visible()
-            assert await page.locator("#raceChart svg").count() == 1
+            assert await page.locator("#marketRadar").count() == 0
+            assert await page.locator("#competitorCompare").count() == 0
             await page.locator('[data-product-view="ranking"]').click()
+            assert await page.locator("#view-ranking").is_visible()
             assert await page.locator("#rankingPanel").is_visible()
             await page.locator("#refreshData").click()
             await page.locator("#refreshData").wait_for(state="visible")
