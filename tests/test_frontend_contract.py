@@ -11,7 +11,9 @@ ROOT = Path(__file__).parents[1]
 class FrontendContractTests(unittest.TestCase):
     def test_page_is_us_only_with_free_paid_switch(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("UNITED STATES · APPLE APP STORE · iOS GAMES", html)
+        self.assertIn("UNITED STATES · iOS GAMES", html)
+        self.assertIn("APP STORE INTELLIGENCE", html)
+        self.assertIn("美国区游戏排行榜", html)
         self.assertNotIn('class="boards"', html)
         self.assertNotIn('data-board="cn-ios"', html)
         self.assertIn('data-chart="free"', html)
@@ -65,14 +67,14 @@ class FrontendContractTests(unittest.TestCase):
         ranking = html.index('id="listTitle"')
         spotlight = html.index('id="spotlights"')
         genre = html.index('id="genreTrends"')
-        movement = html.index('id="insights"')
-        history = html.index('id="historyAnalysis"')
         source = html.index('id="sourceInfo"')
         self.assertLess(ranking, spotlight)
         self.assertLess(spotlight, genre)
-        self.assertLess(genre, movement)
-        self.assertLess(movement, history)
-        self.assertLess(history, source)
+        self.assertLess(genre, source)
+        self.assertNotIn("当日榜单变化", html)
+        self.assertNotIn("历史数据质量", html)
+        self.assertNotIn('id="insights"', html)
+        self.assertNotIn('id="historyAnalysis"', html)
 
     def test_daily_spotlight_uses_real_rank_comparisons(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
