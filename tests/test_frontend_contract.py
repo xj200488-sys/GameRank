@@ -35,13 +35,25 @@ class FrontendContractTests(unittest.TestCase):
             "SHA-256",
             "PastCharts 月度 CSV 归档",
             "来源说明",
-            "AppWinners 原始历史归档",
+            "AppWinners 历史归档入口",
+            "function sourceProviderLabel(snap)",
+            "项目提供的历史排名清单",
+            "非日期专属核验页",
             "/charts/ios/us/free/games/archive",
             "/charts/ios/us/paid/all/archive",
             "授权说明：仅人工核验单页，不批量复制完整榜单。",
             "daydot",
         ):
             self.assertIn(feature, html)
+
+    def test_source_provenance_is_rendered_before_dependent_panels(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        start = html.index("function render(){")
+        end = html.index("function setAppView", start)
+        render = html[start:end]
+        self.assertLess(render.index("renderSource(snap)"), render.index("renderMarketIntelligence(snap)"))
+        self.assertIn('src?.source_type==="manual_single_page_entry"', html)
+        self.assertIn('id="sourceInfo"', html)
 
     def test_top_10_scope_is_consistent(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
