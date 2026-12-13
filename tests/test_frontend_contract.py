@@ -149,10 +149,6 @@ class FrontendContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_market_intelligence_modules_are_integrated_and_data_derived(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "scripts" / "market-intelligence.js").read_text(encoding="utf-8")
@@ -179,3 +175,7 @@ if __name__ == "__main__":
             result = subprocess.run([node, "--check", str(ROOT / "scripts" / "market-intelligence.js")],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
