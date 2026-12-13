@@ -186,7 +186,16 @@ async def main():
             narrow_width = await page.evaluate(
                 "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
             )
-            assert narrow_width["scroll"] <= narrow_width["inner"], f"Narrow mobile horizontal overflow: {narrow_width}"
+            if narrow_width["scroll"] > narrow_width["inner"]:
+                offenders = await page.evaluate("""() => [...document.querySelectorAll('body *')].map(el => {
+                    const r = el.getBoundingClientRect();
+                    return {tag: el.tagName, id: el.id, className: String(el.className || '').slice(0,100),
+                            left: Math.round(r.left), right: Math.round(r.right),
+                            width: Math.round(r.width), scrollWidth: el.scrollWidth,
+                            text: (el.innerText || '').slice(0,70)};
+                }).filter(x => x.right > innerWidth + 1 || x.left < -1)
+                  .sort((a,b) => b.right - a.right).slice(0,20)""")
+                raise AssertionError(f"Narrow mobile horizontal overflow: {narrow_width}; offenders={offenders}")
             await page.set_viewport_size({"width": 390, "height": 844})
             navigation = await page.evaluate(
                 "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
