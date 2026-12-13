@@ -12720,7 +12720,7 @@
   },
   {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T12:23:43+08:00",
+    "updated_at": "2026-12-13T13:12:49+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -12820,96 +12820,6 @@
         "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/42/86/2a42862e-d53d-f18b-44d7-bd0f329a6c6e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
         "category": "Games",
         "rank": 10
-      },
-      {
-        "id": "6746743297",
-        "name": "Bus Fever Party!",
-        "artist": "Lumi Games",
-        "url": "https://apps.apple.com/us/app/bus-fever-party/id6746743297?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/01/be/8e01befa-7ade-27b9-4ca8-c2c90ee90910/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 11
-      },
-      {
-        "id": "1617391485",
-        "name": "Block Blast！",
-        "artist": "Hungry Studio",
-        "url": "https://apps.apple.com/us/app/block-blast/id1617391485?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/5f/c4/3d5fc449-120e-da7b-726c-63af6400fd4f/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 12
-      },
-      {
-        "id": "638689075",
-        "name": "Township",
-        "artist": "Playrix",
-        "url": "https://apps.apple.com/us/app/township/id638689075?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/40/03/c440038e-b48f-6048-442a-703b811ec14b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 13
-      },
-      {
-        "id": "6483539426",
-        "name": "Fortnite",
-        "artist": "Epic Games Inc.",
-        "url": "https://apps.apple.com/us/app/fortnite/id6483539426?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/e5/2a/0fe52ad8-fc20-ad6c-8b42-cb67dfe235ac/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 14
-      },
-      {
-        "id": "6747033069",
-        "name": "Shoot & Hide",
-        "artist": "Crazy Labs",
-        "url": "https://apps.apple.com/us/app/shoot-hide/id6747033069?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/99/d0/3099d0db-033e-4b4b-0b5f-6c5081519591/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-        "category": "Games",
-        "rank": 15
-      },
-      {
-        "id": "6740699102",
-        "name": "Hole It 3D",
-        "artist": "SUPERSONIC STUDIOS LTD",
-        "url": "https://apps.apple.com/us/app/hole-it-3d/id6740699102?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/51/c2/d451c25f-9e58-9c72-5fb7-9319832f55ff/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 16
-      },
-      {
-        "id": "6755425214",
-        "name": "Pocket Sort: Coin Merge Puzzle",
-        "artist": "SayGames LTD",
-        "url": "https://apps.apple.com/us/app/pocket-sort-coin-merge-puzzle/id6755425214?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/59/70/7d59702f-1ab8-f746-0908-4e2ba5043397/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 17
-      },
-      {
-        "id": "1423046460",
-        "name": "Paper.io 2",
-        "artist": "Voodoo",
-        "url": "https://apps.apple.com/us/app/paper-io-2/id1423046460?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4b/c8/a5/4bc8a592-0041-a83d-b0fc-d6ed01d37459/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 18
-      },
-      {
-        "id": "1443446174",
-        "name": "Magic Tiles 3™: Piano Game",
-        "artist": "Amanotes Pte. Ltd.",
-        "url": "https://apps.apple.com/us/app/magic-tiles-3-piano-game/id1443446174?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/99/de/f2/99def2b8-4d43-00e2-608c-435fd94fd4d0/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 19
-      },
-      {
-        "id": "6818054527",
-        "name": "Slice Away! - Physics Puzzle",
-        "artist": "Pickcel Games",
-        "url": "https://apps.apple.com/us/app/slice-away-physics-puzzle/id6818054527?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5b/68/41/5b68410b-ec47-a00b-f762-bc6535905e13/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 20
       }
     ],
     "paid": [
@@ -13002,130 +12912,40 @@
         "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a1/1c/ed/a11ced00-936f-559c-c661-25886783b5bc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
         "category": "Games",
         "rank": 10
-      },
-      {
-        "id": "6833548041",
-        "name": "Zombies Aren't Real",
-        "artist": "Jordan O'Leary",
-        "url": "https://apps.apple.com/us/app/zombies-arent-real/id6833548041?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/25/36/00/25360087-b4c6-d25b-90a9-0da016dc1539/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 11
-      },
-      {
-        "id": "824305459",
-        "name": "Papa's Freezeria To Go!",
-        "artist": "Flipline Studios",
-        "url": "https://apps.apple.com/us/app/papas-freezeria-to-go/id824305459?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple124/v4/44/d1/bb/44d1bb03-8871-ff83-c212-5c55b0f335a6/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-6.png/100x100bb.png",
-        "category": "Games",
-        "rank": 12
-      },
-      {
-        "id": "6813841355",
-        "name": "Toastie: grilled cheese game",
-        "artist": "Tomasz Szykulski",
-        "url": "https://apps.apple.com/us/app/toastie-grilled-cheese-game/id6813841355?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ff/0c/31/ff0c3148-2b89-6856-7a89-b9049f868736/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 13
-      },
-      {
-        "id": "1596736236",
-        "name": "Red's First Flight",
-        "artist": "Rovio Entertainment Oyj",
-        "url": "https://apps.apple.com/us/app/reds-first-flight/id1596736236?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/86/b7/4c86b75c-b454-06fd-c854-1517ddfac1c7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 14
-      },
-      {
-        "id": "6759664029",
-        "name": "Kingdom Rush 6: Genesis TD",
-        "artist": "Ironhide S.A.",
-        "url": "https://apps.apple.com/us/app/kingdom-rush-6-genesis-td/id6759664029?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/f2/30/bbf2303e-e977-4be5-830b-9d36f8dc853f/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.png",
-        "category": "Games",
-        "rank": 15
-      },
-      {
-        "id": "1491530147",
-        "name": "Slay the Spire",
-        "artist": "Balor Games",
-        "url": "https://apps.apple.com/us/app/slay-the-spire/id1491530147?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/0c/92/910c920a-0ab6-1939-e297-083995b640c7/AppIcon-1x_U007emarketing-0-11-0-0-85-220-0.png/100x100bb.png",
-        "category": "Games",
-        "rank": 16
-      },
-      {
-        "id": "1631859420",
-        "name": "After Inc.",
-        "artist": "Ndemic Creations",
-        "url": "https://apps.apple.com/us/app/after-inc/id1631859420?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3e/3b/4a/3e3b4ac5-4135-78c5-87da-bc72bc2d20e9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 17
-      },
-      {
-        "id": "640364616",
-        "name": "Terraria",
-        "artist": "505 Games (US), Inc.",
-        "url": "https://apps.apple.com/us/app/terraria/id640364616?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/a1/b5/d3a1b5b8-883f-bd91-7813-95e7b81a3adf/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.png",
-        "category": "Games",
-        "rank": 18
-      },
-      {
-        "id": "912536422",
-        "name": "Five Nights at Freddy's",
-        "artist": "CLICKTEAM LLC USA",
-        "url": "https://apps.apple.com/us/app/five-nights-at-freddys/id912536422?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9b/77/03/9b77034f-5ade-ddf5-9c2d-48fd8a546c62/AppIcon-1x_U007epad-0-85-220-0.png/100x100bb.png",
-        "category": "Games",
-        "rank": 19
-      },
-      {
-        "id": "1093131935",
-        "name": "Incredibox",
-        "artist": "So Far So Good",
-        "url": "https://apps.apple.com/us/app/incredibox/id1093131935?uo=2",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/2b/6c/d02b6c61-94fe-4863-56ae-a2a522061147/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
-        "category": "Games",
-        "rank": 20
       }
     ],
     "provenance": {
       "free": {
         "provider": "Apple App Store RSS",
         "source_type": "apple_official_rss",
-        "endpoint": "https://itunes.apple.com/us/rss/topfreeapplications/limit=20/genre=6014/json",
+        "endpoint": "https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json",
         "storefront": "us",
         "platform": "iOS",
         "device": "iPhone",
         "category": "Games",
         "chart": "Top Free",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T12:23:43+08:00",
-        "feed_updated_at": "2026-12-12T20:23:43-07:00",
-        "entry_count": 20,
-        "sha256": "7775e71cdcf3beaed1583df27bf70141ee0f7ec4b086debfc552940b06a64ae9",
-        "stored_limit": 20
+        "fetched_at": "2026-12-13T13:12:49+08:00",
+        "feed_updated_at": "2026-12-12T21:12:49-07:00",
+        "entry_count": 10,
+        "sha256": "f59373d6e13632b57d1c258f6adcf983020857847d57158008380ce9782226b0",
+        "stored_limit": 10
       },
       "paid": {
         "provider": "Apple App Store RSS",
         "source_type": "apple_official_rss",
-        "endpoint": "https://itunes.apple.com/us/rss/toppaidapplications/limit=20/genre=6014/json",
+        "endpoint": "https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json",
         "storefront": "us",
         "platform": "iOS",
         "device": "iPhone",
         "category": "Games",
         "chart": "Top Paid",
         "genre_id": "6014",
-        "fetched_at": "2026-12-13T12:23:43+08:00",
-        "feed_updated_at": "2026-12-12T20:23:43-07:00",
-        "entry_count": 20,
-        "sha256": "78b70480020cf89d56ce3413cbad70f80a631b5d6d85f489db8d2f3abb5bca21",
-        "stored_limit": 20
+        "fetched_at": "2026-12-13T13:12:50+08:00",
+        "feed_updated_at": "2026-12-12T21:12:50-07:00",
+        "entry_count": 10,
+        "sha256": "3c40347fa79e04675ae2127e0d2396715e5d76716f3fa238f18a306767f2e9ad",
+        "stored_limit": 10
       }
     }
   }
