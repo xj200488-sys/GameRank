@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect auditable daily Apple App Store Games charts for China and the US."""
+"""Collect auditable daily Apple App Store Games charts for the United States."""
 import hashlib
 import json
 import os
@@ -18,12 +18,11 @@ GENRE_ID = "6014"
 PROVIDER = "Apple App Store RSS"
 HISTORY_DAYS = 90
 MARKETS = {
-    "cn": {"name": "China mainland", "label": "China"},
     "us": {"name": "United States", "label": "United States"},
 }
 
 
-def chart_url(kind, country="cn"):
+def chart_url(kind, country="us"):
     if country not in MARKETS:
         raise ValueError(f"Unsupported storefront: {country}")
     slug = "topfreeapplications" if kind == "free" else "toppaidapplications"
@@ -165,8 +164,6 @@ def load_history(path):
 
 
 def market_paths(country):
-    if country == "cn":
-        return DATA / "latest.json", DATA / "history.json"
     if country == "us":
         return DATA / "latest-us.json", DATA / "history-us.json"
     raise ValueError(f"Unsupported storefront: {country}")
