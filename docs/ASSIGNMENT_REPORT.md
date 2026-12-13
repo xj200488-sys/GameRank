@@ -8,7 +8,7 @@ GameRank 展示美国 Apple App Store iPhone 的 Games 分类榜单，包含免�
 
 项目地址：https://xj200488-sys.github.io/GameRank/
 
-本轮产品升级：提交 `64139bb4fb58934ee9894b57ad282b41f9e2c02f`，已通过质量测试和 GitHub Pages 部署。
+本轮产品升级：已完成三视图信息架构精简、交互动效与响应式样式调整；自动化测试结果以最新 GitHub Actions 运行记录为准。
 
 ## 2. 数据来源与获取方式
 
