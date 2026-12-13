@@ -6,13 +6,11 @@ function miRows(date,chart){
  return normalizeFor(raw,chart)?.games||[];
 }
 function miCatalog(){
- const map=new Map();
+ const map=new Map(),chart=S.chart;
  for(const raw of (S.all[S.board]?.history||[])){
-  for(const chart of ["free","paid"]){
-   for(const g of normalizeFor(raw,chart)?.games||[]){
-    if(!map.has(g.id))map.set(g.id,{...g,first:raw.date,last:raw.date,freeSamples:0,paidSamples:0});
-    const x=map.get(g.id);x.last=raw.date;if(chart==="free")x.freeSamples++;else x.paidSamples++;
-   }
+  for(const g of normalizeFor(raw,chart)?.games||[]){
+   if(!map.has(g.id))map.set(g.id,{...g,first:raw.date,last:raw.date,samples:0});
+   const x=map.get(g.id);x.last=raw.date;x.samples++;
   }
  }
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
@@ -81,32 +79,35 @@ function miCompare(snap){
  const dots=points.map((ps,i)=>ps.map(p=>p?'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+(i?"#df9a3e":"#6658d8")+'" stroke="#fff" stroke-width="1.8"><title>'+p.date+' · 第 '+p.rank+' 名</title></circle>':"").join("")).join("");
  const labels=dates.map((d,i)=>'<text x="'+(54+i*45)+'" y="146" text-anchor="middle" font-size="9" fill="#858a98">'+d.slice(5)+'</text>').join("");
  const grid=[1,5,10].map(rank=>{const y=24+(rank-1)*10.5;return '<line x1="44" y1="'+y+'" x2="348" y2="'+y+'" stroke="#e9eaf0" stroke-dasharray="3 4"/><text x="35" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#858a98">#'+rank+'</text>'}).join("");
- const summary=(g,r)=>'<article class="mi-compare-card"><div class="mi-compare-title"><img src="'+esc(g.image)+'" alt="" loading="lazy"><div><b>'+esc(g.name)+'</b><small>'+esc(g.developer)+' · '+esc(genreOf(g))+'</small></div></div><div class="mi-compare-metrics"><div><small>'+esc(date)+' 当前排名</small><strong>'+(r?"#"+r.rank:"—")+'</strong></div><div><small>历史最佳</small><strong>#'+miBest(g.id)+'</strong></div><div><small>收录样本</small><strong>'+((g.freeSamples||0)+(g.paidSamples||0))+'</strong></div></div></article>';
+ const summary=(g,r)=>'<article class="mi-compare-card"><div class="mi-compare-title"><img src="'+esc(g.image)+'" alt="" loading="lazy"><div><b>'+esc(g.name)+'</b><small>'+esc(g.developer)+' · '+esc(genreOf(g))+'</small></div></div><div class="mi-compare-metrics"><div><small>'+esc(date)+' 当前排名</small><strong>'+(r?"#"+r.rank:"—")+'</strong></div><div><small>历史最佳</small><strong>#'+miBest(g.id)+'</strong></div><div><small>收录样本</small><strong>'+(g.samples||0)+'</strong></div></div></article>';
  root.innerHTML='<div class="mi-compare-grid">'+summary(ga,ra)+summary(gb,rb)+'</div><div class="mi-chart-wrap"><div class="mi-chart-heading">最近七个自然日 · '+(S.chart==="free"?"免费榜":"付费榜")+' <span>越靠上，排名越高</span></div><svg class="mi-rank-chart" viewBox="0 0 360 160" role="img" aria-label="竞品七日排名对比，纵轴为排名，越靠上排名越高">'+grid+paths+dots+labels+'</svg><div class="mi-legend"><span><i></i>'+esc(ga.name)+'</span><span><i class="gold"></i>'+esc(gb.name)+'</span></div><small class="mi-footnote">图中断点表示该日期没有该榜单快照或游戏未进入 Top 10；不补造第 11 名。</small></div>';
 }
 function miBest(id){
- const vals=[];for(const raw of (S.all[S.board]?.history||[]))for(const c of ["free","paid"]){const g=normalizeFor(raw,c)?.games.find(x=>x.id===id);if(g)vals.push(g.rank)}
+ const vals=[];for(const raw of (S.all[S.board]?.history||[])){const g=normalizeFor(raw,S.chart)?.games.find(x=>x.id===id);if(g)vals.push(g.rank)}
  return vals.length?Math.min(...vals):"—";
 }
 function miOpportunity(snap){
  const root=$("#opportunityList"),meta=$("#opportunityMeta");if(!root)return;
  if(!snap){root.innerHTML='<div class="mi-empty">暂无可分析数据。</div>';return}
  const dates=miDateRange(snap.date,7),observed=dates.map(d=>({date:d,raw:miRaw(d)})).filter(x=>x.raw);
- const first=observed[0],latest=miRaw(snap.date);
+ const comparable=observed.length>=2,first=comparable?observed[0]:null,latest=miRaw(snap.date);
  meta.textContent="窗口 "+dates[0]+" 至 "+snap.date+" · 实际可用快照 "+observed.length+" 天";
  const charts=["free","paid"],stats=new Map();
  const ensure=tag=>{if(!stats.has(tag))stats.set(tag,{tag,free:0,paid:0,freeAvg:null,paidAvg:null,freeOld:0,paidOld:0});return stats.get(tag)};
  for(const chart of charts){
-  const now=normalizeFor(latest,chart)?.games||[];
-  const old=first?normalizeFor(first.raw,chart)?.games||[]:[];
+  const now=normalizeFor(latest,chart)?.games||[],old=first?normalizeFor(first.raw,chart)?.games||[]:[];
   for(const g of now){const x=ensure(genreOf(g));x[chart]++;x[chart+"Avg"]=(x[chart+"Avg"]||0)+g.rank}
   for(const g of old)ensure(genreOf(g))[chart+"Old"]++;
  }
- const rows=[...stats.values()].map(x=>{for(const c of charts)if(x[c])x[c+"Avg"]=(x[c+"Avg"]||0)/x[c];x.growth=(x.free+x.paid)-(x.freeOld+x.paidOld);return x}).sort((a,b)=>b.growth-a.growth||b.free+b.paid-a.free-a.paid);
+ const rows=[...stats.values()].map(x=>{for(const c of charts)if(x[c])x[c+"Avg"]=(x[c+"Avg"]||0)/x[c];x.growth=comparable?(x.free+x.paid)-(x.freeOld+x.paidOld):null;return x})
+  .sort((a,b)=>(b.growth??0)-(a.growth??0)||b.free+b.paid-a.free-a.paid);
  if(!rows.length){root.innerHTML='<div class="mi-empty">这段时间没有足够的 Top 10 数据。</div>';return}
- const bar=(label,old,now,kind)=>'<div class="mi-op-bar-row"><span>'+label+'</span><div class="mi-op-track"><i class="baseline" style="width:'+(old*10)+'%"></i><i class="current '+kind+'" style="width:'+(now*10)+'%"></i></div><small>'+old+' → <b>'+now+'</b></small></div>';
- const best=rows[0],weak=[...rows].sort((a,b)=>a.growth-b.growth)[0];
- root.innerHTML='<div class="mi-opportunity-summary"><b>近七日类型席位变化</b><strong>'+observed.length+' / 7 天有快照</strong><small>起点：'+(first?.date||"无")+' · 当前：'+snap.date+' · 每榜最多 10 个席位</small></div><div class="mi-opportunity-highlights"><div><small>席位增加最多</small><b>'+esc(best.tag)+'</b><strong class="'+(best.growth>0?'positive':'')+'">'+(best.growth>0?'+':'')+best.growth+'</strong></div><div><small>席位减少最多</small><b>'+esc(weak.tag)+'</b><strong class="'+(weak.growth<0?'negative':'')+'">'+weak.growth+'</strong></div></div><div class="mi-opportunity-bars">'+rows.map(x=>'<article class="mi-op-genre"><div class="mi-op-title"><b>'+esc(x.tag)+'</b><strong class="'+(x.growth>0?'positive':x.growth<0?'negative':'')+'">'+(x.growth>0?'+':'')+x.growth+' 席</strong></div>'+bar("免费榜",x.freeOld,x.free,"free")+bar("付费榜",x.paidOld,x.paid,"paid")+'</article>').join("")+'</div><p class="mi-footnote">每组条形分别表示窗口首个可用快照（浅色）与当前所选日期（实色）的 Top 10 类型数量；变化 = 两榜席位合计差值。样本仅限 Top 10，不代表整个市场份额；类型标签为项目归类。</p>';
+ const bar=(label,old,now,kind)=>'<div class="mi-op-bar-row"><span>'+label+'</span><div class="mi-op-track">'+(comparable?'<i class="baseline" style="width:'+(old*10)+'%"></i>':'')+'<i class="current '+kind+'" style="width:'+(now*10)+'%"></i></div><small>'+(comparable?old+' → ':'当前 ' )+'<b>'+now+'</b></small></div>';
+ const best=rows[0],weak=[...rows].sort((a,b)=>(a.growth??0)-(b.growth??0))[0];
+ const highlights=comparable
+  ?'<div class="mi-opportunity-highlights"><div><small>席位增加最多</small><b>'+esc(best.tag)+'</b><strong class="'+(best.growth>0?'positive':'')+'">'+(best.growth>0?'+':'')+best.growth+'</strong></div><div><small>席位减少最多</small><b>'+esc(weak.tag)+'</b><strong class="'+(weak.growth<0?'negative':'')+'">'+weak.growth+'</strong></div></div>'
+  :'<div class="mi-opportunity-highlights"><div><small>比较状态</small><b>暂不可比</b><strong>—</strong></div><div><small>当前类型样本</small><b>'+rows.length+' 类</b><strong>只展示当前分布</strong></div></div>';
+ root.innerHTML='<div class="mi-opportunity-summary"><b>近七日类型席位变化</b><strong>'+observed.length+' / 7 天有快照</strong><small>起点：'+(first?.date||"不可比")+' · 当前：'+snap.date+' · 每榜最多 10 个席位</small></div>'+highlights+'<div class="mi-opportunity-bars">'+rows.map(x=>'<article class="mi-op-genre"><div class="mi-op-title"><b>'+esc(x.tag)+'</b><strong class="'+(x.growth>0?'positive':x.growth<0?'negative':'')+'">'+(x.growth===null?"—":(x.growth>0?"+":"")+x.growth+" 席")+'</strong></div>'+bar("免费榜",x.freeOld,x.free,"free")+bar("付费榜",x.paidOld,x.paid,"paid")+'</article>').join("")+'</div><p class="mi-footnote">'+(comparable?"每组条形分别表示窗口首个可用快照（浅色）与当前所选日期（实色）的 Top 10 类型数量；变化 = 两榜席位合计差值。":"只有一个可用快照，条形仅显示当前类型分布，不计算席位变化。")+'样本仅限 Top 10，不代表整个市场份额；类型标签为项目归类。</p>';
 }
 function renderMarketIntelligence(snap){miRadar(snap);miCompare(snap);miOpportunity(snap)}
 document.addEventListener("change",e=>{if(e.target?.id==="competitorA"){MI.a=e.target.value;renderMarketIntelligence(chosen())}if(e.target?.id==="competitorB"){MI.b=e.target.value;renderMarketIntelligence(chosen())}});
