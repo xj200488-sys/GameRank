@@ -33,9 +33,9 @@
   const global=document.createElement("div");global.className="global-chart-switch";global.append(switcher);
   wrap.insertBefore(global,n);wrap.insertBefore(main,$(".foot"));
   const home=document.createElement("div");home.className="home-dashboard";
-  home.innerHTML='<section class="home-intro"><div><span class="home-kicker">THE DAILY GAME BRIEF</span><h2>今天，哪些游戏正在改变排名？</h2><p id="homeSubline">从每日真实榜单快照中，发现值得关注的变化。</p></div><div class="home-date-pill"><span>当前观察日期</span><strong id="homeDate">读取中</strong></div></section>'+
+  home.innerHTML='<section class="home-intro"><div><span class="home-kicker">THE DAILY GAME BRIEF</span><h2>所选日期，哪些游戏正在改变排名？</h2><p id="homeSubline">从每日真实榜单快照中，发现值得关注的变化。</p></div><div class="home-date-pill"><span>当前观察日期</span><strong id="homeDate">读取中</strong></div></section>'+
   '<section class="home-story-grid" id="homeStory"></section>'+
-  '<section class="home-podium-section"><div class="product-section-heading"><div><span class="section-kicker">THE TOP THREE</span><h3>今日前三名</h3><p>用游戏本身，而不只是数字，认识当前榜单领跑者。</p></div><button class="text-action" data-go="ranking" type="button">查看完整榜单 ↗</button></div><div id="homePodium" class="home-podium"></div></section>'+
+  '<section class="home-podium-section"><div class="product-section-heading"><div><span class="section-kicker">THE TOP THREE</span><h3>所选日期前三名</h3><p>用游戏本身，而不只是数字，认识当前榜单领跑者。</p></div><button class="text-action" data-go="ranking" type="button">查看完整榜单 ↗</button></div><div id="homePodium" class="home-podium"></div></section>'+
   '<section class="race-module"><div class="product-section-heading"><div><span class="section-kicker">RANKING MOTION</span><h3>七日排名竞速</h3><p>选择日期或播放历史快照，观察游戏名次如何移动。纵轴越靠上，排名越高。</p></div><span class="snapshot-count" id="raceCoverage">7 日观察</span></div><div class="race-chart-shell"><div class="race-chart-head"><div><strong id="raceChartTitle">排名轨迹</strong><small id="raceChartSub">按已保存的真实快照绘制</small></div><div class="race-legend" id="raceLegend"></div></div><div id="raceChart" class="race-chart"></div></div><div class="race-controls"><button id="racePlay" class="race-play" type="button">▶ 回放七日</button><input id="raceDate" type="range" min="0" max="0" value="0" step="1" aria-label="选择历史快照日期"><strong id="raceDateLabel">—</strong></div><div class="race-footnote">断点代表该日没有快照，或该游戏未进入 Top 10。此图仅展示每日采集时的榜单位置，不是实时排名回放。</div></section>'+
   '<section class="home-explore"><div><span class="section-kicker">KEEP EXPLORING</span><h3>继续探索游戏市场</h3><p>从排名异动到游戏之间的长期竞争关系。</p></div><div class="home-explore-actions"><button type="button" data-go="movement">发现排名变化 ↗</button><button type="button" data-go="lab">进入游戏研究室 ↗</button></div></section>';
   views.home.append(home);
@@ -56,8 +56,8 @@
   $("#homeSubline").textContent=snap?(S.chart==="free"?"免费榜":"付费榜")+" · 美国区 iPhone Games · 基于每日保存的 Top 10 快照":"当前没有可用快照，请切换到有数据的日期。";
   const c=compare(snap),r=c.rise[0],d=c.drop[0],n=c.fresh[0];
   const cards=[
-   ["rise","BIGGEST CLIMBER","今日最大跃升",r?r.g.name:"—",c.prev&&r?"↑ "+r.delta+" 位 · 当前第 "+r.g.rank+" 名":c.prev?"当前没有可比较的上升":"缺少前一自然日快照"],
-   ["drop","BIGGEST DROP","今日最大回落",d?d.g.name:"—",c.prev&&d?"↓ "+Math.abs(d.delta)+" 位 · 当前第 "+d.g.rank+" 名":c.prev?"当前没有可比较的下降":"缺少前一自然日快照"],
+   ["rise","BIGGEST CLIMBER","最大跃升",r?r.g.name:"—",c.prev&&r?"↑ "+r.delta+" 位 · 当前第 "+r.g.rank+" 名":c.prev?"当前没有可比较的上升":"缺少前一自然日快照"],
+   ["drop","BIGGEST DROP","最大回落",d?d.g.name:"—",c.prev&&d?"↓ "+Math.abs(d.delta)+" 位 · 当前第 "+d.g.rank+" 名":c.prev?"当前没有可比较的下降":"缺少前一自然日快照"],
    ["new","NEW ARRIVAL","新进 Top 10",c.prev?c.fresh.length+" 款":"—",n?n.g.name:c.prev?"本日没有新进榜":"缺少前一自然日快照"],
    ["steady","TOP 10 SNAPSHOT","当前榜单样本",(snap?.games.length||0)+" / 10",snap?.source?.provider?"数据来源："+snap.source.provider:"当前日期无快照"]
   ];
@@ -68,10 +68,16 @@
  }
  function renderRace(){
   const arr=validDays(),snap=chosen(),root=$("#raceChart");if(!root)return;
-  const history=arr.filter(x=>x.date<=(snap?.date||"")).slice(-7);
+  const snapshotMap=new Map(arr.map(x=>[x.date,x]));
+  const end=snap?Date.parse(snap.date+"T00:00:00Z"):NaN;
+  const history=Number.isFinite(end)?Array.from({length:7},(_,i)=>{
+    const date=new Date(end-(6-i)*86400000).toISOString().slice(0,10);
+    const actual=snapshotMap.get(date);
+    return actual||{date,games:[],hasSnapshot:false};
+  }):[];
   const idx=arr.findIndex(x=>x.date===S.selected),slider=$("#raceDate");
   slider.max=String(Math.max(arr.length-1,0));slider.value=String(Math.max(idx,0));slider.disabled=arr.length<2;
-  $("#raceDateLabel").textContent=snap?.date||"暂无数据";$("#raceCoverage").textContent=history.length+" / 7 个快照日";
+  $("#raceDateLabel").textContent=snap?.date||"暂无数据";$("#raceCoverage").textContent=history.filter(x=>x.hasSnapshot!==false).length+" / 7 天有快照";
   $("#raceChartTitle").textContent=(S.chart==="free"?"免费榜":"付费榜")+" · TOP 10";
   $("#raceChartSub").textContent=history.length?history[0].date+" — "+history.at(-1).date:"等待真实快照";
   const ids=[...new Set(history.flatMap(x=>x.games.map(g=>g.id)))];
