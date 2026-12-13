@@ -29,7 +29,7 @@ async def main():
             raise RuntimeError("Local preview server did not start")
 
         us = json.loads((ROOT / "data" / "latest-us.json").read_text(encoding="utf-8"))
-        cn = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
+        history = json.loads((ROOT / "data" / "history-us.json").read_text(encoding="utf-8"))
         errors = []
         async with async_playwright() as p:
             browser = await p.chromium.launch()
@@ -65,18 +65,27 @@ async def main():
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
                 arg=us["paid"][0]["name"], timeout=15000
             )
-            await page.locator('[data-board="cn-ios"]').click()
+            # The current assignment scope is US-only; verify historical date and
+            # both chart types instead of clicking the retired China market tab.
+            target = next((x for x in history if x.get("date") == "2026-12-10"), None)
+            assert target and len(target.get("free", [])) >= 10 and len(target.get("paid", [])) >= 10
+            await page.locator("#date").select_option("2026-12-10")
             await page.wait_for_function(
-                "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
-                arg=cn["paid"][0]["name"], timeout=15000
+                "() => document.querySelector('#snapshotLabel')?.textContent?.includes('2026-12-10')",
+                timeout=5000
             )
             await page.locator('[data-chart="free"]').click()
             await page.wait_for_function(
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
-                arg=cn["free"][0]["name"], timeout=15000
+                arg=target["free"][0]["name"], timeout=5000
             )
-
-            await page.locator("#search").fill(cn["free"][0]["name"])
+            await page.locator('[data-chart="paid"]').click()
+            await page.wait_for_function(
+                "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
+                arg=target["paid"][0]["name"], timeout=5000
+            )
+            await page.locator('[data-chart="free"]').click()
+            await page.locator("#search").fill(us["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
             await page.locator("#refreshData").click()
@@ -98,9 +107,8 @@ async def main():
             print({
                 "http": response.status,
                 "us_free": len(us["free"]), "us_paid": len(us["paid"]),
-                "cn_free": len(cn["free"]), "cn_paid": len(cn["paid"]),
                 "details": "PASS", "CSV_export": "PASS", "chart_switching": "PASS",
-                "market_switching": "PASS", "search": "PASS", "refresh": "PASS",
+                "historical_date_switching": "PASS", "search": "PASS", "refresh": "PASS",
                 "mobile_width": width, "dom_content_loaded_ms": round(navigation, 1),
                 "javascript_errors": errors, "result": "PASS"
             })
