@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -29,6 +29,9 @@ class HistoricalDataIntegrityTests(unittest.TestCase):
                     ids = [str(row.get("id", "")) for row in rows]
                     self.assertTrue(all(ids))
                     self.assertEqual(len(ids), len(set(ids)), f"{filename} {item['date']} {chart}: duplicate IDs")
+                    ranks = [row.get("rank") for row in rows]
+                    self.assertTrue(all(isinstance(rank, int) and rank > 0 for rank in ranks))
+                    self.assertEqual(len(ranks), len(set(ranks)), f"{filename} {item['date']} {chart}: duplicate ranks")
                     self.assertTrue(all(row.get("name") for row in rows))
 
     def test_china_history_is_valid(self):
@@ -37,10 +40,34 @@ class HistoricalDataIntegrityTests(unittest.TestCase):
     def test_us_history_is_valid(self):
         self.check_history("history-us.json", "us")
 
+    def test_latest_seven_calendar_days_have_both_top10_charts(self):
+        history = json.loads((ROOT / "data" / "history-us.json").read_text(encoding="utf-8"))
+        self.assertTrue(history)
+        by_date = {item["date"]: item for item in history}
+        latest_date = date.fromisoformat(history[-1]["date"])
+        required_dates = [
+            (latest_date - timedelta(days=offset)).isoformat()
+            for offset in reversed(range(7))
+        ]
+        for day in required_dates:
+            self.assertIn(day, by_date, f"Missing calendar date: {day}")
+            snapshot = by_date[day]
+            for chart in ("free", "paid"):
+                rows = snapshot.get(chart, [])
+                self.assertGreaterEqual(
+                    len(rows), 10,
+                    f"{day} {chart}: seven-day assignment coverage requires at least 10 rows"
+                )
+                ids = [str(row.get("id", "")) for row in rows]
+                ranks = [row.get("rank") for row in rows]
+                self.assertEqual(len(ids), len(set(ids)), f"{day} {chart}: duplicate IDs")
+                self.assertEqual(len(ranks), len(set(ranks)), f"{day} {chart}: duplicate ranks")
+
     def test_pastcharts_monthly_snapshots_keep_auditable_provenance(self):
         history = json.loads((ROOT / "data" / "history-us.json").read_text(encoding="utf-8"))
         monthly = [
-            item for item in history
+            item
+            for item in history
             if item.get("provenance", {}).get("free", {}).get("source_type") == "pastcharts_monthly_archive"
         ]
         self.assertGreaterEqual(len(monthly), 20)
