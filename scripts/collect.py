@@ -157,11 +157,13 @@ def normalize_history_snapshot(snapshot):
 def load_history(path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(value, list):
-            return value
-    except (FileNotFoundError, json.JSONDecodeError):
-        pass
-    return []
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"History file contains invalid JSON: {path}") from exc
+    if not isinstance(value, list):
+        raise ValueError(f"History file must contain a JSON array: {path}")
+    return value
 
 
 def market_paths(country):
