@@ -30,6 +30,7 @@ async def main():
 
         us = json.loads((ROOT / "data" / "latest-us.json").read_text(encoding="utf-8"))
         history = json.loads((ROOT / "data" / "history-us.json").read_text(encoding="utf-8"))
+        assert len(us["free"]) == 10 and len(us["paid"]) == 10
         errors = []
         async with async_playwright() as p:
             browser = await p.chromium.launch()
