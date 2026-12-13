@@ -1128,7 +1128,7 @@ function renderHighlights(snap){
    {kind:"up",title:"排名上升",en:"RANK UP",items:compared.filter(x=>x.kind==="up").sort((a,b)=>b.value-a.value),empty:"今天没有排名上升的游戏"},
    {kind:"down",title:"排名回落",en:"RANK DOWN",items:compared.filter(x=>x.kind==="down").sort((a,b)=>a.value-b.value),empty:"今天没有排名回落的游戏"},
    {kind:"new",title:"新进 Top 10",en:"NEW ENTRIES",items:compared.filter(x=>x.kind==="new").sort((a,b)=>a.game.rank-b.game.rank),empty:"今天没有新进榜游戏"},
-   {kind:"steady",title:"排名持平",en:"UNCHANGED",items:compared.filter(x=>x.kind==="steady").sort((a,b)=>a.game.rank-b.game.rank),empty:"今天没有排名持平的游戏"}
+   {kind:"steady",title:"稳定游戏",en:"UNCHANGED",items:compared.filter(x=>x.kind==="steady").sort((a,b)=>a.game.rank-b.game.rank),empty:"今天没有排名持平的游戏"}
   ];
   root.innerHTML=groups.map(group=>{
    const count=prev?group.items.length:"—";
@@ -1177,7 +1177,7 @@ function renderList(){
   const m=movement(g,snap);
   const mv=m.kind==="new"?'<small class="movement-new">NEW</small>':m.kind==="change"&&m.value>0?'<small class="up">↑ '+m.value+'</small>':m.kind==="change"&&m.value<0?'<small class="down">↓ '+Math.abs(m.value)+'</small>':'';
   const expanded=S.open===g.id;
-  const source=snap?.source?.provider||"来源信息缺失";
+  const source=sourceProviderLabel(snap);
   const movementLabel=m.kind==="new"?"新进榜":m.kind==="change"?(m.value>0?"上升 "+m.value+" 位":m.value<0?"下降 "+Math.abs(m.value)+" 位":"排名不变"):m.kind==="missing"?"缺少前一日快照":"排名不变";
   return '<article class="game" data-id="'+esc(g.id)+'" role="button" tabindex="0" aria-expanded="'+expanded+'" aria-label="第 '+g.rank+' 名 '+esc(g.name)+'，'+movementLabel+'">'+
    '<div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+coverMarkup(g,"cover")+
