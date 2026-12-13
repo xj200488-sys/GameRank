@@ -28,8 +28,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run unit and frontend tests
-        run: python -m unittest discover -s tests -v
+      - name: Run unit, data-integrity and frontend contract tests
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/quality_test.py
       - name: Collect current US Apple App Store Games Top Free and Top Paid
         run: python scripts/collect.py
       - name: Commit verified Apple RSS snapshots
