@@ -202,19 +202,26 @@ body{background:#f7f7f8;color:var(--ink)}
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
 <div class="metrics" id="metrics"></div>
-<section class="panel highlight-panel">
-<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
-<div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
-</section>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
+<section class="panel highlight-panel">
+<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
+<div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
+</section>
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
+
+
+
+
+
+
+
 
 
 
