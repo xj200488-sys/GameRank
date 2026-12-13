@@ -186,24 +186,7 @@ async def main():
             narrow_width = await page.evaluate(
                 "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
             )
-            if narrow_width["scroll"] > narrow_width["inner"]:
-                offenders = await page.evaluate("""() => [...document.querySelectorAll('body *')].map(el => {
-                    const r = el.getBoundingClientRect();
-                    return {el, tag: el.tagName, id: el.id, className: String(el.className || '').slice(0,100),
-                            left: Math.round(r.left), right: Math.round(r.right),
-                            width: Math.round(r.width), scrollWidth: el.scrollWidth,
-                            text: (el.innerText || '').slice(0,70)};
-                }).filter(x => (x.right > innerWidth + 1 || x.left < -1) && !document.querySelector('#dateStrip')?.contains(x.el))
-                  .sort((a,b) => b.right - a.right).slice(0,20).map(({el,...x})=>x)""")
-                strip_debug = await page.evaluate("""() => {
-                    const el = document.querySelector('#dateStrip');
-                    const shell = el?.parentElement;
-                    const info = x => x && ({rect: (() => { const r=x.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; })(),
-                        clientWidth:x.clientWidth,scrollWidth:x.scrollWidth,overflowX:getComputedStyle(x).overflowX,
-                        flex:getComputedStyle(x).flex,minWidth:getComputedStyle(x).minWidth});
-                    return {html:info(document.documentElement),body:info(document.body),shell:info(shell),strip:info(el),scrollX};
-                }""")
-                raise AssertionError(f"Narrow mobile horizontal overflow: {narrow_width}; offenders={offenders}; strip={strip_debug}")
+            assert narrow_width["scroll"] <= narrow_width["inner"], f"Narrow mobile horizontal overflow: {narrow_width}"
             await page.set_viewport_size({"width": 390, "height": 844})
             navigation = await page.evaluate(
                 "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
