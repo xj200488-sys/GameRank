@@ -48,6 +48,9 @@ async def main():
             assert await page.locator("#metrics .metric").count() == 0
             assert await page.locator("header.top").count() == 0
             assert await page.locator(".boards").count() == 0
+            hero_style = await page.locator(".hero").evaluate("(el) => ({background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color})")
+            assert hero_style["background"] == "rgb(255, 255, 255)"
+            assert hero_style["color"] != "rgb(0, 0, 0)"
             assert await page.locator("#dateStrip .date-chip").count() >= 1
             strip = page.locator("#dateStrip")
             strip_dimensions = await strip.evaluate("(el) => ({client: el.clientWidth, scroll: el.scrollWidth, overflow: getComputedStyle(el).overflowX})")
@@ -93,7 +96,7 @@ async def main():
             assert await page.locator("#ranking .game").count() == 10
             assert "AppWinners" in await page.locator("#sourceInfo").inner_text()
             assert "不是 Apple 实时 RSS 数据" in await page.locator("#sourceInfo").inner_text()
-            assert (await page.locator("#historyAnalysis .insight strong").first.inner_text()).strip() == "7 / 7"
+            assert await page.locator("#historyAnalysis").count() == 0
             await page.locator('[data-chart="free"]').click()
             await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
