@@ -1314,7 +1314,7 @@ $("#refreshData").onclick=()=>loadAll();
 $("#exportCsv").onclick=()=>{
  const snap=chosen();if(!snap||!snap.games.length){$("#status").textContent="● 当前没有可导出的数据";return}
  const rows=[["date","market","chart","rank","app_id","game_name","developer","movement","rank_change","source"]];
- snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_to_top10":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"来源信息缺失"])});
+ snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_to_top10":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",sourceProviderLabel(snap)])});
  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="gamerank-"+S.board+"-"+S.chart+"-"+snap.date+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
