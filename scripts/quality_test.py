@@ -24,7 +24,7 @@ def validate_history(filename, storefront):
             rows = item.get(chart, [])
             assert isinstance(rows, list), f"{filename} {item['date']} {chart}: not a list"
             if rows:
-                assert 10 <= len(rows) <= 100, f"{filename} {item['date']} {chart}: invalid row count"
+                assert 10 <= len(rows) <= 20, f"{filename} {item['date']} {chart}: invalid row count"
                 ids = [str(row.get("id", "")) for row in rows]
                 assert all(ids) and len(ids) == len(set(ids)), f"{filename} {item['date']} {chart}: invalid IDs"
                 assert all(row.get("name") for row in rows), f"{filename} {item['date']} {chart}: missing name"
@@ -61,7 +61,7 @@ def main():
     assert history[-1]["date"] == latest["date"], "latest/history mismatch"
     for chart in ("free", "paid"):
         rows = latest.get(chart, [])
-        assert 10 <= len(rows) <= 20, f"latest {chart}: invalid current chart size"
+        assert len(rows) == 10, f"latest {chart}: expected exactly 10 current entries"
         assert len({str(row["id"]) for row in rows}) == len(rows)
 
     print("STATIC CHECK: PASS (US iPhone charts, Apple RSS collector, current UI controls, data integrity)")
