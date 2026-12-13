@@ -61,6 +61,18 @@ async def main():
             await page.locator("#ranking .game").first.click()
             await page.locator("#ranking .detail").wait_for(timeout=3000)
             assert "历史排名趋势" in await page.locator("#ranking .detail").inner_text()
+            first_row = page.locator("#ranking .game").first
+            assert await first_row.get_attribute("role") == "button"
+            assert await first_row.get_attribute("aria-expanded") == "true"
+            second_row = page.locator("#ranking .game").nth(1)
+            await second_row.focus()
+            await page.keyboard.press("Enter")
+            assert await second_row.get_attribute("aria-expanded") == "true"
+            await page.keyboard.press("Space")
+            assert await page.locator("#ranking .game").nth(1).get_attribute("aria-expanded") == "false"
+            if await page.locator("#ranking .game img").count():
+                await page.locator("#ranking .game img").first.evaluate("(img) => img.onerror()")
+                assert await page.locator("#ranking .game .cover-fallback").count() >= 1
 
             async with page.expect_download() as download_info:
                 await page.locator("#exportCsv").click()
@@ -149,6 +161,12 @@ async def main():
             assert desktop_width["scroll"] <= desktop_width["inner"], f"Desktop horizontal overflow: {desktop_width}"
             assert await page.locator(".highlight-panel .spotlight-card").count() == 4
             await page.set_viewport_size({"width": 390, "height": 844})
+            await page.set_viewport_size({"width": 320, "height": 740})
+            narrow_width = await page.evaluate(
+                "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
+            )
+            assert narrow_width["scroll"] <= narrow_width["inner"], f"Narrow mobile horizontal overflow: {narrow_width}"
+            await page.set_viewport_size({"width": 390, "height": 844})
             navigation = await page.evaluate(
                 "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
             )
@@ -160,7 +178,7 @@ async def main():
                 "ui_rows": 10,
                 "details": "PASS", "CSV_export": "PASS", "chart_switching": "PASS",
                 "historical_date_switching": "PASS", "swipeable_date_strip": strip_dimensions, "compact_header_metrics": "PASS", "search": "PASS", "refresh": "PASS",
-                "mobile_width": width, "dom_content_loaded_ms": round(navigation, 1),
+                "mobile_width": width, "narrow_mobile_width": narrow_width, "keyboard_accessibility": "PASS", "artwork_fallback": "PASS", "dom_content_loaded_ms": round(navigation, 1),
                 "javascript_errors": errors, "result": "PASS"
             })
             await browser.close()
