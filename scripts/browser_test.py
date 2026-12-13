@@ -101,19 +101,26 @@ async def main():
             await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
-            # New integrated intelligence modules are interactive and derived from snapshots.
+            # The app uses focused views; exercise each panel through its visible navigation.
+            await page.locator('[data-view="movement"]').click()
+            assert await page.locator("#marketRadar").is_visible()
             await page.locator("#marketRadar").scroll_into_view_if_needed()
             await page.locator("#radarList").wait_for(timeout=5000)
+            assert await page.locator("#opportunityList .mi-op-genre").count() >= 2
+            if await page.locator("#radarList [data-mi-compare]").count():
+                await page.locator("#radarList [data-mi-compare]").first.click()
+                assert await page.locator("#competitorCompare").is_visible()
+            else:
+                await page.locator('[data-view="compare"]').click()
+            assert await page.locator("#competitorCompare").is_visible()
             assert await page.locator("#competitorA option").count() >= 2
             assert await page.locator("#competitorB option").count() >= 2
             await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
             await page.locator("#competitorB").select_option(label=us["free"][2]["name"])
             assert us["free"][0]["name"] in await page.locator("#competitorResult").inner_text()
             assert us["free"][2]["name"] in await page.locator("#competitorResult").inner_text()
-            assert await page.locator("#opportunityList .mi-op-genre").count() >= 2
-            if await page.locator("#radarList [data-mi-compare]").count():
-                await page.locator("#radarList [data-mi-compare]").first.click()
-                assert await page.locator("#competitorCompare").is_visible()
+            await page.locator('[data-view="ranking"]').click()
+            assert await page.locator("#rankingPanel").is_visible()
             await page.locator("#refreshData").click()
             await page.locator("#refreshData").wait_for(state="visible")
             await page.wait_for_function(
