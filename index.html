@@ -393,17 +393,84 @@ body{color:#514b70}
  .hero:after{width:245px;height:245px;right:-120px;top:-112px}
 }
 
+
+/* GameRank focused app redesign */
+.view-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;margin:14px 0 18px;border:1px solid #e8e8ef;border-radius:15px;background:#eeedf3}
+.view-tab{min-width:0;border:0;border-radius:11px;background:transparent;padding:12px 8px;color:#777b89;font-size:12px;font-weight:800;cursor:pointer;transition:background .22s,color .22s,box-shadow .22s,transform .22s}
+.view-tab.active{background:#fff;color:#5549b8;box-shadow:0 3px 12px #24243012}
+.view-tab:active{transform:scale(.97)}
+body[data-view="ranking"] #rankingPanel,body[data-view="movement"] #marketRadar,body[data-view="compare"] #competitorCompare{display:block;animation:viewIn .32s ease both}
+body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorCompare,body[data-view="movement"] #rankingPanel,body[data-view="movement"] #competitorCompare,body[data-view="compare"] #rankingPanel,body[data-view="compare"] #marketRadar{display:none}
+#marketOpportunity,#advancedAnalytics,.highlight-panel,#rankingPanel~.panel:not(#marketRadar):not(#competitorCompare){display:none!important}
+#rankingPanel{margin-top:10px}
+#rankingPanel .panelhead{margin-bottom:10px}
+#rankingPanel .panelhead p{display:none}
+.date-strip-shell{display:flex;align-items:center;gap:9px;width:100%;min-width:0;overflow:hidden;margin:7px 0 14px}
+.date-strip-label{flex:0 0 auto;font-size:10px}
+.date-strip{display:flex;flex:1 1 0;min-width:0;width:0;max-width:100%;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;padding:3px 2px 7px}
+.date-strip::-webkit-scrollbar{display:none}
+.date-chip{flex:0 0 61px;width:61px;min-width:61px;max-width:61px;white-space:nowrap;padding:10px 5px;border-radius:10px}
+.date-chip strong{font-size:12px;line-height:1.2}
+.date-chip small{display:none}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;margin-bottom:12px}
+.toolbar .search{width:100%;min-width:0;grid-column:1}
+.toolbar #sort,.toolbar #movementFilter{display:none}
+.toolbar .toolbtn{white-space:nowrap;padding:9px 11px}
+.game{animation:rankIn .32s ease both}
+.game:nth-child(1){animation-delay:.02s}.game:nth-child(2){animation-delay:.04s}.game:nth-child(3){animation-delay:.06s}.game:nth-child(4){animation-delay:.08s}.game:nth-child(5){animation-delay:.10s}
+@keyframes rankIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes viewIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#ranking{gap:7px}
+.game{border-radius:15px;padding:11px 13px;grid-template-columns:30px 48px minmax(0,1fr) 68px;gap:10px}
+.game .cover{width:48px;height:48px}
+.game .name{font-size:13px}
+.game .developer{font-size:9px}
+.game .tags{margin-top:4px}
+.game .tag{padding:3px 7px}
+.movement small{min-width:50px;padding:7px 6px}
+.mi-panel{margin:10px 0 24px}
+#marketRadar .mi-radar-grid{grid-template-columns:1fr}
+#marketRadar .mi-side-note{min-height:0}
+#competitorCompare .mi-card{padding:13px}
+@media(max-width:640px){
+ .view-tabs{margin:10px 0 14px;padding:4px;gap:3px}
+ .view-tab{padding:11px 5px;font-size:11px}
+ .date-strip-shell{gap:7px}
+ .date-strip-label{font-size:9px}
+ .date-strip{gap:5px}
+ .date-chip{flex-basis:57px;width:57px;min-width:57px;max-width:57px;padding:9px 4px}
+ .toolbar{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .toolbar .search{grid-column:1/-1}
+ .toolbar .toolbtn{font-size:9px;padding:9px 10px}
+ .game{grid-template-columns:24px 42px minmax(0,1fr) 58px;gap:7px;padding:9px}
+ .game .cover{width:42px;height:42px;border-radius:11px}
+ .game .name{font-size:12px}
+ .game .movement small{min-width:48px;font-size:10px}
+ #marketRadar .mi-signal{grid-template-columns:34px minmax(0,1fr) auto;gap:7px}
+ #marketRadar .mi-signal img{width:34px;height:34px}
+ #marketRadar .mi-add{grid-column:2/4;justify-self:end}
+ #competitorCompare .mi-compare-controls{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+ #competitorCompare .mi-compare-title{gap:5px}
+ #competitorCompare .mi-compare-title img{width:32px;height:32px}
+}
+@media(max-width:370px){
+ .date-chip{flex-basis:53px;width:53px;min-width:53px;max-width:53px}
+ .game{grid-template-columns:21px 38px minmax(0,1fr) 53px;gap:6px;padding:8px}
+ .game .cover{width:38px;height:38px}
+ .game .name{font-size:11px}
+}
+
 </style>
 </head>
-<body>
+<body data-view="ranking">
 <div class="wrap">
 <span id="status" hidden>● 正在读取数据</span>
 <section class="hero" aria-label="GameRank 美区 App Store 游戏排行榜"><div class="hero-brand"><span class="hero-mark">G</span><span>GameRank</span><small>APP STORE INTELLIGENCE</small></div><div class="eyebrow">UNITED STATES · iOS GAMES</div><h1 class="hero-title"><span class="hero-title-platform">美区 App Store</span><span class="hero-title-cn">游戏排行榜</span></h1><div class="hero-meta"><span>免费榜 · 付费榜 TOP 10</span><i></i><span>每日更新</span></div></section>
-<div class="chart-switch" aria-label="选择榜单类型">
+<nav class="view-tabs" aria-label="页面视图"><button type="button" class="view-tab active" data-view="ranking">排行榜</button><button type="button" class="view-tab" data-view="movement">排名变化</button><button type="button" class="view-tab" data-view="compare">游戏对比</button></nav><div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
-<section class="panel">
+<section class="panel" id="rankingPanel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="date-strip-shell"><span class="date-strip-label">日期</span><div class="date-strip" id="dateStrip" role="group" aria-label="横向滑动选择榜单日期"></div></div>
 <div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
@@ -685,13 +752,26 @@ function render(){
  $("#listSubtitle").textContent="App Store · Games · "+(S.chart==="free"?"Top Free":"Top Paid");
  $("#snapshotLabel").textContent=snap?"数据日期 · "+snap.date:"该日期无数据";
  const dates=snapshots(S.board).slice().reverse();
- $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong><small>'+x.date.slice(0,4)+'</small></button>').join(""):'<span class="empty">暂无历史日期</span>';
+ $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong></button>').join(""):'<span class="empty">暂无历史日期</span>';
  const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
  $("#movementFilter").value=$("#movementFilter").value||"all";
 
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
  renderMarketIntelligence(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
 }
+
+function setAppView(view){
+ if(!["ranking","movement","compare"].includes(view))view="ranking";
+ document.body.dataset.view=view;
+ document.querySelectorAll(".view-tab").forEach(b=>{
+  const active=b.dataset.view===view;
+  b.classList.toggle("active",active);
+  b.setAttribute("aria-pressed",String(active));
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".view-tab").forEach(b=>b.addEventListener("click",()=>setAppView(b.dataset.view)));
+
 const CACHE_PREFIX="gamerank-cache-v2:";
 function restoreCachedData(){
  let restored=0;
