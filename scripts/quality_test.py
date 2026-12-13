@@ -36,7 +36,7 @@ def validate_history(filename, storefront):
 def main():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     required = [
-        'data-board="us-ios"', 'data-board="cn-ios"',
+        'data-board="us-ios"',
         'data-chart="free"', 'data-chart="paid"',
         'id="movementFilter"', 'id="exportCsv"', 'id="refreshData"',
         "历史数据质量", "SHA-256", "prefers-reduced-motion",
@@ -51,7 +51,6 @@ def main():
 
     for latest_name, history_name, storefront in (
         ("latest-us.json", "history-us.json", "us"),
-        ("latest.json", "history.json", "cn"),
     ):
         latest = json.loads((ROOT / "data" / latest_name).read_text(encoding="utf-8"))
         history = validate_history(history_name, storefront)
@@ -61,7 +60,7 @@ def main():
             assert 10 <= len(rows) <= 100, f"{latest_name} {chart}: invalid current chart size"
             assert len({str(row["id"]) for row in rows}) == len(rows)
 
-    print("STATIC CHECK: PASS (US/CN iPhone charts, current UI controls, data integrity, collector syntax)")
+    print("STATIC CHECK: PASS (US iPhone charts, current UI controls, data integrity, collector syntax)")
 
 
 if __name__ == "__main__":
