@@ -188,6 +188,43 @@ body{background:#f7f7f8;color:var(--ink)}
 .spotlight-empty{grid-column:1/-1;border:1px dashed #e4e5ec;border-radius:15px;background:#fff;padding:18px;color:#858a98;font-size:11px;line-height:1.8}
 @media(max-width:760px){.spotlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.spotlight-card{padding:13px;border-radius:15px}.spotlight-value{font-size:19px}}
 
+
+/* Data-led product analytics: lifecycle, surge ranking, and seven-day rank history */
+.analytics-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.analytics-card{min-width:0;border:1px solid #e8e9ed;border-radius:17px;background:#fff;padding:16px;box-shadow:0 4px 15px #24243006}
+.analytics-card.wide{grid-column:1/-1}
+.analytics-card h3{font-size:13px;letter-spacing:-.2px;margin:0 0 5px}
+.analytics-card>p{font-size:10px;color:var(--muted);line-height:1.65;margin:0 0 12px}
+.lifecycle-list,.surge-list{display:grid;gap:8px}
+.lifecycle-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f3}
+.lifecycle-row:last-child,.surge-row:last-child{border-bottom:0}
+.lifecycle-rank{font-size:10px;color:#858a98;font-weight:800}
+.lifecycle-name{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lifecycle-meta{font-size:9px;color:var(--muted);margin-top:3px}
+.lifecycle-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.lifecycle-badge{font-size:9px;font-weight:750;border-radius:8px;padding:5px 7px;background:#f1f0ff;color:#5d52c9;white-space:nowrap}
+.lifecycle-badge.best{background:#edf8f2;color:#16845e}
+.surge-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f3}
+.surge-rank{font-size:10px;color:#9a9eaa;font-weight:800}
+.surge-name{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.surge-sub{font-size:9px;color:var(--muted);margin-top:3px}
+.surge-delta{font-size:11px;font-weight:850;color:var(--red);background:#fff0f1;border-radius:8px;padding:7px 9px;white-space:nowrap}
+.trend-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:9px 0}
+.trend-toolbar label{font-size:10px;color:var(--sub);font-weight:700}
+.trend-toolbar select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font-size:10px;max-width:100%}
+.rank-chart{width:100%;height:175px;display:block;overflow:visible}
+.rank-chart text{font-family:inherit}
+.trend-states{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:7px}
+.trend-state{min-width:0;border-radius:9px;background:#f5f5f7;padding:7px 3px;text-align:center}
+.trend-state b{display:block;font-size:9px;color:#777d89}
+.trend-state span{display:block;font-size:9px;color:#444957;margin-top:4px;white-space:nowrap}
+.trend-legend2{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--muted);margin-top:10px}
+.trend-legend2 span{display:inline-flex;align-items:center;gap:5px}
+.trend-legend2 i{width:7px;height:7px;border-radius:50%;display:inline-block;background:#6658d8}
+.trend-legend2 i.gap{background:#c7c9d1}
+.analytics-empty{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;font-size:10px;line-height:1.7;color:var(--muted)}
+@media(max-width:640px){.analytics-grid{grid-template-columns:1fr;gap:8px}.analytics-card{padding:13px;border-radius:15px}.analytics-card.wide{grid-column:auto}.trend-states{gap:3px}.trend-state{padding:6px 1px}.rank-chart{height:150px}}
+
 </style>
 </head>
 <body>
@@ -210,6 +247,20 @@ body{background:#f7f7f8;color:var(--ink)}
 <section class="panel highlight-panel">
 <div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
 <div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
+</section>
+
+<section class="panel" id="advancedAnalytics">
+<div class="panelhead"><div><h2>游戏生命周期与趋势</h2><p>从历史快照追踪在榜连续性、历史最佳排名与近期变化</p></div><span class="hint">RANK INTELLIGENCE</span></div>
+<div class="analytics-grid">
+ <article class="analytics-card"><h3>游戏生命周期</h3><p>连续在榜天数按自然日连续快照计算；历史最佳仅统计已采集样本。</p><div id="lifecycleList" class="lifecycle-list"><div class="analytics-empty">正在计算生命周期…</div></div></article>
+ <article class="analytics-card"><h3>飙升榜</h3><p>仅统计与前一自然日都在 Top 10 的游戏，按排名提升位数排序。</p><div id="surgeList" class="surge-list"><div class="analytics-empty">正在分析排名变化…</div></div></article>
+ <article class="analytics-card wide"><h3>七日排名走势</h3><p id="trendDescription">按自然日展示所选游戏最近七天的真实排名；不在 Top 10 与没有快照会分别标记。</p>
+  <div class="trend-toolbar"><label for="trendGame">选择游戏</label><select id="trendGame" aria-label="选择七日趋势游戏"></select></div>
+  <div id="sevenDayChart"><div class="analytics-empty">正在绘制七日走势…</div></div>
+  <div class="trend-legend2"><span><i></i>有排名记录</span><span><i class="gap"></i>无排名点（未进 Top 10 或无快照，见下方逐日状态）</span></div>
+ </article>
+</div>
+<div class="trend-legend">口径说明：连续在榜只计算日期连续且该游戏每日均出现在采集 Top 10 的天数；历史最佳排名仅代表仓库已保存快照中的最佳名次。七日图遇到缺档或未进入 Top 10 时会断线，不将其伪装成第 11 名。</div>
 </section>
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
@@ -334,6 +385,68 @@ function spark(game){
  const labels=pts.map((p,i)=>'<text x="'+(i/(pts.length-1)*320).toFixed(1)+'" y="94" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
  return '<svg class="spark" viewBox="0 0 320 102" preserveAspectRatio="none"><polyline points="'+coords+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+labels+'</svg>';
 }
+
+function lifecycleStats(game,snap){
+ const all=snapshots(S.board),current=snap?.date;
+ if(!current)return {streak:0,best:null,samples:0};
+ const byDate=new Map(all.map(x=>[x.date,x]));
+ let streak=0;
+ for(let i=0;i<3650;i++){
+  const date=new Date(Date.parse(current+"T00:00:00Z")-i*86400000).toISOString().slice(0,10);
+  const day=byDate.get(date);
+  if(!day||!day.games.some(g=>g.id===game.id))break;
+  streak++;
+ }
+ const ranks=all.flatMap(day=>day.games.filter(g=>g.id===game.id).map(g=>g.rank));
+ return {streak,best:ranks.length?Math.min(...ranks):null,samples:ranks.length};
+}
+function sevenDayPoints(game,snap){
+ const all=snapshots(S.board),byDate=new Map(all.map(x=>[x.date,x]));
+ if(!snap)return [];
+ const end=Date.parse(snap.date+"T00:00:00Z");
+ return Array.from({length:7},(_,i)=>{
+  const date=new Date(end-(6-i)*86400000).toISOString().slice(0,10);
+  const day=byDate.get(date);
+  if(!day)return {date,rank:null,state:"无快照"};
+  const found=day.games.find(g=>g.id===game.id);
+  return found?{date,rank:found.rank,state:"第 "+found.rank+" 名"}:{date,rank:null,state:"未进 Top 10"};
+ });
+}
+function renderAdvancedAnalytics(snap){
+ const games=snap?.games||[],all=snapshots(S.board),prev=priorCalendarDay(snap);
+ const life=$("#lifecycleList"),surge=$("#surgeList"),select=$("#trendGame"),chart=$("#sevenDayChart"),desc=$("#trendDescription");
+ if(!games.length){
+  life.innerHTML=surge.innerHTML=chart.innerHTML='<div class="analytics-empty">当前日期没有可用榜单数据。</div>';
+  select.innerHTML="";desc.textContent="暂无可绘制的七日走势。";return;
+ }
+ life.innerHTML=games.map(g=>{
+  const x=lifecycleStats(g,snap);
+  return '<div class="lifecycle-row"><span class="lifecycle-rank">#'+g.rank+'</span><div><div class="lifecycle-name">'+esc(g.name)+'</div><div class="lifecycle-meta">已采集 '+x.samples+' 个有效日期样本</div></div><div class="lifecycle-badges"><span class="lifecycle-badge">'+(x.streak?x.streak+' 天连续在榜':'连续记录中断')+'</span><span class="lifecycle-badge best">'+(x.best?'历史最佳 #'+x.best:'暂无最佳')+'</span></div></div>';
+ }).join("");
+ if(!prev){
+  surge.innerHTML='<div class="analytics-empty">缺少前一自然日的真实快照，暂不生成飙升榜。</div>';
+ }else{
+  const risers=games.map(g=>({game:g,...movement(g,snap)})).filter(x=>x.kind==="change"&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,5);
+  surge.innerHTML=risers.length?risers.map((x,i)=>'<div class="surge-row"><span class="surge-rank">'+(i+1)+'</span><div><div class="surge-name">'+esc(x.game.name)+'</div><div class="surge-sub">当前排名 #'+x.game.rank+'</div></div><span class="surge-delta">↑ '+x.value+' 位</span></div>').join(""):'<div class="analytics-empty">前一自然日没有可比较的排名上升游戏。</div>';
+ }
+ const currentId=select.value;
+ select.innerHTML=games.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join("");
+ if(games.some(g=>g.id===currentId))select.value=currentId;
+ const chosenGame=games.find(g=>g.id===select.value)||games[0];
+ if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';return}
+ const points=sevenDayPoints(chosenGame,snap);
+ const coords=points.map((p,i)=>p.rank===null?null:{x:12+i*46.2,y:12+(p.rank-1)/9*100,rank:p.rank}).filter(Boolean);
+ const segments=[];let segment=[];
+ points.forEach((p,i)=>{if(p.rank===null){if(segment.length)segments.push(segment);segment=[];}else segment.push({x:12+i*46.2,y:12+(p.rank-1)/9*100,rank:p.rank,date:p.date})});
+ if(segment.length)segments.push(segment);
+ const grid=[1,5,10].map(rank=>'<line x1="12" y1="'+(12+(rank-1)/9*100)+'" x2="289" y2="'+(12+(rank-1)/9*100)+'" stroke="#ececf1" stroke-dasharray="3 4"/><text x="3" y="'+(15+(rank-1)/9*100)+'" font-size="8" fill="#969baa">'+rank+'</text>').join("");
+ const paths=segments.filter(s=>s.length>1).map(s=>'<polyline points="'+s.map(p=>p.x+','+p.y).join(" ")+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>').join("");
+ const dots=points.map((p,i)=>p.rank===null?'':'<circle cx="'+(12+i*46.2)+'" cy="'+(12+(p.rank-1)/9*100)+'" r="3.8" fill="#6658d8"><title>'+p.date+' · 第 '+p.rank+' 名</title></circle>').join("");
+ const xlabels=points.map((p,i)=>'<text x="'+(12+i*46.2)+'" y="128" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
+ chart.innerHTML='<svg class="rank-chart" viewBox="0 0 300 137" role="img" aria-label="'+esc(chosenGame.name)+' 最近七天排名走势">'+grid+paths+dots+xlabels+'</svg><div class="trend-states">'+points.map(p=>'<div class="trend-state"><b>'+p.date.slice(5)+'</b><span>'+p.state+'</span></div>').join("")+'</div>';
+ desc.textContent=chosenGame.name+" · "+snap.date+" 向前七个自然日 · 纵轴为榜单名次（越靠上排名越高）";
+}
+
 function renderHighlights(snap){
  const root=$("#spotlights"),subtitle=$("#highlightSubtitle"),games=snap?.games||[],prev=priorCalendarDay(snap);
  if(subtitle)subtitle.textContent=snap?"榜单日期 "+snap.date+" · "+(prev?"与前一自然日真实快照比较":"暂无前一自然日快照，暂不计算名次变化"):"当前日期暂无榜单数据";
@@ -425,7 +538,7 @@ function render(){
  $("#movementFilter").value=$("#movementFilter").value||"all";
  document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderHighlights(snap);renderList();renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
+ renderMetrics(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
 }
 async function loadAll(){
  if(S.loading)return;
@@ -468,6 +581,7 @@ $("#search").oninput=()=>{renderList()};
 $("#sort").onchange=()=>renderList();
 $("#movementFilter").onchange=()=>{renderList()};
 
+$("#trendGame").onchange=()=>renderAdvancedAnalytics(chosen());
 $("#refreshData").onclick=()=>loadAll();
 $("#exportCsv").onclick=()=>{
  const snap=chosen();if(!snap||!snap.games.length){$("#status").textContent="● 当前没有可导出的数据";return}
