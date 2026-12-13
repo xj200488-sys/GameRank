@@ -17,7 +17,7 @@ Budget: zero-cost collection
 - Top Free: https://itunes.apple.com/us/rss/topfreeapplications/limit=20/genre=6014/json
 - Top Paid: https://itunes.apple.com/us/rss/toppaidapplications/limit=20/genre=6014/json
 
-The endpoints provide the current chart and do not provide an arbitrary historical-date parameter. The collector requests up to 20 entries and validates identifiers, names, links, duplicate IDs and row counts. Each chart records its endpoint, retrieval time, feed update time, entry count and SHA-256.
+The endpoints provide the current chart and do not provide an arbitrary historical-date parameter. The collector requests exactly 10 entries per chart and validates identifiers, names, links, duplicate IDs and row counts. Each new chart records its endpoint, retrieval time, feed update time, entry count and SHA-256. Older archived snapshots are preserved as originally recorded; the website displays only the Top 10.
 
 ## Manual historical entry
 
