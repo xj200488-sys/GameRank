@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright smoke test for the US/CN App Store charts and mobile UI."""
+"""Playwright smoke test for the US App Store Top 10 charts and mobile UI."""
 import asyncio
 import json
 import socket
@@ -46,7 +46,7 @@ async def main():
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
             assert await page.locator("#metrics .metric").count() == 4
             assert await page.locator("#date option").count() >= 1
-            assert await page.locator("#ranking .game").count() == 20
+            assert await page.locator("#ranking .game").count() == 10
             assert await page.locator("#more").count() == 0
 
             await page.locator("#ranking .game").first.click()
@@ -106,7 +106,8 @@ async def main():
             assert not errors, f"JavaScript errors: {errors}"
             print({
                 "http": response.status,
-                "us_free": len(us["free"]), "us_paid": len(us["paid"]),
+                "us_free_source_rows": len(us["free"]), "us_paid_source_rows": len(us["paid"]),
+                "ui_rows": 10,
                 "details": "PASS", "CSV_export": "PASS", "chart_switching": "PASS",
                 "historical_date_switching": "PASS", "search": "PASS", "refresh": "PASS",
                 "mobile_width": width, "dom_content_loaded_ms": round(navigation, 1),
