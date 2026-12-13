@@ -13,6 +13,7 @@ class FrontendContractTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("UNITED STATES · iOS GAMES", html)
         self.assertIn("APP STORE INTELLIGENCE", html)
+        self.assertIn("hero-mark", html)
         self.assertIn("美国区游戏排行榜", html)
         self.assertNotIn('class="boards"', html)
         self.assertNotIn('data-board="cn-ios"', html)
