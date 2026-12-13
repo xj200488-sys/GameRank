@@ -48,14 +48,14 @@ class ChartValidationTests(unittest.TestCase):
             collector.validate_chart(rows, "free")
 
     def test_chart_urls_are_explicit_games_feeds(self):
-        self.assertIn("/cn/rss/topfreeapplications/limit=20/genre=6014/json", collector.chart_url("free", "cn"))
-        self.assertIn("/cn/rss/toppaidapplications/limit=20/genre=6014/json", collector.chart_url("paid", "cn"))
         self.assertIn("/us/rss/topfreeapplications/limit=20/genre=6014/json", collector.chart_url("free", "us"))
         self.assertIn("/us/rss/toppaidapplications/limit=20/genre=6014/json", collector.chart_url("paid", "us"))
 
-    def test_separate_market_history_paths(self):
-        self.assertEqual(collector.market_paths("cn")[1].name, "history.json")
+    def test_us_only_market_scope_and_history_paths(self):
+        self.assertEqual(list(collector.MARKETS), ["us"])
         self.assertEqual(collector.market_paths("us")[1].name, "history-us.json")
+        with self.assertRaises(ValueError):
+            collector.market_paths("cn")
 
     def test_snapshot_records_market_provenance(self):
         source = {"provider": collector.PROVIDER, "storefront": "us"}
@@ -64,12 +64,12 @@ class ChartValidationTests(unittest.TestCase):
         self.assertEqual(snap["market"]["category"], "Games")
         self.assertEqual(snap["provenance"]["free"]["storefront"], "us")
 
-    def test_one_market_failure_does_not_skip_the_other(self):
-        with patch.object(collector, "collect_market", side_effect=[RuntimeError("US feed down"), None]) as mocked:
+    def test_us_collection_failure_is_reported(self):
+        with patch.object(collector, "collect_market", side_effect=RuntimeError("US feed down")) as mocked:
             with self.assertRaises(RuntimeError):
                 collector.main()
-        self.assertEqual(mocked.call_count, 2)
-        self.assertEqual([call.args[0] for call in mocked.call_args_list], ["cn", "us"])
+        self.assertEqual(mocked.call_count, 1)
+        self.assertEqual(mocked.call_args.args[0], "us")
 
     def test_history_snapshots_are_normalized_to_top_twenty(self):
         rows = [{"id": str(i), "name": f"Game {i}", "rank": i} for i in range(1, 31)]
