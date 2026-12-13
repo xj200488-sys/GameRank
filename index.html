@@ -470,6 +470,32 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 #competitorCompare .mi-footnote{font-size:9px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.view-tab,.game{animation:none!important;transition:none!important}}
 
+
+/* Top-three spotlight: a fast visual summary without adding another dashboard row */
+.top-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 13px}
+.podium-card{display:grid;grid-template-columns:30px 42px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:6px 9px;min-width:0;padding:11px;border:1px solid #ebe8f6;border-radius:15px;background:linear-gradient(145deg,#fff,#faf9ff);box-shadow:0 4px 13px #51449f08}
+.podium-card>img,.podium-fallback{grid-column:1/2;grid-row:1/3;width:42px;height:42px;border-radius:12px;object-fit:cover;background:#f0edff}
+.podium-rank{grid-column:1/2;grid-row:1/2;z-index:1;align-self:start;justify-self:start;margin:-7px 0 0 -6px;padding:3px 5px;border-radius:6px;background:#6354c9;color:#fff;font-size:8px;font-weight:900}
+.podium-card>img{grid-column:2/3;grid-row:1/3}
+.podium-fallback{grid-column:2/3;grid-row:1/3;display:grid;place-items:center;font-weight:900;color:#6558d8}
+.podium-copy{grid-column:3/4;grid-row:1/2;min-width:0}
+.podium-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#514b70}
+.podium-copy small{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#a19bb7}
+.podium-number{grid-column:3/4;grid-row:2/3;font-size:16px;letter-spacing:-.5px;color:#5b50c8}
+.podium-1{border-color:#d9d1fb;background:linear-gradient(145deg,#f5f2ff,#fff)}
+.podium-1 .podium-rank{background:#51449f}
+@media(max-width:640px){
+ .top-podium{gap:6px;margin-bottom:10px}
+ .podium-card{grid-template-columns:34px minmax(0,1fr);gap:5px 7px;padding:8px;border-radius:12px}
+ .podium-card>img,.podium-fallback{grid-column:1/2;width:34px;height:34px;border-radius:10px}
+ .podium-rank{margin:-5px 0 0 -5px;font-size:7px}
+ .podium-copy{grid-column:2/3}
+ .podium-copy b{font-size:9px}
+ .podium-copy small{font-size:7px}
+ .podium-number{grid-column:2/3;font-size:14px}
+}
+@media(max-width:360px){.podium-copy b{font-size:8px}.podium-card{padding:7px;gap:4px 6px}}
+
 </style>
 </head>
 <body data-view="ranking">
@@ -483,7 +509,8 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 <section class="panel" id="rankingPanel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="date-strip-shell"><span class="date-strip-label">日期</span><div class="date-strip" id="dateStrip" role="group" aria-label="横向滑动选择榜单日期"></div></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
+<div class="top-podium" id="topPodium" aria-label="当前榜单前三名"></div>
+<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
 <section class="panel mi-panel" id="marketRadar">
@@ -722,18 +749,18 @@ function renderHighlights(snap){
  cards.push('<article class="spotlight-card"><div class="spotlight-kicker">LEADING GENRE · 收录最多类型</div><strong class="spotlight-value">'+(genre?esc(genre.tag):"暂无")+'</strong><div class="spotlight-caption">'+(genre?genre.count+" 款 · 当前 Top 10 平均排名 #"+genre.avg.toFixed(1):"当前榜单暂无可归类游戏")+'</div></article>');
  root.innerHTML=cards.join("");
 }
+function renderPodium(snap){
+ const root=$("#topPodium"),games=(snap?.games||[]).slice(0,3);
+ if(!root)return;
+ if(!games.length){root.innerHTML="";return}
+ root.innerHTML=games.map((g,i)=>{
+  const medals=["01","02","03"],image=g.image?'<img src="'+esc(g.image)+'" alt="" loading="lazy">':'<span class="podium-fallback">G</span>';
+  return '<article class="podium-card podium-'+(i+1)+'"><div class="podium-rank">'+medals[i]+'</div>'+image+'<div class="podium-copy"><b>'+esc(g.name)+'</b><small>'+esc(g.developer||"开发者信息未提供")+'</small></div><strong class="podium-number">#'+g.rank+'</strong></article>';
+ }).join("");
+}
 function renderList(){
- const snap=chosen(),q=$("#search").value.trim().toLowerCase(),filter=$("#movementFilter").value;
- let list=(snap?.games||[]).filter(g=>(g.name+" "+g.developer).toLowerCase().includes(q));
- list=list.filter(g=>{const m=movement(g,snap);return filter==="all"||(filter==="up"&&m.kind==="change"&&m.value>0)||(filter==="down"&&m.kind==="change"&&m.value<0)||(filter==="new"&&m.kind==="new")||(filter==="same"&&m.kind==="change"&&m.value===0)});
- const sort=$("#sort").value;
- if(sort!=="rank")list.sort((a,b)=>{
-  const x=movement(a,snap),y=movement(b,snap);
-  if(x.kind!=="change"&&y.kind==="change")return 1;
-  if(y.kind!=="change"&&x.kind==="change")return -1;
-  if(x.kind!=="change"&&y.kind!=="change")return 0;
-  return sort==="rise"?y.value-x.value:x.value-y.value;
- });
+ const snap=chosen(),q=$("#search").value.trim().toLowerCase();
+ const list=(snap?.games||[]).filter(g=>(g.name+" "+g.developer).toLowerCase().includes(q));
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
   const m=movement(g,snap),mv=m.kind==="new"?'<small class="up">NEW</small>':m.kind==="change"&&m.value>0?'<small class="up">↑ '+m.value+'</small>':m.kind==="change"&&m.value<0?'<small class="down">↓ '+Math.abs(m.value)+'</small>':'';
@@ -764,10 +791,9 @@ function render(){
  const dates=snapshots(S.board).slice().reverse();
  $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong></button>').join(""):'<span class="empty">暂无历史日期</span>';
  const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
- $("#movementFilter").value=$("#movementFilter").value||"all";
 
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMarketIntelligence(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
+ renderMarketIntelligence(snap);renderHighlights(snap);renderPodium(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
 }
 
 function setAppView(view){
@@ -854,8 +880,6 @@ async function loadAll(){
 document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{const selected=S.selected;S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.some(x=>x.date===selected)?selected:(arr.length?arr.at(-1).date:"");S.open=null;render()});
  $("#dateStrip").onclick=e=>{const chip=e.target.closest("[data-date]");if(!chip)return;S.selected=chip.dataset.date;S.open=null;render()};
 $("#search").oninput=()=>{renderList()};
-$("#sort").onchange=()=>renderList();
-$("#movementFilter").onchange=()=>{renderList()};
 
 $("#trendGame").onchange=()=>renderAdvancedAnalytics(chosen());
 $("#refreshData").onclick=()=>loadAll();
