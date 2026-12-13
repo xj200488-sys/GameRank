@@ -68,7 +68,7 @@ async def main():
             assert "us-ios-free" in download.suggested_filename
             assert us["date"] in download.suggested_filename
 
-            await page.locator("#movementFilter").select_option("all")
+            assert await page.locator("#topPodium .podium-card").count() == 3
             await page.locator('[data-chart="paid"]').click()
             await page.wait_for_function(
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
