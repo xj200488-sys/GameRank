@@ -128,3 +128,10 @@
 @media(prefers-reduced-motion:reduce){
  .product-view,.product-tab,.home-podium-card,.home-story-card{animation:none!important;transition:none!important}
 }
+
+/* Re-enable legacy panels inside their new, intentionally focused product views. */
+#view-movement .highlight-panel{display:block!important}
+#view-lab #advancedAnalytics,#view-lab #marketOpportunity,#view-lab #competitorCompare{display:block!important}
+#view-lab #advancedAnalytics .analytics-card:not(.wide){display:block}
+#view-lab #advancedAnalytics .analytics-grid{display:grid}
+#view-lab #advancedAnalytics .analytics-card.wide{width:auto;margin:0}
