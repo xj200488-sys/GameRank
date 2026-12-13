@@ -8,38 +8,49 @@ GameRank tracks the United States iPhone App Store Games charts: Top Free and To
 - Requests up to 20 entries per chart; at least 10 valid entries are required.
 - Daily JSON snapshots are saved in the repository.
 - Website supports chart switching, date selection, rank movement, source and update timestamps.
-- GitHub Actions runs the collector daily and commits new snapshots; GitHub Pages serves the static site.
+- GitHub Actions runs the official Apple RSS collector daily; GitHub Pages serves the static site.
 
-## Data source and collection
-Apple public RSS:
+## Data sources and collection policy
+
+### Primary source: official Apple RSS (automated)
 - US Top Free: https://itunes.apple.com/us/rss/topfreeapplications/limit=20/genre=6014/json
 - US Top Paid: https://itunes.apple.com/us/rss/toppaidapplications/limit=20/genre=6014/json
 
-Collector: scripts/collect.py  
-Latest snapshot: data/latest-us.json  
-History: data/history-us.json
+Collector: `scripts/collect.py`  
+Latest snapshot: `data/latest-us.json`  
+History: `data/history-us.json`
 
 The collector retries transient errors, validates app IDs, names, App Store URLs, duplicate IDs and chart size, and records source URL, fetch time, feed update time, entry count and SHA-256. JSON files are written atomically.
 
-## Historical coverage status (audited 2026-12-13)
-Both charts have 29 archived dates overall. The latest seven calendar dates (2026-12-07 through 2026-12-13) are not continuous: only 2026-12-11 and 2026-12-13 have stored observations. The assignment's continuous seven-day requirement is therefore NOT YET MET. Apple RSS has no arbitrary historical-date parameter. Missing dates are not fabricated; successful daily runs will accumulate real history prospectively. Third-party archives are not bulk-imported unless authenticity and reuse permission are verified.
+### Missing historical dates: manual single-page entry
+Apple RSS provides the current chart, not arbitrary past dates. For a missing date, an operator may open the relevant public historical chart page, manually transcribe only the required Top 10 entries, and add them to `data/history-us.json`. GameRank does not run a third-party bulk scraper or automated archive downloader.
+
+Every manually entered chart must carry provenance identifying it as `manual_single_page_entry`, including the original page URL, the date represented, and the time entered. Do not infer missing ranks or reuse today's chart as historical data. If a reliable page for a date cannot be found, leave that chart missing and explain the gap.
+
+Previously imported PastCharts snapshots remain identifiable by their original provenance; the automated PastCharts backfill has been removed. They are not used for ongoing collection.
+
+See `docs/MANUAL_HISTORY_GUIDE.md` for the JSON format and safe entry procedure.
+
+## Historical coverage status
+Coverage is date-specific and must be recalculated from `data/history-us.json`. The latest seven calendar dates are not considered complete until both Free and Paid charts have at least 10 validated entries for every date. Missing dates are never fabricated.
 
 ## Automation
-Workflow: .github/workflows/gamerank-daily.yml
+Workflow: `.github/workflows/gamerank-daily.yml`
 - Scheduled daily at 15:30 UTC; manual workflow dispatch is also available.
-- Runs unit tests before collection.
-- Collects US Top Free and Top Paid.
+- Runs unit and frontend tests before collection.
+- Collects only US Top Free and Top Paid from Apple's official RSS.
 - Commits JSON snapshots and retains up to 90 dated snapshots.
+- Does not access third-party historical archives.
 
 ## Tests
-Run: python -m unittest discover -s tests -v
+Run: `python -m unittest discover -s tests -v`
 
 ## Website
 https://xj200488-sys.github.io/GameRank/
 
 ## Submission materials
 - Website link: above.
-- Explanation: docs/ASSIGNMENT_REPORT.md and docs/SOURCE_AUDIT.md.
-- One-minute recording: follow docs/DEMO_SCRIPT.md and record a walkthrough under 60 seconds.
+- Explanation: `docs/ASSIGNMENT_REPORT.md` and `docs/SOURCE_AUDIT.md`.
+- One-minute recording: follow `docs/DEMO_SCRIPT.md` and record a walkthrough under 60 seconds.
 
 Rank is the public store chart position, not downloads, revenue, active users or market share. GameRank is independent and is not affiliated with Apple.
