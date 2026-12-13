@@ -104,7 +104,7 @@ async def main():
             assert await page.locator("#competitorA option").count() >= 2
             assert await page.locator("#competitorB option").count() >= 2
             await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
-            await page.locator("#competitorB").select_option(label=us["free"][1]["name"])
+            await page.locator("#competitorB").select_option(label=us["free"][2]["name"])
             assert us["free"][0]["name"] in await page.locator("#competitorResult").inner_text()
             assert us["free"][1]["name"] in await page.locator("#competitorResult").inner_text()
             assert await page.locator("#opportunityList .mi-op-row").count() >= 2
