@@ -30,8 +30,9 @@ class FrontendContractTests(unittest.TestCase):
             "PastCharts 月度 CSV 归档",
             "来源说明",
             "AppWinners 原始历史归档",
-            "https://appwinners.eu/charts/ios/",
-            "GameRank 暂不批量复制其完整榜单",
+            "/charts/ios/us/free/games/archive",
+            "/charts/ios/us/paid/all/archive",
+            "授权说明：仅人工核验单页，不批量复制完整榜单。",
             "daydot",
         ):
             self.assertIn(feature, html)
@@ -40,7 +41,7 @@ class FrontendContractTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
         self.assertIn("/limit=10/genre=6014/json", html)
-        self.assertIn("/limit=20/genre={GENRE_ID}/json", collector)
+        self.assertIn("limit={CHART_LIMIT}/genre={GENRE_ID}", collector)
         self.assertIn("if len(apps) != CHART_LIMIT:", collector)
         self.assertIn("真实展示条目 / Top 10", html)
         self.assertIn(".slice(0,10)", html)
