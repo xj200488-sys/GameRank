@@ -44,8 +44,15 @@ Workflow: `.github/workflows/gamerank-daily.yml`
 - Commits JSON snapshots and retains up to 90 dated snapshots.
 - Does not access third-party historical archives.
 
+## Four-view product experience
+The interface is organized around four focused views:
+1. **Daily Overview** — a date-aware brief with biggest climber/drop, new Top 10 entries, snapshot coverage, the selected-date podium, and a seven-day rank-race chart.
+2. **Rankings** — Free/Paid switching, real snapshot-date selection, Top 10 artwork, searchable titles/developers, expandable rank history, source provenance, and CSV export.
+3. **Ranking Race** — a seven-calendar-day bump chart with game highlighting, date scrubbing, and replay through actual saved snapshot dates. Missing snapshot dates and out-of-Top-10 observations create gaps; replay is not live or intraday data.
+4. **Game Lab** — single-game seven-day trend, observed lifecycle, same-chart two-game comparison, genre observations, and seven-day Top 10 seat summaries.
+
 ## Market intelligence modules
-The homepage also includes:
+The movement and research views also include:
 1. **Market movement radar** — compares the selected chart with the previous calendar day's same-chart snapshot; missing dates suspend movement claims.
 2. **Competitor comparison** — compares two games from the same selected chart using observed rank, best observed rank, sample count and seven-calendar-day rank traces.
 3. **Market opportunity discovery** — compares genre seat counts between available snapshots in the seven-calendar-day window.
