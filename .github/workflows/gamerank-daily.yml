@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/collect.py"\n      - "scripts/enrich_artwork.py"
+      - "scripts/collect.py"
+      - "scripts/enrich_artwork.py"
       - ".github/workflows/gamerank-daily.yml"
   workflow_dispatch:
   schedule:
@@ -34,6 +35,8 @@ jobs:
           python scripts/quality_test.py
       - name: Collect current US Apple App Store Games Top Free and Top Paid
         run: python scripts/collect.py
+      - name: Fill missing game icons from Apple's public lookup API
+        run: python scripts/enrich_artwork.py
       - name: Commit verified Apple RSS snapshots
         run: |
           git config user.name "github-actions[bot]"
