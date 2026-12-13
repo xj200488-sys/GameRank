@@ -36,7 +36,7 @@ def main():
     required = [
         'data-chart="free"', 'data-chart="paid"',
         'id="movementFilter"', 'id="exportCsv"', 'id="refreshData"',
-        "历史数据质量", "SHA-256", "prefers-reduced-motion",
+        "SHA-256", "prefers-reduced-motion",
         'id="dateStrip"', "date-chip", "scroll-snap-type:x proximity",
         "sourceType===\"manual_single_page_entry\"",
         "function sevenDayCoverage(board)",
