@@ -10990,7 +10990,7 @@
   },
   {
     "date": "2026-12-07",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-13T13:01:00+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -11092,7 +11092,98 @@
         "category": "Games"
       }
     ],
-    "paid": [],
+    "paid": [
+      {
+        "id": "479516143",
+        "rank": 1,
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/id479516143",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "623592465",
+        "rank": 2,
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/id623592465",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1118115766",
+        "rank": 3,
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id1118115766",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "625334537",
+        "rank": 4,
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/id625334537",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "525818839",
+        "rank": 5,
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id525818839",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "763692274",
+        "rank": 6,
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id763692274",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502453075",
+        "rank": 7,
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/id6502453075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477966166",
+        "rank": 8,
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1477966166",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6833548041",
+        "rank": 9,
+        "name": "Zombies Aren't Real",
+        "artist": "Jordan O'Leary",
+        "url": "https://apps.apple.com/us/app/id6833548041",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1406710800",
+        "rank": 10,
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/id1406710800",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
     "provenance": {
       "free": {
         "provider": "AppWinners",
@@ -11108,12 +11199,27 @@
         "entry_count": 10,
         "stored_limit": 10,
         "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      },
+      "paid": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/paid/all/archive",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Paid",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the project owner's supplied AppWinners US Top Paid Games rankings for this date. The archive page is recorded as the source entry point; no automated third-party crawling was performed. App Store IDs matched against existing project metadata."
       }
     }
   },
   {
     "date": "2026-12-08",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-13T13:01:00+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -11215,7 +11321,98 @@
         "category": "Games"
       }
     ],
-    "paid": [],
+    "paid": [
+      {
+        "id": "479516143",
+        "rank": 1,
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/id479516143",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "623592465",
+        "rank": 2,
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/id623592465",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1118115766",
+        "rank": 3,
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id1118115766",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "625334537",
+        "rank": 4,
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/id625334537",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "525818839",
+        "rank": 5,
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id525818839",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502453075",
+        "rank": 6,
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/id6502453075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "763692274",
+        "rank": 7,
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id763692274",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1406710800",
+        "rank": 8,
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/id1406710800",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6833548041",
+        "rank": 9,
+        "name": "Zombies Aren't Real",
+        "artist": "Jordan O'Leary",
+        "url": "https://apps.apple.com/us/app/id6833548041",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477966166",
+        "rank": 10,
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1477966166",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
     "provenance": {
       "free": {
         "provider": "AppWinners",
@@ -11231,12 +11428,27 @@
         "entry_count": 10,
         "stored_limit": 10,
         "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      },
+      "paid": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/paid/all/archive",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Paid",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the project owner's supplied AppWinners US Top Paid Games rankings for this date. The archive page is recorded as the source entry point; no automated third-party crawling was performed. App Store IDs matched against existing project metadata."
       }
     }
   },
   {
     "date": "2026-12-09",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-13T13:01:00+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -11338,7 +11550,98 @@
         "category": "Games"
       }
     ],
-    "paid": [],
+    "paid": [
+      {
+        "id": "479516143",
+        "rank": 1,
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/id479516143",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "623592465",
+        "rank": 2,
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/id623592465",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1118115766",
+        "rank": 3,
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id1118115766",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "525818839",
+        "rank": 4,
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id525818839",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "625334537",
+        "rank": 5,
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/id625334537",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "575154654",
+        "rank": 6,
+        "name": "Pou",
+        "artist": "Zakeh Limited",
+        "url": "https://apps.apple.com/us/app/id575154654",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502453075",
+        "rank": 7,
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/id6502453075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "763692274",
+        "rank": 8,
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id763692274",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1406710800",
+        "rank": 9,
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/id1406710800",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477966166",
+        "rank": 10,
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1477966166",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
     "provenance": {
       "free": {
         "provider": "AppWinners",
@@ -11354,12 +11657,27 @@
         "entry_count": 10,
         "stored_limit": 10,
         "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      },
+      "paid": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/paid/all/archive",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Paid",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the project owner's supplied AppWinners US Top Paid Games rankings for this date. The archive page is recorded as the source entry point; no automated third-party crawling was performed. App Store IDs matched against existing project metadata."
       }
     }
   },
   {
     "date": "2026-12-10",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-13T13:01:00+08:00",
     "market": {
       "country": "United States",
       "country_code": "us",
@@ -11461,7 +11779,98 @@
         "category": "Games"
       }
     ],
-    "paid": [],
+    "paid": [
+      {
+        "id": "479516143",
+        "rank": 1,
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/id479516143",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "623592465",
+        "rank": 2,
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/id623592465",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1118115766",
+        "rank": 3,
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/id1118115766",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "525818839",
+        "rank": 4,
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/id525818839",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "625334537",
+        "rank": 5,
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/id625334537",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "575154654",
+        "rank": 6,
+        "name": "Pou",
+        "artist": "Zakeh Limited",
+        "url": "https://apps.apple.com/us/app/id575154654",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6502453075",
+        "rank": 7,
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/id6502453075",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "763692274",
+        "rank": 8,
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/id763692274",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1406710800",
+        "rank": 9,
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/id1406710800",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "1477966166",
+        "rank": 10,
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/id1477966166",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
     "provenance": {
       "free": {
         "provider": "AppWinners",
@@ -11477,6 +11886,21 @@
         "entry_count": 10,
         "stored_limit": 10,
         "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      },
+      "paid": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/paid/all/archive",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Paid",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the project owner's supplied AppWinners US Top Paid Games rankings for this date. The archive page is recorded as the source entry point; no automated third-party crawling was performed. App Store IDs matched against existing project metadata."
       }
     }
   },
