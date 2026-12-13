@@ -98,6 +98,19 @@ async def main():
             await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
+            # New integrated intelligence modules are interactive and derived from snapshots.
+            await page.locator("#marketRadar").scroll_into_view_if_needed()
+            await page.locator("#radarList").wait_for(timeout=5000)
+            assert await page.locator("#competitorA option").count() >= 2
+            assert await page.locator("#competitorB option").count() >= 2
+            await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
+            await page.locator("#competitorB").select_option(label=us["free"][1]["name"])
+            assert us["free"][0]["name"] in await page.locator("#competitorResult").inner_text()
+            assert us["free"][1]["name"] in await page.locator("#competitorResult").inner_text()
+            assert await page.locator("#opportunityList .mi-op-row").count() >= 2
+            if await page.locator("#radarList [data-mi-compare]").count():
+                await page.locator("#radarList [data-mi-compare]").first.click()
+                assert await page.locator("#competitorCompare").is_visible()
             await page.locator("#refreshData").click()
             await page.locator("#refreshData").wait_for(state="visible")
             await page.wait_for_function(
