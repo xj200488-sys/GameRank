@@ -858,7 +858,7 @@ body[data-view="trend"] #advancedAnalytics{display:block!important}
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
 <div class="date-strip-shell"><span class="date-strip-label">日期</span><div class="date-strip" id="dateStrip" role="group" aria-label="横向滑动选择榜单日期"></div></div>
 <div class="top-podium" id="topPodium" aria-label="当前榜单前三名"></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
+<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button" title="重新从已部署的 JSON 快照载入数据，不会立即触发 GitHub Actions 采集">重新载入数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 <div class="panel source-panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></div>
 </section>
@@ -1194,20 +1194,25 @@ function renderList(){
   el.onkeydown=e=>{if((e.key==="Enter"||e.key===" "||e.code==="Space")&&e.target===el){e.preventDefault();toggle()}};
  });
 }
+function sourceProviderLabel(snap){
+ const src=snap?.source||null,note=String(src?.source_note||"");
+ if(src?.source_type==="manual_single_page_entry"&&S.chart==="paid"&&/project owner's supplied|项目提供/i.test(note))return "项目提供的历史排名清单";
+ return src?.provider||"来源信息缺失";
+}
 function renderSource(snap){
- const src=snap?.source||null,provider=src?.provider||"来源信息缺失";
- const fetched=src?.fetched_at||snap?.updated_at||"暂无记录";
- const endpoint=src?.endpoint||"";
- const sourceType=src?.source_type||"unknown";
- const archiveNote=sourceType==="manual_single_page_entry"?"该历史榜单由人工从单个公开历史页面转录；不是 Apple 实时 RSS 数据。":sourceType==="pastcharts_monthly_archive"?"该历史日期来自 PastCharts 月度 CSV 归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="pastcharts_daily_archive"?"该历史日期来自 PastCharts 每日归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="apple_official_rss"?"该日期来自 Apple App Store 官方公开 RSS 榜单接口。":"来源类型缺失，不能将此记录视为已验证的 Apple 官方数据。";
- const digest=src?.sha256?src.sha256.slice(0,16)+"…":"当前快照未提供摘要";
- const feedTime=src?.feed_updated_at||"来源未提供更新时间";
+ const src=snap?.source||null,provider=src?.provider||"来源信息缺失",providerLabel=sourceProviderLabel(snap);
+ const fetched=src?.fetched_at||snap?.updated_at||"暂无记录",endpoint=src?.endpoint||"",sourceType=src?.source_type||"unknown";
+ const archiveNote=sourceType==="manual_single_page_entry"?"该历史榜单为人工整理记录；不是 Apple 实时 RSS 数据。":sourceType==="pastcharts_monthly_archive"?"该历史日期来自 PastCharts 月度 CSV 归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="pastcharts_daily_archive"?"该历史日期来自 PastCharts 每日归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="apple_official_rss"?"该日期来自 Apple App Store 官方公开 RSS 榜单接口。":"来源类型缺失，不能将此记录视为已验证的 Apple 官方数据。";
+ const digest=src?.sha256?src.sha256.slice(0,16)+"…":"当前快照未提供摘要",feedTime=src?.feed_updated_at||"来源未提供更新时间";
  const appWinnersArchive=S.chart==="free"?"https://appwinners.eu/charts/ios/us/free/games/archive":"https://appwinners.eu/charts/ios/us/paid/all/archive";
- const archiveLink=provider==="AppWinners"?'外部历史核验：<a href="'+esc(appWinnersArchive)+'" target="_blank" rel="noopener">AppWinners 原始历史归档'+(S.chart==="paid"?"（付费总榜，需筛选 Games）":"")+' ↗</a><br>授权说明：仅人工核验单页，不批量复制完整榜单。<br>':'';
- $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>'+(endpoint?'来源链接：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>':'原始来源链接缺失<br>')+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
+ const archiveText=providerLabel==="项目提供的历史排名清单"?"AppWinners 归档入口（非日期专属核验页）":"AppWinners 历史归档入口"+(S.chart==="paid"?"（付费总榜，需筛选 Games）":"");
+ const archiveLink=provider==="AppWinners"?'外部参考入口：<a href="'+esc(appWinnersArchive)+'" target="_blank" rel="noopener">'+archiveText+' ↗</a><br>授权说明：仅人工核验单页，不批量复制完整榜单。<br>':'';
+ $("#sourceInfo").innerHTML='<strong>'+esc(providerLabel)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>'+(endpoint?'来源链接：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>':'原始来源链接缺失<br>')+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+'<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
 }
 function render(){
- const snap=chosen(),cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
+ const snap=chosen();
+ renderSource(snap);
+ const cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
  $("#listTitle").textContent=cfg.label+" "+label+"游戏榜";
  $("#listSubtitle").textContent="App Store · Games · "+(S.chart==="free"?"Top Free":"Top Paid");
  $("#snapshotLabel").textContent=snap?"数据日期 · "+snap.date:"该日期无数据";
@@ -1216,7 +1221,7 @@ function render(){
  const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
 
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMarketIntelligence(snap);renderHighlights(snap);renderPodium(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
+ renderMarketIntelligence(snap);renderHighlights(snap);renderPodium(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);
 }
 
 function setAppView(view){
@@ -1296,7 +1301,7 @@ async function loadAll(){
  const connected=Object.values(S.all).filter(x=>x.history.length).length;
  S.lastLoaded=new Date().toLocaleString("zh-CN");
  $("#status").textContent=connected?"● 美国区数据已连接":"● 暂无可用数据";
- S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="刷新数据";
+ S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="重新载入数据";
  render();
 }
 
