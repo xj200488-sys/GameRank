@@ -958,7 +958,8 @@ function renderHighlights(snap){
   const x=falling[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+esc(x.game.name)+'</strong><div class="spotlight-caption"><span class="spotlight-move down">↓ '+Math.abs(x.value)+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
  }else cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+(prev?"暂无下降":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?"当前 Top 10 没有排名下降的游戏":"需要前一自然日的真实快照")+'</div></article>');
  cards.push('<article class="spotlight-card"><div class="spotlight-kicker">NEW ENTRIES · 新进 Top 10</div><strong class="spotlight-value">'+(prev?entrants.length+" 款":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?(entrants.length?entrants.slice(0,2).map(x=>esc(x.game.name)).join("、"):"本日没有新进榜游戏"):"需要前一自然日的真实快照")+'</div></article>');
- cards.push('<article class="spotlight-card"><div class="spotlight-kicker">LEADING GENRE · 收录最多类型</div><strong class="spotlight-value">'+(genre?esc(genre.tag):"暂无")+'</strong><div class="spotlight-caption">'+(genre?genre.count+" 款 · 当前 Top 10 平均排名 #"+genre.avg.toFixed(1):"当前榜单暂无可归类游戏")+'</div></article>');
+ const stable=changes.filter(x=>x.kind==="change"&&x.value===0);
+ cards.push('<article class="spotlight-card"><div class="spotlight-kicker">STEADY GAMES · 稳定游戏</div><strong class="spotlight-value">'+(prev?stable.length+" 款":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?(stable.length?stable.slice(0,2).map(x=>esc(x.game.name)).join("、"):"本日没有名次持平的游戏"):"需要前一自然日的真实快照")+'</div></article>');
  root.innerHTML=cards.join("");
 }
 function coverMarkup(g,kind){
