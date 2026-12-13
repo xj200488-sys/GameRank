@@ -496,13 +496,42 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 }
 @media(max-width:360px){.podium-copy b{font-size:8px}.podium-card{padding:7px;gap:4px 6px}}
 
+
+/* Deep redesign: make the three views reveal meaningful analysis instead of hiding it. */
+body[data-view="movement"] #rankingPanel~.panel.highlight-panel:not(#marketRadar):not(#competitorCompare){display:block!important;animation:viewIn .32s ease both}
+body[data-view="movement"] #rankingPanel~.panel#marketRadar{display:block!important}
+body[data-view="compare"] #rankingPanel~.panel#advancedAnalytics:not(#marketRadar):not(#competitorCompare){display:block!important;animation:viewIn .32s ease both}
+body[data-view="compare"] #advancedAnalytics .analytics-card:not(.wide){display:none!important}
+body[data-view="compare"] #advancedAnalytics .analytics-grid{display:block}
+body[data-view="compare"] #advancedAnalytics .analytics-card.wide{width:100%;margin:0}
+body[data-view="compare"] #advancedAnalytics .rank-chart{width:100%;height:auto;min-height:170px;display:block}
+body[data-view="compare"] #advancedAnalytics .trend-states{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+body[data-view="compare"] #advancedAnalytics .trend-state{min-width:0;text-align:center;padding:8px 3px;border:1px solid #eceaf4;border-radius:10px;background:#fff}
+body[data-view="compare"] #advancedAnalytics .trend-state b{display:block;font-size:10px;color:#777b89}
+body[data-view="compare"] #advancedAnalytics .trend-state span{display:block;margin-top:4px;font-size:9px;font-weight:800;color:#51449f;overflow-wrap:anywhere}
+#advancedAnalytics .trend-toolbar select{max-width:100%;min-width:0}
+#advancedAnalytics .trend-legend{line-height:1.65}
+.highlight-panel{margin:10px 0 14px}
+.highlight-panel .spotlight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.highlight-panel .spotlight-card{min-width:0;padding:13px;border:1px solid #eceaf4;border-radius:14px;background:linear-gradient(145deg,#fff,#faf9ff)}
+.highlight-panel .spotlight-value{display:block;margin:8px 0 5px;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.highlight-panel .spotlight-caption{font-size:11px;line-height:1.55}
+@media(max-width:420px){
+ .highlight-panel .spotlight-grid{gap:7px}
+ .highlight-panel .spotlight-card{padding:10px}
+ .highlight-panel .spotlight-value{font-size:14px}
+ body[data-view="compare"] #advancedAnalytics .trend-state{padding:7px 1px}
+ body[data-view="compare"] #advancedAnalytics .trend-state b{font-size:9px}
+ body[data-view="compare"] #advancedAnalytics .trend-state span{font-size:8px}
+}
+
 </style>
 </head>
 <body data-view="ranking">
 <div class="wrap">
 <span id="status" hidden>● 正在读取数据</span>
 <section class="hero" aria-label="GameRank 美区 App Store 游戏排行榜"><div class="hero-brand"><span class="hero-mark">G</span><span>GameRank</span><small>APP STORE INTELLIGENCE</small></div><div class="eyebrow">UNITED STATES · iOS GAMES</div><h1 class="hero-title"><span class="hero-title-platform">美区 App Store</span><span class="hero-title-cn">游戏排行榜</span></h1><div class="hero-meta"><span>免费榜 · 付费榜 TOP 10</span><i></i><span>每日更新</span></div></section>
-<nav class="view-tabs" aria-label="页面视图"><button type="button" class="view-tab active" data-view="ranking">排行榜</button><button type="button" class="view-tab" data-view="movement">排名变化</button><button type="button" class="view-tab" data-view="compare">游戏对比</button></nav><div class="chart-switch" aria-label="选择榜单类型">
+<nav class="view-tabs" aria-label="页面视图"><button type="button" class="view-tab active" data-view="ranking">排行榜</button><button type="button" class="view-tab" data-view="movement">排名变化</button><button type="button" class="view-tab" data-view="compare">七日趋势</button></nav><div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
@@ -514,6 +543,10 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 <div class="panel source-panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></div>
 </section>
+<section class="panel highlight-panel">
+<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
+<div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
+</section>
 <section class="panel mi-panel" id="marketRadar">
 <div class="panelhead"><div><div class="mi-kicker">01 · MARKET MOVEMENT</div><h2>市场异动雷达</h2><p>识别排名变化、新进 Top 10 与同类型集中上升；只比较相邻自然日均有快照的数据。</p></div><span class="mi-meta" id="radarMeta"></span></div>
 <div class="mi-radar-grid"><div class="mi-card"><div class="mi-signal-list" id="radarList"><div class="mi-empty">正在扫描榜单变化…</div></div></div><aside class="mi-side-note"><small>MARKET SIGNAL</small><b id="radarCluster">等待历史数据加载</b><p>异动信号来自公开榜单排名，不代表下载量、收入或市场份额变化。缺少前一自然日快照时不会推断。</p></aside></div>
@@ -522,15 +555,6 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 <div class="panelhead"><div><div class="mi-kicker">02 · COMPETITIVE INTELLIGENCE</div><h2>游戏竞品对比</h2><p>选择两款游戏，比较当前排名、历史最佳与最近七个自然日的真实榜单轨迹。</p></div><span class="mi-meta">同一榜单口径</span></div>
 <div class="mi-card"><div class="mi-compare-controls"><div class="mi-select-wrap"><label for="competitorA">游戏 A</label><select id="competitorA"></select></div><span class="mi-vs">VS</span><div class="mi-select-wrap"><label for="competitorB">游戏 B</label><select id="competitorB"></select></div></div><div id="competitorResult"><div class="mi-empty">正在准备竞品数据…</div></div></div>
 </section>
-<section class="panel mi-panel" id="marketOpportunity">
-<div class="panelhead"><div><div class="mi-kicker">03 · MARKET OPPORTUNITY</div><h2>市场机会发现</h2><p>观察近七个自然日实际采集快照中，各游戏类型在免费榜与付费榜的席位分布变化。</p></div><span class="mi-meta" id="opportunityMeta"></span></div>
-<div class="mi-card"><div id="opportunityList"><div class="mi-empty">正在汇总类型机会…</div></div></div>
-</section>
-<section class="panel highlight-panel">
-<div class="panelhead"><div><h2>今日焦点</h2><p id="highlightSubtitle">从真实榜单变化中，快速发现值得关注的游戏</p></div><span class="hint">DAILY SPOTLIGHT</span></div>
-<div class="spotlight-grid" id="spotlights"><div class="empty">正在分析当前榜单…</div></div>
-</section>
-
 <section class="panel" id="advancedAnalytics">
 <div class="panelhead"><div><h2>游戏生命周期与趋势</h2><p>从历史快照追踪在榜连续性、历史最佳排名与近期变化</p></div><span class="hint">RANK INTELLIGENCE</span></div>
 <div class="analytics-grid">
@@ -544,6 +568,13 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 </div>
 <div class="trend-legend">口径说明：连续在榜只计算日期连续且该游戏每日均出现在采集 Top 10 的天数；历史最佳排名仅代表仓库已保存快照中的最佳名次。七日图遇到缺档或未进入 Top 10 时会断线，不将其伪装成第 11 名。</div>
 </section>
+<section class="panel mi-panel" id="marketOpportunity">
+<div class="panelhead"><div><div class="mi-kicker">03 · MARKET OPPORTUNITY</div><h2>市场机会发现</h2><p>观察近七个自然日实际采集快照中，各游戏类型在免费榜与付费榜的席位分布变化。</p></div><span class="mi-meta" id="opportunityMeta"></span></div>
+<div class="mi-card"><div id="opportunityList"><div class="mi-empty">正在汇总类型机会…</div></div></div>
+</section>
+
+
+
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 
 
@@ -712,9 +743,16 @@ function renderAdvancedAnalytics(snap){
   surge.innerHTML=risers.length?risers.map((x,i)=>'<div class="surge-row"><span class="surge-rank">'+(i+1)+'</span><div><div class="surge-name">'+esc(x.game.name)+'</div><div class="surge-sub">当前排名 #'+x.game.rank+'</div></div><span class="surge-delta">↑ '+x.value+' 位</span></div>').join(""):'<div class="analytics-empty">前一自然日没有可比较的排名上升游戏。</div>';
  }
  const currentId=select.value;
- select.innerHTML=games.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join("");
- if(games.some(g=>g.id===currentId))select.value=currentId;
- const chosenGame=games.find(g=>g.id===select.value)||games[0];
+ const catalogMap=new Map();
+ all.forEach(day=>day.games.forEach(g=>catalogMap.set(g.id,g)));
+ const catalog=[...catalogMap.values()].sort((a,b)=>{
+  const ai=games.findIndex(g=>g.id===a.id),bi=games.findIndex(g=>g.id===b.id);
+  if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);
+  return a.name.localeCompare(b.name);
+ });
+ select.innerHTML=catalog.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join("");
+ if(catalog.some(g=>g.id===currentId))select.value=currentId;
+ const chosenGame=catalog.find(g=>g.id===select.value)||catalog[0];
  if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';return}
  const points=sevenDayPoints(chosenGame,snap);
  const coords=points.map((p,i)=>p.rank===null?null:{x:12+i*46.2,y:12+(p.rank-1)/9*100,rank:p.rank}).filter(Boolean);
@@ -726,7 +764,7 @@ function renderAdvancedAnalytics(snap){
  const dots=points.map((p,i)=>p.rank===null?'':'<circle cx="'+(12+i*46.2)+'" cy="'+(12+(p.rank-1)/9*100)+'" r="3.8" fill="#6658d8"><title>'+p.date+' · 第 '+p.rank+' 名</title></circle>').join("");
  const xlabels=points.map((p,i)=>'<text x="'+(12+i*46.2)+'" y="128" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
  chart.innerHTML='<svg class="rank-chart" viewBox="0 0 300 137" role="img" aria-label="'+esc(chosenGame.name)+' 最近七天排名走势">'+grid+paths+dots+xlabels+'</svg><div class="trend-states">'+points.map(p=>'<div class="trend-state"><b>'+p.date.slice(5)+'</b><span>'+p.state+'</span></div>').join("")+'</div>';
- desc.textContent=chosenGame.name+" · "+snap.date+" 向前七个自然日 · 纵轴为榜单名次（越靠上排名越高）";
+ desc.textContent=chosenGame.name+" · "+snap.date+" 向前七个自然日 · 可选择历史样本中的游戏 · 纵轴越靠上排名越高；断点代表未进 Top 10 或无快照";
 }
 
 function renderHighlights(snap){
