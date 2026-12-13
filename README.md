@@ -48,7 +48,7 @@ Workflow: `.github/workflows/gamerank-daily.yml`
 The homepage integrates three analysis modules using only the saved JSON snapshots:
 
 1. **Market movement radar** — compares the selected chart with the previous calendar day's same-chart snapshot; missing dates suspend movement claims. It highlights rank changes, new Top 10 entries, and same-genre upward clusters.
-2. **Competitor comparison** — choose two games from the saved Free/Paid Top 10 history. It compares the selected date's rank, best observed rank, observed sample count, and seven-calendar-day rank traces for the selected chart.
+2. **Competitor comparison** — choose two games from the currently selected Free or Paid Top 10 history, keeping both sides on the same chart. It compares the selected date's rank, best observed rank, observed sample count, and seven-calendar-day rank traces for the selected chart.
 3. **Market opportunity discovery** — compares genre seat counts between the first available and latest snapshots in the seven-calendar-day window, separately for Free and Paid charts.
 
 These are descriptive Top 10 sample indicators, not estimates of downloads, revenue, user activity, or market share. Genre labels are project classifications, not Apple's official taxonomy. Missing snapshots and games outside the Top 10 are shown as gaps, never imputed. Developer/publisher labels use the App Store artist field as a clue and are not verified corporate-group mappings.
