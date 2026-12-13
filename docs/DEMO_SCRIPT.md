@@ -1,38 +1,21 @@
 # GameRank — 1-minute Demo Script
 
-## Suggested screen recording
+**0–8 seconds — Introduction**  
+“GameRank tracks US iPhone App Store Games rankings with separate Top Free and Top Paid charts.”
 
-**0–8 seconds — Product overview**
-"GameRank tracks iPhone game chart positions in the US and China mainland, with separate free and paid charts."
+**8–18 seconds — Switch charts and dates**  
+Switch between Free and Paid, then select an available date. Explain that only dates with real stored observations are selectable.
 
-**8–20 seconds — Market and chart navigation**
-Switch US / China mainland, then Top Free / Top Paid. Point out that the selected date list only contains real snapshots for that chart.
+**18–32 seconds — Ranking and movement**  
+Search for a game, sort or filter by movement, and show the comparison with the previous calendar day when that snapshot exists.
 
-**20–32 seconds — Ranking analysis**
-Search for a game, sort by upward or downward movement, and filter new entries. Explain that daily movement is calculated only when the previous calendar day's snapshot exists.
+**32–45 seconds — Game detail**  
+Expand a game card to show its observed rank history and App Store link.
 
-**32–43 seconds — Game detail**
-Open a game card. Show its observed historical ranks, best and worst observed positions, sample count, and App Store link.
+**45–55 seconds — Data transparency**  
+Show data date, fetch timestamp, source endpoint, and seven-day coverage. Explicitly mention missing dates; do not claim 7/7 until the UI confirms it.
 
-**43–52 seconds — Cross-market comparison**
-Show the same-day comparison. Explain that matching uses the Apple app ID, not translated game names.
+**55–60 seconds — Architecture**  
+Briefly show GitHub Actions and the JSON snapshot directory.
 
-**52–60 seconds — Data transparency**
-Show the seven-day coverage indicators, provenance, and CSV export. State clearly that missing dates are not fabricated and rankings are not download or revenue estimates.
-
-## Evaluation talking points
-
-- Static front end served by GitHub Pages.
-- Scheduled data pipeline implemented with GitHub Actions.
-- Python collector validates source payloads and writes atomic JSON snapshots.
-- Tests cover data integrity, chart validation, and front-end contract.
-- Provenance and SHA-256 digests make snapshots auditable.
-- Historical coverage is reported honestly and improves as verified daily snapshots accumulate.
-
-## Before recording
-
-1. Open the live site and confirm the latest build is deployed.
-2. Select a chart with enough real dates to show a trend; do not imply a full week if coverage is incomplete.
-3. Check that the source timestamp and storefront match the selected view.
-4. Test CSV export once.
-5. Avoid showing a blank comparison as an error: it means there is no same-day snapshot or matching app ID.
+Before recording, open the live site, verify the latest successful workflow, and test CSV export. Recording must be under 60 seconds.
