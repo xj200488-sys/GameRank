@@ -4,138 +4,76 @@
 
 ## 一、项目简介
 
-GameRank 是一个追踪美国区 Apple App Store iPhone 游戏榜单的动态网页。项目包含两个榜单：
+GameRank 是一个美国区 Apple App Store iPhone 游戏榜单观察网页，包含免费榜（Top Free）和付费榜（Top Paid），每个榜单展示前 10 名。用户可以切换榜单和日期，查看游戏当前排名、较前一日的名次变化，以及最近七天的排名趋势。
 
-- 免费榜（Top Free）
-- 付费榜（Top Paid）
-
-每个榜单展示 Top 10，支持榜单切换、历史日期选择、游戏详情查看、前一日排名变化和七日趋势观察。界面按使用场景分为「排行榜」「排名变化」「七日趋势」三个视图。
-
-项目网页：https://xj200488-sys.github.io/GameRank/
-
-数据口径：榜单名次是 App Store 公开榜单位置，不代表下载量、收入、活跃用户或市场份额。「新进榜」仅表示新进入本项目观察的 Top 10，不代表该游戏此前完全没有上榜。
+在线地址：https://xj200488-sys.github.io/GameRank/
 
 ## 二、数据来源与取数方式
 
-### 2.1 日常自动数据：Apple 官方 RSS
+### 1. 日常数据来源
 
-项目的日常自动采集使用 Apple 公开 RSS：
+日常自动采集优先使用 Apple 公开 RSS 接口，数据范围为美国区（US）、iPhone/iOS、Games 分类（分类 ID：6014）。
 
-| 榜单 | 数据接口 |
-|---|---|
-| 美国区免费榜 | https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json |
-| 美国区付费榜 | https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json |
+- 免费榜：https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json
+- 付费榜：https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json
 
-数据范围为美国（US storefront）、iPhone/iOS、Games 分类，Apple 分类 ID 为 6014。
+### 2. 数据获取流程
 
-**取数流程：**
+项目使用 Python 脚本 `scripts/collect.py` 请求上述接口，分别获取两个榜单的前 10 条记录，并检查游戏名称、App ID、链接及重复数据。采集结果保存为 JSON 快照，同时记录数据来源和采集时间。
 
-1. GitHub Actions 定时启动 Python 采集脚本 `scripts/collect.py`。
-2. 脚本分别请求 Apple 免费榜和付费榜 RSS，每个榜单获取前 10 条。
-3. 对 App ID、游戏名称、App Store 链接和重复记录进行校验。
-4. 保存接口来源、采集时间、RSS 更新时间、记录数量及 SHA-256 摘要。
-5. 将结果写入 `data/latest-us.json` 和 `data/history-us.json`，提交到 GitHub 仓库。
-6. GitHub Pages 从仓库读取 JSON 数据并展示网页。
+游戏封面通过 `scripts/enrich_artwork.py` 调用 Apple 公开 iTunes Lookup API 获取。网页读取仓库中的 JSON 文件展示数据，不需要在用户浏览器中实时请求榜单接口。
 
-游戏封面通过 `scripts/enrich_artwork.py` 使用 Apple 公开 iTunes Lookup API 补齐。
+### 3. 历史数据来源说明
 
-### 2.2 历史数据来源
+Apple RSS 主要提供当前榜单，不能直接查询任意过去日期。因此，项目的七天历史数据由不同公开或已提供的记录整理而成，并保留来源标记：
 
-Apple RSS 只提供当前榜单，不能直接查询任意过去日期。因此，为满足连续七天观察的项目要求，历史记录使用了其他可追溯来源，并在数据中保留各自来源标记：
-
-| 日期 | 免费榜来源 | 付费榜来源 |
+| 日期 | 免费榜 | 付费榜 |
 |---|---|---|
-| 2026-12-07 | AppWinners 单日页面人工转录 | 项目提交者提供的当日排名清单 |
-| 2026-12-08 | AppWinners 单日页面人工转录 | 项目提交者提供的当日排名清单 |
-| 2026-12-09 | AppWinners 单日页面人工转录 | 项目提交者提供的当日排名清单 |
-| 2026-12-10 | AppWinners 单日页面人工转录 | 项目提交者提供的当日排名清单 |
-| 2026-12-11 | PastCharts 历史日档案 | PastCharts 月度 CSV 历史档案 |
-| 2026-12-12 | PastCharts 月度 CSV 历史档案 | PastCharts 月度 CSV 历史档案 |
+| 2026-12-07 至 12-10 | AppWinners 单日页面人工整理 | 项目提交者提供的当日排名清单 |
+| 2026-12-11 | PastCharts 历史日档案 | PastCharts 月度 CSV |
+| 2026-12-12 | PastCharts 月度 CSV | PastCharts 月度 CSV |
 | 2026-12-13 | Apple 官方美国区 RSS | Apple 官方美国区 RSS |
 
-**历史数据的真实性说明：**
+历史数据并非全部来自 Apple 官方接口，网页数据中保留了各日期对应的来源信息。尤其是 12 月 7 日至 10 日的部分付费榜记录，外部可追溯性有限，因此不将其标注为 Apple 官方数据。
 
-- 2026-12-07 至 2026-12-10 的免费榜由公开单日页面人工整理；对应付费榜来自项目提交者提供的排名清单。付费榜记录保留了 AppWinners 归档入口，但没有日期专属深链接，因此其外部可追溯性有限。
-- 2026-12-11 至 2026-12-12 的数据来自 PastCharts 历史档案，不是 Apple RSS 数据。
-- 2026-12-13 的数据来自 Apple 官方 RSS。
-- 不同来源没有统一伪装成 Apple 官方数据。历史记录保留原始来源类型；没有可靠记录的日期不应推算或补造。
-
-### 2.3 数据文件位置
-
-- 最新快照：`data/latest-us.json`
-- 历史快照：`data/history-us.json`
-- 采集脚本：`scripts/collect.py`
-- 封面补齐脚本：`scripts/enrich_artwork.py`
-- 来源审计：`docs/SOURCE_AUDIT.md`
-- 数据口径说明：`docs/data-sources.md`
+主要数据文件：
+- 最新数据：`data/latest-us.json`
+- 历史数据：`data/history-us.json`
 
 ## 三、数据日期范围
 
-当前项目历史数据覆盖 **2026-12-07 至 2026-12-13**，共连续 7 个自然日。
+当前数据覆盖 **2026 年 12 月 7 日至 12 月 13 日**，连续 7 个自然日。免费榜和付费榜每天均有至少 10 条记录，网页按每榜 Top 10 展示。
 
-免费榜、付费榜每天均至少保存 10 条记录，网页按每榜 Top 10 展示。需要注意，这七天的数据并非全部来自同一来源：前六天使用人工整理或 PastCharts 历史档案，最后一天使用 Apple 官方 RSS。网页和数据文件保留来源信息，以便区分。
+榜单名次表示采集时的公开排名，不代表下载量、营收、活跃用户数或市场份额。
 
 ## 四、后续更新方法
 
-### 4.1 自动更新
+项目通过 GitHub Actions 工作流 `.github/workflows/gamerank-daily.yml` 自动更新：
 
-仓库通过 GitHub Actions 工作流 `.github/workflows/gamerank-daily.yml` 自动运行：
+1. 工作流计划每天 15:30 UTC 运行，也可以在 GitHub 仓库的 **Actions** 页面手动触发。
+2. Python 脚本自动请求 Apple 美国区免费榜和付费榜 RSS。
+3. 校验数据并更新 JSON 快照，随后提交到 GitHub 仓库。
+4. GitHub Pages 自动发布更新后的网页。
 
-- 计划每天 15:30 UTC 运行；GitHub 定时任务可能有延迟。
-- 支持在 GitHub 仓库的 Actions 页面手动触发。
-- 工作流请求 Apple 官方美国区免费榜和付费榜 RSS。
-- 采集并校验数据，补齐游戏封面信息。
-- 更新 JSON 快照并提交到仓库。
-- GitHub Pages 根据仓库更新发布网页。
+自动采集当前榜单不需要付费 API Key。由于 Apple RSS 不提供任意日期的历史数据，自动任务不会凭空补造过去日期的排名；如需补录历史数据，必须先找到可核验的历史来源，并注明来源。
 
-日常自动采集不需要付费 API Key。自动流程只负责采集当前榜单，不会自动生成过去日期的历史数据。
+## 五、使用的 AI 工具
 
-### 4.2 历史数据补录
+- **ChatGPT（GPT-6）**：辅助进行需求分析、数据源方案比较、代码编写与修改、页面交互和视觉设计、测试用例设计、错误排查及说明文档整理。
 
-如果未来确实需要补录历史日期，应先找到能够核验该日期榜单的来源，再按仓库的数据格式录入，并保留来源链接、来源类型、榜单日期和录入时间。不能把当前榜单复制成历史榜单，也不能将第三方档案标记为 Apple 官方数据。
+项目同时使用 GitHub 进行代码管理，GitHub Actions 执行定时采集和自动化测试，GitHub Pages 发布网页；Python 用于数据采集和校验，Playwright/Chromium 用于浏览器功能与响应式测试。这些属于开发工具和工程环境，并非 AI 工具。
 
-## 五、使用的 AI 工具与开发工具
+## 六、尚未完成的部分
 
-### AI 工具
+目前主要待完成的是**真实功能演示录屏**，需要录制网页操作并检查最终视频。项目的数据来源限制已在文档中说明，后续如增加历史日期，应继续核验来源并保留记录。
 
-- **ChatGPT（GPT-6）**：用于项目需求拆解、数据源方案比较、代码实现辅助、前端交互与视觉优化、测试用例设计、错误排查，以及项目说明文档整理。
-
-### 开发、自动化与部署工具
-
-以下属于开发或工程工具，不是 AI 工具：
-
-- **GitHub**：代码仓库和版本管理。
-- **GitHub Actions**：定时执行数据采集、自动化测试和提交。
-- **GitHub Pages**：托管并发布静态网页。
-- **Python**：编写数据采集、数据校验和自动化测试脚本。
-- **Playwright / Chromium**：模拟浏览器操作，检查页面交互与不同屏幕尺寸下的显示情况。
-- **Apple RSS / iTunes Lookup API**：提供榜单与游戏封面相关数据。
-
-## 六、尚未完成的部分与当前限制
-
-### 6.1 尚未完成
-
-- **真实功能演示录屏尚未完成。** 目前已有中文演示脚本，仍需录制并检查最终视频。
-
-### 6.2 数据限制
-
-- Apple RSS 只提供当前榜单，不能直接查询任意日期的历史排名。
-- 早期历史付费榜部分来自项目提交者提供的排名清单，外部可追溯性有限；PastCharts 历史档案也与 Apple 官方 RSS 分属不同来源。
-- 榜单名次只代表采集时的公开排名，不代表下载量、收入或用户规模。
-- GitHub Actions 定时任务可能延迟；采集失败时不会虚构新数据。
-
-### 6.3 当前检查状态
-
-最近一次质量测试已通过（Run ID：49117044810），GitHub Pages 部署也已成功（Run ID：49117043285）。自动化检查包含静态检查、浏览器交互和窄屏响应式测试。
- 
-## 七、项目交付入口
+## 七、项目入口
 
 - 在线网页：https://xj200488-sys.github.io/GameRank/
-- 项目仓库：https://github.com/xj200488-sys/GameRank
-- 数据源审计：`docs/SOURCE_AUDIT.md`
-- 数据说明：`docs/data-sources.md`
-- 演示录屏脚本：`docs/DEMO_SCRIPT.md`
+- GitHub 仓库：https://github.com/xj200488-sys/GameRank
+- 数据来源审计：`docs/SOURCE_AUDIT.md`
+- 演示脚本：`docs/DEMO_SCRIPT.md`
 
 ---
 
-**说明：** 本文档按当前仓库数据与最近一次自动化工作流状态编写。后续修复窄屏问题、重新测试或完成录屏后，应同步更新「尚未完成的部分」及测试状态，避免提交过时信息。
+本文档根据当前仓库的数据文件、采集脚本和自动化工作流整理。
