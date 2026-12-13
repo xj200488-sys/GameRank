@@ -324,12 +324,33 @@ body{background:#f7f7f8;color:var(--ink)}
  .mi-op-bar-row{grid-template-columns:40px minmax(0,1fr) 45px;gap:6px}
 }
 
+
+/* Compact product identity: clear market scope without a bulky navigation bar */
+.hero{margin:18px 0 22px;padding:27px 34px 25px;border-radius:22px}
+.hero-brand{display:flex;align-items:center;gap:8px;margin-bottom:22px;font-size:15px;font-weight:850;letter-spacing:-.3px}
+.hero-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(140deg,#9184ff,#5c50c8);color:#fff;font-size:15px;font-weight:900;box-shadow:0 4px 12px #0b0c1b55}
+.hero-brand small{margin-left:5px;color:#999db2;font-size:8px;font-weight:750;letter-spacing:1.35px}
+.hero .eyebrow{font-size:9px;letter-spacing:1.5px}
+.hero h1{margin:9px 0 7px;font-size:clamp(30px,4vw,42px);letter-spacing:-1.4px;line-height:1.12}
+.hero p{max-width:680px;margin:0;font-size:12px;line-height:1.65}
+.hero-meta{margin-top:13px;font-size:9px}
+@media(max-width:640px){
+ .hero{margin:13px 0 16px;padding:21px 18px 19px;border-radius:18px}
+ .hero-brand{margin-bottom:15px;font-size:14px}
+ .hero-mark{width:25px;height:25px}
+ .hero-brand small{font-size:7px;letter-spacing:1px}
+ .hero .eyebrow{font-size:8px}
+ .hero h1{font-size:29px;letter-spacing:-1px;margin:8px 0 6px}
+ .hero p{font-size:11px;line-height:1.6}
+ .hero-meta{margin-top:11px;font-size:8px;gap:6px}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <span id="status" hidden>● 正在读取数据</span>
-<section class="hero"><div class="eyebrow">UNITED STATES · APPLE APP STORE · iOS GAMES</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>美国区 iOS 游戏排行榜，聚焦 Apple App Store。追踪免费榜与付费榜 TOP 10，洞察每日排名变化和真实历史趋势。数据仅覆盖 iOS 游戏，不包含 Android 或 PC 榜单；缺失日期如实标注，不用估算数据填补。</p><div class="hero-meta"><span> Apple App Store</span><i></i><span>美国区 · Games</span><i></i><span>每日更新</span></div></section>
+<section class="hero" aria-label="GameRank 市场概览"><div class="hero-brand"><span class="hero-mark">G</span><span>GameRank</span><small>APP STORE INTELLIGENCE</small></div><div class="eyebrow">UNITED STATES · iOS GAMES</div><h1>美国区游戏排行榜</h1><p>追踪 Apple App Store 免费榜与付费榜 TOP 10，观察真实排名变化与市场趋势。</p><div class="hero-meta"><span> Apple App Store</span><i></i><span>美国区 · Games</span><i></i><span>每日更新</span></div></section>
 <div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
@@ -371,8 +392,8 @@ body{background:#f7f7f8;color:var(--ink)}
 <div class="trend-legend">口径说明：连续在榜只计算日期连续且该游戏每日均出现在采集 Top 10 的天数；历史最佳排名仅代表仓库已保存快照中的最佳名次。七日图遇到缺档或未进入 Top 10 时会断线，不将其伪装成第 11 名。</div>
 </section>
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
-<section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
+
+
 <section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
 
 
@@ -598,25 +619,6 @@ function renderList(){
  }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'该日期没有此类型的榜单快照。请查看其他有数据的日期。')+'</div>';
  document.querySelectorAll(".game").forEach(el=>el.onclick=e=>{if(e.target.closest(".detail a"))return;S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()});
 }
-function renderInsights(snap){
- const prev=priorCalendarDay(snap),games=snap?.games||[];
- if(!prev){
-  $("#changeDate").textContent="无前一日快照";
-  $("#insights").innerHTML='<div class="insight"><b>前一日数据</b><strong>暂不可比</strong><small>没有前一个自然日的真实快照，因此不会把隔日变化当作日变化。</small></div><div class="insight"><b>本日榜单</b><strong>'+games.length+' 款</strong><small>当前选择日期实际收录的游戏数量。</small></div>';
-  return;
- }
- const deltas=games.map(g=>movement(g,snap)).filter(x=>x.kind==="change");
- const up=deltas.filter(x=>x.value>0).length,down=deltas.filter(x=>x.value<0).length,same=deltas.filter(x=>x.value===0).length,newCount=games.filter(g=>movement(g,snap).kind==="new").length;
- $("#changeDate").textContent=snap.date+" vs "+prev.date;
- $("#insights").innerHTML='<div class="insight"><b>排名上升 / 下降</b><strong><span class="up">'+up+'</span> / <span class="down">'+down+'</span></strong><small>同一游戏 ID 与前一自然日比较；排名越靠前视为上升。</small></div><div class="insight"><b>新进 Top 10 / 保持不变</b><strong>'+newCount+' / '+same+'</strong><small>新进 Top 10 表示前一日未出现在已采集的前10名中，不代表首次上架。</small></div>';
-}
-function renderHistory(snap){
- const arr=snapshots(S.board),coverage=sevenDayCoverage(S.board),days=coverage.completeDates.length,dates=coverage.completeDates,complete=days===7;
- const lastDate=coverage.expected.at(-1)||"";
- const daySlots=coverage.expected.map(d=>'<span class="daydot '+(dates.includes(d)?"hit ":"")+(d===lastDate?"today":"")+'">'+d.slice(5)+'</span>').join("");
- $("#historyCount").textContent=arr.length+" 个归档日期";
- $("#historyAnalysis").innerHTML='<div class="insight"><b>最新快照前七日覆盖</b><strong>'+days+' / 7</strong><small>'+(complete?"截至 "+lastDate+"，前七个自然日双榜均有至少10条。":"截至 "+(lastDate||"最新日期未知")+"，双榜尚未覆盖完整七天；缺失日期不会补造。")+'</small><div class="qualityline"><span style="width:'+(days/7*100)+'%"></span></div><div class="coverage">'+daySlots+'</div></div><div class="insight"><b>历史区间</b><strong style="font-size:14px">'+(arr.length?arr[0].date+" — "+arr.at(-1).date:"暂无")+'</strong><small>当前榜单类型：'+(S.chart==="free"?"免费榜":"付费榜")+'；按真实日期归档。当前累计 '+arr.length+' 天。</small></div>';
-}
 function renderSource(snap){
  const src=snap?.source||null,provider=src?.provider||"来源信息缺失";
  const fetched=src?.fetched_at||snap?.updated_at||"暂无记录";
@@ -640,7 +642,7 @@ function render(){
  $("#movementFilter").value=$("#movementFilter").value||"all";
 
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMarketIntelligence(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
+ renderMarketIntelligence(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderSource(snap);
 }
 async function loadAll(){
  if(S.loading)return;
