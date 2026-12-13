@@ -43,6 +43,15 @@ async def main():
                 f"http://127.0.0.1:{PORT}/", wait_until="domcontentloaded"
             )
             assert response and response.status == 200
+            await page.locator("#view-home").wait_for(state="visible", timeout=5000)
+            await page.locator("#homeStory .home-story-card").nth(0).wait_for(timeout=15000)
+            assert await page.locator("#homePodium .home-podium-card").count() == 3
+            assert await page.locator("#raceChart svg").count() == 1
+            assert await page.locator("#raceLegend button").count() >= 2
+            await page.locator("#racePlay").click()
+            assert await page.locator("#racePlay").get_attribute("aria-pressed") == "true"
+            await page.locator("#racePlay").click()
+            await page.locator('[data-product-view="ranking"]').click()
             await page.locator("#ranking .game").first.wait_for(timeout=15000)
             assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
             assert await page.locator("#metrics .metric").count() == 0
@@ -118,7 +127,7 @@ async def main():
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
             # The app uses focused views; exercise each panel through its visible navigation.
-            await page.locator('[data-view="movement"]').click()
+            await page.locator('[data-product-view="movement"]').click()
             assert await page.locator("#marketRadar").is_visible()
             assert await page.locator(".highlight-panel").is_visible()
             assert await page.locator("#spotlights .spotlight-card").count() == 4
@@ -129,7 +138,7 @@ async def main():
                 await page.locator("#radarList [data-mi-compare]").first.click()
                 assert await page.locator("#competitorCompare").is_visible()
             else:
-                await page.locator('[data-view="compare"]').click()
+                await page.locator('[data-product-view="lab"]').click()
             assert await page.locator("#competitorCompare").is_visible()
             assert await page.locator("#advancedAnalytics").is_visible()
             assert await page.locator("#trendGame option").count() >= 2
@@ -145,7 +154,10 @@ async def main():
             await page.locator("#competitorB").select_option(label=us["free"][2]["name"])
             assert us["free"][0]["name"] in await page.locator("#competitorResult").inner_text()
             assert us["free"][2]["name"] in await page.locator("#competitorResult").inner_text()
-            await page.locator('[data-view="ranking"]').click()
+            await page.locator('[data-product-view="home"]').click()
+            assert await page.locator("#view-home").is_visible()
+            assert await page.locator("#raceChart svg").count() == 1
+            await page.locator('[data-product-view="ranking"]').click()
             assert await page.locator("#rankingPanel").is_visible()
             await page.locator("#refreshData").click()
             await page.locator("#refreshData").wait_for(state="visible")
