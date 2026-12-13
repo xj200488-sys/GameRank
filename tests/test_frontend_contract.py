@@ -29,7 +29,6 @@ class FrontendContractTests(unittest.TestCase):
     def test_analytics_controls_and_transparency_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for feature in (
-            'id="movementFilter"',
             'id="exportCsv"',
             'id="refreshData"',
             "历史排名趋势",
@@ -126,6 +125,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn('class="boards"', html)
         self.assertNotIn('id="metrics"', html)
         self.assertIn('id="dateStrip"', html)
+        self.assertIn('id="topPodium"', html)
+        self.assertIn("function renderPodium(snap)", html)
         self.assertIn('class="date-chip ', html)
         self.assertIn('overflow-x:auto', html)
         self.assertIn('scroll-snap-type:x proximity', html)
