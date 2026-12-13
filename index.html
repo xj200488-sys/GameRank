@@ -345,12 +345,29 @@ body{background:#f7f7f8;color:var(--ink)}
  .hero-meta{margin-top:11px;font-size:8px;gap:6px}
 }
 
+
+/* Refined bilingual title hierarchy */
+.hero{padding:30px 38px 29px;background:linear-gradient(112deg,#171a2a 0%,#242943 54%,#40366d 100%)}
+.hero:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:105px;bottom:-135px;border-radius:50%;border:1px solid #ffffff18;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05}
+.hero .eyebrow{font-size:9px;letter-spacing:1.7px;color:#c3bdff}
+.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:12px 0 0}
+.hero-title-platform{font-size:clamp(27px,4vw,38px);font-weight:760;letter-spacing:-1.2px;line-height:1.2;color:#f2f0ff}
+.hero-title-cn{font-size:clamp(39px,6vw,58px);font-weight:900;letter-spacing:-2.2px;line-height:1.12;color:#fff;text-shadow:0 5px 22px #080a1c38}
+.hero-meta{margin-top:17px}
+@media(max-width:640px){
+ .hero{padding:23px 19px 22px}
+ .hero-title{gap:2px;margin-top:10px}
+ .hero-title-platform{font-size:27px;letter-spacing:-.7px}
+ .hero-title-cn{font-size:clamp(37px,10vw,45px);letter-spacing:-1.5px}
+ .hero-meta{margin-top:14px}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <span id="status" hidden>● 正在读取数据</span>
-<section class="hero" aria-label="GameRank 市场概览"><div class="hero-brand"><span class="hero-mark">G</span><span>GameRank</span><small>APP STORE INTELLIGENCE</small></div><div class="eyebrow">UNITED STATES · iOS GAMES</div><h1>美国区 App Store 游戏排行榜</h1><div class="hero-meta"><span>Games · 免费榜 / 付费榜 TOP 10</span><i></i><span>每日更新</span></div></section>
+<section class="hero" aria-label="GameRank 美区 App Store 游戏排行榜"><div class="hero-brand"><span class="hero-mark">G</span><span>GameRank</span><small>APP STORE INTELLIGENCE</small></div><div class="eyebrow">UNITED STATES · iOS GAMES</div><h1 class="hero-title"><span class="hero-title-platform">美区 App Store</span><span class="hero-title-cn">游戏排行榜</span></h1><div class="hero-meta"><span>免费榜 · 付费榜 TOP 10</span><i></i><span>每日更新</span></div></section>
 <div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
