@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f8fc">
-<meta name="description" content="GameRank：美国与中国大陆 iPhone 游戏免费榜、付费榜及真实历史排名趋势">
-<title>GameRank｜iPhone 游戏榜单</title>
+<meta name="description" content="GameRank：美国区 iPhone 游戏免费榜、付费榜及真实历史排名趋势">
+<title>GameRank｜美国 App Store 游戏榜单</title>
 <style>
 :root{--ink:#191a24;--sub:#707585;--muted:#9ba0ad;--line:#e9eaf0;--purple:#6658d8;--purple-soft:#f0efff;--green:#168568;--red:#d35465;--bg:#f8f8fc}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f1efff 0,#fff 300px);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
@@ -31,10 +31,9 @@
 <body>
 <div class="wrap">
 <header class="top"><div class="brand"><div class="mark">G</div><div><b>GameRank</b><small>IPHONE GAME CHART INTELLIGENCE</small></div></div><div class="status" id="status">● 正在读取数据</div></header>
-<section class="hero"><div class="eyebrow">APP STORE · GAME CHARTS</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>追踪美国与中国大陆 iPhone 游戏榜单。查看免费榜、付费榜、每日名次变化与真实历史趋势。所有缺失日期如实标注，不用估算数据填补。</p></section>
+<section class="hero"><div class="eyebrow">APP STORE · GAME CHARTS</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>追踪美国区 iPhone 游戏榜单。查看免费榜、付费榜、每日名次变化与真实历史趋势。所有缺失日期如实标注，不用估算数据填补。</p></section>
 <nav class="boards" aria-label="选择市场">
 <button class="board active" data-board="us-ios"><span class="symbol">🇺🇸</span><strong>美国区 · iPhone</strong><small>United States · App Store</small></button>
-<button class="board" data-board="cn-ios"><span class="symbol">🇨🇳</span><strong>中国大陆 · iPhone</strong><small>Mainland China · App Store</small></button>
 </nav>
 <div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free">免费榜</button>
@@ -47,7 +46,6 @@
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>中美共同上榜</h2><p>按 App Store 应用 ID 匹配同一款游戏</p></div><span class="hint" id="sharedCount"></span></div><div id="marketCompare"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
 <section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
 <footer class="foot">GameRank · 独立数据观察项目，非 Apple 官方产品。<br>排名代表商店公开榜位，不代表下载量、活跃玩家数或收入。<br><a href="https://www.apple.com/itunes/affiliates/resources/documentation/itunes-store-web-service-search-api.html" target="_blank" rel="noopener">Apple RSS 文档</a> · <a href="https://pastcharts.com/data/" target="_blank" rel="noopener">PastCharts 历史数据</a> · <a href="https://pastcharts.com/about/" target="_blank" rel="noopener">PastCharts 使用说明</a></footer>
@@ -55,8 +53,7 @@
 <script>
 const $=s=>document.querySelector(s);
 const CFG={
- "us-ios":{label:"美国区",country:"United States",latest:"./data/latest-us.json",history:"./data/history-us.json"},
- "cn-ios":{label:"中国大陆",country:"China mainland",latest:"./data/latest.json",history:"./data/history.json"}
+ "us-ios":{label:"美国区",country:"United States",latest:"./data/latest-us.json",history:"./data/history-us.json"}
 };
 const S={board:"us-ios",chart:"free",selected:"",open:null,all:{},loading:false,lastLoaded:""};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -190,7 +187,7 @@ function render(){
  $("#movementFilter").value=$("#movementFilter").value||"all";
  document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderList();renderInsights(snap);renderMarketCompare(snap);renderHistory(snap);renderSource(snap);
+ renderMetrics(snap);renderList();renderInsights(snap);renderHistory(snap);renderSource(snap);
 }
 async function loadAll(){
  if(S.loading)return;
@@ -222,7 +219,7 @@ async function loadAll(){
  S.selected=arr.length?arr.at(-1).date:"";
  const connected=Object.values(S.all).filter(x=>x.history.length).length;
  S.lastLoaded=new Date().toLocaleString("zh-CN");
- $("#status").textContent=connected?("● 已连接 "+connected+" / 2 个市场"):"● 暂无可用数据";
+ $("#status").textContent=connected?"● 美国区数据已连接":"● 暂无可用数据";
  S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="刷新数据";
  render();
 }
