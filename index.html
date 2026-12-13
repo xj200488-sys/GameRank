@@ -602,6 +602,72 @@ body[data-view="compare"] #advancedAnalytics .trend-state span{display:block;mar
  .highlight-panel .spotlight-card{transition:none}
 }
 
+
+/* Cohesive finish: crisp hierarchy, consistent surfaces, and resilient artwork. */
+:root{--purple:#6256d6;--purple-soft:#f1efff;--line:#e8e9f0}
+.wrap{max-width:1080px}
+.hero{box-shadow:0 20px 48px #20233a20}
+.view-tabs{box-shadow:0 4px 16px #24243006}
+.view-tab{font-size:12px;letter-spacing:.1px}
+.chart-btn,.date-chip,.toolbtn,.game,.podium-card{ -webkit-tap-highlight-color:transparent}
+.chart-btn:active,.date-chip:active,.toolbtn:active{transform:scale(.985)}
+.top-podium{gap:10px;margin:2px 0 16px}
+.podium-card{position:relative;min-height:88px;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;gap:5px 11px;padding:13px;border-radius:17px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.podium-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #51449f12}
+.podium-card>img,.podium-fallback{grid-column:1;grid-row:1/3;width:42px;height:42px;border-radius:13px}
+.podium-card>img{object-fit:cover}
+.podium-rank{position:absolute;top:8px;left:8px;margin:0;transform:translate(-3px,-5px);box-shadow:0 2px 6px #342a7820}
+.podium-copy{grid-column:2;grid-row:1;align-self:end;padding-right:4px}
+.podium-copy b{font-size:11px;line-height:1.35;color:#292b3a}
+.podium-copy small{font-size:9px}
+.podium-number{grid-column:2;grid-row:2;font-size:18px;line-height:1.1}
+.podium-1{background:linear-gradient(135deg,#f5f2ff,#fff 82%);border-color:#d9d1fb}
+.podium-1 .podium-number{color:#594ac7}
+.podium-2{background:linear-gradient(135deg,#f8f9fc,#fff 82%)}
+.podium-3{background:linear-gradient(135deg,#fff8f1,#fff 82%)}
+.cover{display:block;flex:0 0 auto}
+.cover-fallback{display:grid;place-items:center;border:1px solid #e5e1fb;background:linear-gradient(145deg,#eeebff,#faf9ff);color:#6558d8;font-size:15px;font-weight:900}
+.podium-fallback{display:grid;place-items:center;border:1px solid #e5e1fb;background:linear-gradient(145deg,#eeebff,#faf9ff);color:#6558d8;font-size:15px;font-weight:900}
+.game{position:relative;overflow:hidden;min-height:78px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.game:focus-visible{outline:3px solid #bdb5f5;outline-offset:2px}
+.game[aria-expanded="true"]{border-color:#cfc9f5;background:#fdfcff}
+.game .rank{font-variant-numeric:tabular-nums}
+.game .info{padding:1px 0}
+.movement .movement-new{color:#6456c9;background:#f0edff}
+.movement .flat{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:7px 9px;border-radius:9px;background:#f3f4f6;color:#9a9eaa;font-size:12px}
+.date-chip{position:relative}
+.date-chip.active:after{content:"";position:absolute;left:50%;bottom:3px;width:13px;height:2px;border-radius:2px;background:#c9c2ff;transform:translateX(-50%)}
+#ranking .source-panel{margin-top:25px}
+.sourcebox{background:linear-gradient(145deg,#fff,#fbfbfe)}
+.sourcebox a{font-weight:750}
+#marketRadar .mi-card,#competitorCompare .mi-card{border-radius:18px}
+#marketRadar .mi-signal-list{gap:8px}
+#competitorCompare .mi-compare-controls select{min-height:42px;border-radius:11px}
+#sevenDayChart .rank-chart{overflow:visible}
+.trend-summary-item{transition:border-color .18s ease,transform .18s ease}
+.trend-summary-item:hover{border-color:#d9d4fa;transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bdb5f5;outline-offset:2px}
+@media(max-width:640px){
+ .top-podium{grid-template-columns:1fr;gap:7px}
+ .podium-card{min-height:68px;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:1fr;padding:10px 12px}
+ .podium-card>img,.podium-fallback{grid-column:1;grid-row:1;width:42px;height:42px}
+ .podium-rank{top:6px;left:7px}
+ .podium-copy{grid-column:2;grid-row:1;align-self:center}
+ .podium-number{grid-column:3;grid-row:1;align-self:center;font-size:17px;padding-left:4px}
+ .game{min-height:70px}
+}
+@media(max-width:370px){
+ .podium-copy b{font-size:10px}
+ .podium-number{font-size:15px}
+ .game{grid-template-columns:21px 38px minmax(0,1fr) 58px;gap:6px;padding:8px}
+ .cover{width:38px;height:38px}
+ .movement .flat{min-width:36px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .podium-card,.game,.trend-summary-item{transition:none!important}
+ .podium-card:hover,.game:hover,.trend-summary-item:hover{transform:none}
+}
+
 </style>
 </head>
 <body data-view="ranking">
@@ -874,13 +940,23 @@ function renderHighlights(snap){
  cards.push('<article class="spotlight-card"><div class="spotlight-kicker">LEADING GENRE · 收录最多类型</div><strong class="spotlight-value">'+(genre?esc(genre.tag):"暂无")+'</strong><div class="spotlight-caption">'+(genre?genre.count+" 款 · 当前 Top 10 平均排名 #"+genre.avg.toFixed(1):"当前榜单暂无可归类游戏")+'</div></article>');
  root.innerHTML=cards.join("");
 }
+function coverMarkup(g,kind){
+ const imageClass=kind==="podium"?"podium-cover":"cover";
+ const fallbackClass=kind==="podium"?"podium-fallback":"cover cover-fallback";
+ if(!g.image)return '<span class="'+fallbackClass+'" aria-label="'+esc(g.name)+'">G</span>';
+ return '<img class="'+imageClass+'" src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\''+fallbackClass+'\',textContent:\'G\'}))">';
+}
+
 function renderPodium(snap){
  const root=$("#topPodium"),games=(snap?.games||[]).slice(0,3);
  if(!root)return;
  if(!games.length){root.innerHTML="";return}
  root.innerHTML=games.map((g,i)=>{
-  const medals=["01","02","03"],image=g.image?'<img src="'+esc(g.image)+'" alt="" loading="lazy">':'<span class="podium-fallback">G</span>';
-  return '<article class="podium-card podium-'+(i+1)+'"><div class="podium-rank">'+medals[i]+'</div>'+image+'<div class="podium-copy"><b>'+esc(g.name)+'</b><small>'+esc(g.developer||"开发者信息未提供")+'</small></div><strong class="podium-number">#'+g.rank+'</strong></article>';
+  const medals=["01","02","03"];
+  return '<article class="podium-card podium-'+(i+1)+'" aria-label="第 '+g.rank+' 名 '+esc(g.name)+'">'+
+   '<div class="podium-rank">'+medals[i]+'</div>'+coverMarkup(g,"podium")+
+   '<div class="podium-copy"><b>'+esc(g.name)+'</b><small>'+esc(g.developer||"开发者信息未提供")+'</small></div>'+
+   '<strong class="podium-number">#'+g.rank+'</strong></article>';
  }).join("");
 }
 function renderList(){
@@ -888,13 +964,25 @@ function renderList(){
  const list=(snap?.games||[]).filter(g=>(g.name+" "+g.developer).toLowerCase().includes(q));
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="new"?'<small class="up">NEW</small>':m.kind==="change"&&m.value>0?'<small class="up">↑ '+m.value+'</small>':m.kind==="change"&&m.value<0?'<small class="down">↓ '+Math.abs(m.value)+'</small>':'';
-  const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
+  const m=movement(g,snap);
+  const mv=m.kind==="new"?'<small class="movement-new">NEW</small>':m.kind==="change"&&m.value>0?'<small class="up">↑ '+m.value+'</small>':m.kind==="change"&&m.value<0?'<small class="down">↓ '+Math.abs(m.value)+'</small>':'';
   const expanded=S.open===g.id;
   const source=snap?.source?.provider||"来源信息缺失";
-  return '<article class="game" data-id="'+esc(g.id)+'"><div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+cover+'<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag genre">'+esc(genreOf(g))+'</span><span class="tag subtle">'+(S.chart==="free"?"免费榜":"付费榜")+'</span></div></div><div class="movement">'+mv+'</div>'+(expanded?'<div class="detail"><div class="detailtop">历史排名趋势 <small>'+trend(g).length+' 个真实日期样本</small></div>'+(()=>{const ts=trend(g),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>历史最佳 #'+best+'</span><span>历史最差 #'+worst+'</span><span>最近排名 #'+g.rank+'</span><span>有效样本 '+ts.length+' 天</span></div>'})()+spark(g)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+'</article>';
+  const movementLabel=m.kind==="new"?"新进榜":m.kind==="change"?(m.value>0?"上升 "+m.value+" 位":m.value<0?"下降 "+Math.abs(m.value)+" 位":"排名不变"):m.kind==="missing"?"缺少前一日快照":"排名不变";
+  return '<article class="game" data-id="'+esc(g.id)+'" role="button" tabindex="0" aria-expanded="'+expanded+'" aria-label="第 '+g.rank+' 名 '+esc(g.name)+'，'+movementLabel+'">'+
+   '<div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+coverMarkup(g,"cover")+
+   '<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag genre">'+esc(genreOf(g))+'</span><span class="tag subtle">'+(S.chart==="free"?"免费榜":"付费榜")+'</span></div></div>'+
+   '<div class="movement" aria-hidden="true">'+(mv||'<small class="flat">—</small>')+'</div>'+
+   (expanded?'<div class="detail"><div class="detailtop">历史排名趋势 <small>'+trend(g).length+' 个真实日期样本</small></div>'+
+    (()=>{const ts=trend(g),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>历史最佳 #'+best+'</span><span>历史最差 #'+worst+'</span><span>最近排名 #'+g.rank+'</span><span>有效样本 '+ts.length+' 天</span></div>'})()+
+    spark(g)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+
+   '</article>';
  }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'该日期没有此类型的榜单快照。请查看其他有数据的日期。')+'</div>';
- document.querySelectorAll(".game").forEach(el=>el.onclick=e=>{if(e.target.closest(".detail a"))return;S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()});
+ document.querySelectorAll(".game").forEach(el=>{
+  const toggle=()=>{S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()};
+  el.onclick=e=>{if(e.target.closest(".detail a"))return;toggle()};
+  el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target===el){e.preventDefault();toggle()}};
+ });
 }
 function renderSource(snap){
  const src=snap?.source||null,provider=src?.provider||"来源信息缺失";
@@ -914,7 +1002,7 @@ function render(){
  $("#listSubtitle").textContent="App Store · Games · "+(S.chart==="free"?"Top Free":"Top Paid");
  $("#snapshotLabel").textContent=snap?"数据日期 · "+snap.date:"该日期无数据";
  const dates=snapshots(S.board).slice().reverse();
- $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong></button>').join(""):'<span class="empty">暂无历史日期</span>';
+ $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'" aria-label="选择日期 '+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong></button>').join(""):'<span class="empty">暂无历史日期</span>';
  const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
 
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
