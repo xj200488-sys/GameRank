@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TZ = timezone(timedelta(hours=8))
 GENRE_ID = "6014"
-# Request only the visible Top 20 to keep collection lean.
+# Keep the daily collector aligned with the assignment's Top 10 requirement.
+CHART_LIMIT = 10
 PROVIDER = "Apple App Store RSS"
 HISTORY_DAYS = 90
 MARKETS = {
@@ -26,12 +27,12 @@ def chart_url(kind, country="us"):
     if country not in MARKETS:
         raise ValueError(f"Unsupported storefront: {country}")
     slug = "topfreeapplications" if kind == "free" else "toppaidapplications"
-    return f"https://itunes.apple.com/{country}/rss/{slug}/limit=20/genre={GENRE_ID}/json"
+    return f"https://itunes.apple.com/{country}/rss/{slug}/limit={CHART_LIMIT}/genre={GENRE_ID}/json"
 
 
 def validate_chart(apps, kind):
-    if not 10 <= len(apps) <= 20:
-        raise ValueError(f"{kind}: expected 10-20 games, got {len(apps)}")
+    if len(apps) != CHART_LIMIT:
+        raise ValueError(f"{kind}: expected exactly {CHART_LIMIT} games, got {len(apps)}")
     ids = [x.get("id") for x in apps]
     if any(not x for x in ids):
         raise ValueError(f"{kind}: missing game ID")
@@ -42,7 +43,7 @@ def validate_chart(apps, kind):
             raise ValueError(f"{kind}: invalid name or App Store URL for {game.get('id')}")
 
 
-def fetch_chart(kind, country="cn"):
+def fetch_chart(kind, country="us"):
     url = chart_url(kind, country)
     last_error = None
     for attempt in range(1, 4):
@@ -111,8 +112,8 @@ def atomic_json(path, value):
             os.unlink(tmp)
 
 
-def top20_rows(rows):
-    """Return a stable, de-duplicated Top 20 while preserving source ranks."""
+def top10_rows(rows):
+    """Return a stable, de-duplicated Top 10 while preserving source ranks."""
     ranked = []
     seen = set()
     for index, game in enumerate(rows if isinstance(rows, list) else [], start=1):
@@ -131,15 +132,15 @@ def top20_rows(rows):
         ranked.append((rank, index, game))
     ranked.sort(key=lambda item: (item[0], item[1]))
     return [{**game, "id": str(game["id"]), "rank": rank}
-            for rank, _, game in ranked[:20]]
+            for rank, _, game in ranked[:CHART_LIMIT]]
 
 
 def normalize_history_snapshot(snapshot):
-    """Normalize every stored snapshot to the same Top 20 contract."""
+    """Normalize a newly collected snapshot to the Top 10 contract."""
     item = dict(snapshot)
     provenance = dict(item.get("provenance") or {})
     for chart in ("free", "paid"):
-        rows = top20_rows(item.get(chart))
+        rows = top10_rows(item.get(chart))
         item[chart] = rows
         metadata = provenance.get(chart)
         if isinstance(metadata, dict):
@@ -147,7 +148,7 @@ def normalize_history_snapshot(snapshot):
             canonical = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
             metadata["entry_count"] = len(rows)
             metadata["sha256"] = hashlib.sha256(canonical).hexdigest()
-            metadata["stored_limit"] = 20
+            metadata["stored_limit"] = CHART_LIMIT
             provenance[chart] = metadata
     item["provenance"] = provenance
     return item
@@ -195,7 +196,9 @@ def collect_market(country, now):
     snapshot = normalize_history_snapshot(build_snapshot(country, now, free, free_source, paid, paid_source))
 
     latest_path, history_path = market_paths(country)
-    history = [normalize_history_snapshot(x) for x in load_history(history_path) if x.get("date") != snapshot["date"]]
+    # Preserve older snapshots exactly as recorded; they may contain 20 rows and
+    # their provenance hashes must not be rewritten just because new collection is Top 10.
+    history = [x for x in load_history(history_path) if x.get("date") != snapshot["date"]]
     history.append(snapshot)
     history.sort(key=lambda x: x.get("date", ""))
     history = history[-HISTORY_DAYS:]
