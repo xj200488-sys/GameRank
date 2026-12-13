@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - "scripts/collect.py"
-      - "scripts/backfill_us_app_store_history.py"
       - ".github/workflows/gamerank-daily.yml"
   workflow_dispatch:
   schedule:
@@ -31,13 +30,9 @@ jobs:
           python-version: "3.11"
       - name: Run unit and frontend tests
         run: python -m unittest discover -s tests -v
-      - name: Backfill missing US history from PastCharts archive
-        id: us_history
-        continue-on-error: true
-        run: python scripts/backfill_us_app_store_history.py
       - name: Collect current US Apple App Store Games Top Free and Top Paid
         run: python scripts/collect.py
-      - name: Commit verified snapshots
+      - name: Commit verified Apple RSS snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,11 +40,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No chart data changes."
           else
-            git commit -m "chore(data): backfill and update US App Store charts"
+            git commit -m "chore(data): update US Apple App Store charts"
             git pull --rebase origin main
             git push
           fi
-      - name: Report historical backfill status
-        if: steps.us_history.outcome == 'failure'
-        run: |
-          echo "::warning::PastCharts backfill failed. Current Apple RSS collection still ran; existing verified snapshots were preserved."
