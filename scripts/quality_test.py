@@ -1,67 +1,47 @@
 #!/usr/bin/env python3
-"""Static and data-integrity checks for the iPhone App Store GameRank edition."""
+"""Static checks for the WeChat mini-game Top 10 edition."""
 import json
-import py_compile
+import re
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def validate_history(filename, storefront):
-    history = json.loads((ROOT / "data" / filename).read_text(encoding="utf-8"))
-    assert isinstance(history, list) and history, f"{filename}: history is empty"
-    dates = [item["date"] for item in history]
-    assert dates == sorted(set(dates)), f"{filename}: dates must be unique and sorted"
-    for item in history:
-        date.fromisoformat(item["date"])
-        market = item.get("market", {})
-        # Older verified snapshots predate the market metadata envelope.
-        # Validate metadata whenever it exists; do not rewrite old provenance.
-        if market:
-            assert market.get("storefront") == storefront, f"{filename}: wrong storefront"
-            assert market.get("platform") == "iOS", f"{filename}: wrong platform"
-            assert market.get("category") == "Games", f"{filename}: wrong category"
-        for chart in ("free", "paid"):
-            rows = item.get(chart, [])
-            assert isinstance(rows, list), f"{filename} {item['date']} {chart}: not a list"
-            if rows:
-                assert 10 <= len(rows) <= 100, f"{filename} {item['date']} {chart}: invalid row count"
-                ids = [str(row.get("id", "")) for row in rows]
-                assert all(ids) and len(ids) == len(set(ids)), f"{filename} {item['date']} {chart}: invalid IDs"
-                assert all(row.get("name") for row in rows), f"{filename} {item['date']} {chart}: missing name"
-    return history
-
-
 def main():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     required = [
-        'data-board="us-ios"', 'data-board="cn-ios"',
-        'data-chart="free"', 'data-chart="paid"',
-        'id="movementFilter"', 'id="exportCsv"', 'id="refreshData"',
-        "历史数据质量", "SHA-256", "prefers-reduced-motion",
+        'data-chart="bestseller"', 'data-chart="most_played"',
+        'id="datePicker"', 'id="ranking"', 'id="snapshotTime"',
+        "WECHAT MINI GAME CHARTS", "TOP 10",
+        "畅销榜", "畅玩榜", "不伪造历史排名",
+        "prefers-reduced-motion", 'data/wechat/latest.json',
+        'data/wechat/daily/',
     ]
     missing = [item for item in required if item not in html]
-    assert not missing, f"Homepage missing current product features: {missing}"
-    for retired in ("Google Play", "us-android", "Steam", "Roblox"):
-        assert retired not in html, f"Retired product scope still appears in homepage: {retired}"
+    assert not missing, f"Homepage missing WeChat product features: {missing}"
+    for retired in ("data-board=\"us-ios\"", "data-chart=\"free\"", "data-chart=\"paid\""):
+        assert retired not in html, f"Retired App Store scope remains: {retired}"
 
-    for path in ("scripts/collect.py", "scripts/backfill_us_app_store_history.py"):
-        py_compile.compile(str(ROOT / path), doraise=True)
+    data_dir = ROOT / "data" / "wechat"
+    if (data_dir / "latest.json").exists():
+        latest = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+        assert latest.get("schema_version") == 1
+        assert latest.get("status") == "verified"
+        assert isinstance(latest.get("charts"), dict)
+        for chart in ("bestseller", "most_played"):
+            rows = latest["charts"].get(chart)
+            assert isinstance(rows, list) and len(rows) <= 10
+            ranks = [int(row["rank"]) for row in rows]
+            assert ranks == sorted(set(ranks)) and all(1 <= rank <= 10 for rank in ranks)
+            assert all(row.get("name") for row in rows)
+        date.fromisoformat(latest["date"])
 
-    for latest_name, history_name, storefront in (
-        ("latest-us.json", "history-us.json", "us"),
-        ("latest.json", "history.json", "cn"),
-    ):
-        latest = json.loads((ROOT / "data" / latest_name).read_text(encoding="utf-8"))
-        history = validate_history(history_name, storefront)
-        assert history[-1]["date"] == latest["date"], f"{latest_name}: latest/history mismatch"
-        for chart in ("free", "paid"):
-            rows = latest.get(chart, [])
-            assert 10 <= len(rows) <= 100, f"{latest_name} {chart}: invalid current chart size"
-            assert len({str(row["id"]) for row in rows}) == len(rows)
-
-    print("STATIC CHECK: PASS (US/CN iPhone charts, current UI controls, data integrity, collector syntax)")
+    scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+    assert scripts and "function load(date)" in scripts[0]
+    assert "data/wechat/latest.json" in scripts[0]
+    assert "slice(0,10)" in scripts[0]
+    print("STATIC CHECK: PASS (WeChat two-chart scope, Top 10 UI, empty-state integrity, snapshot contract)")
 
 
 if __name__ == "__main__":

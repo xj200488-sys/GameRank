@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Playwright smoke test for the US/CN App Store charts and mobile UI."""
+"""Playwright smoke test for the WeChat mini-game Top 10 homepage."""
 import asyncio
-import json
 import socket
 import subprocess
 import sys
@@ -28,80 +27,41 @@ async def main():
         else:
             raise RuntimeError("Local preview server did not start")
 
-        us = json.loads((ROOT / "data" / "latest-us.json").read_text(encoding="utf-8"))
-        cn = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
         errors = []
         async with async_playwright() as p:
             browser = await p.chromium.launch()
-            page = await browser.new_page(
-                viewport={"width": 390, "height": 844}, device_scale_factor=2,
-                accept_downloads=True
-            )
+            page = await browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
             page.on("pageerror", lambda error: errors.append(str(error)))
-            response = await page.goto(
-                f"http://127.0.0.1:{PORT}/", wait_until="domcontentloaded"
-            )
+            response = await page.goto(f"http://127.0.0.1:{PORT}/", wait_until="domcontentloaded")
             assert response and response.status == 200
-            await page.locator("#ranking .game").first.wait_for(timeout=15000)
-            assert (await page.locator("#ranking .game .name").first.inner_text()).strip() == us["free"][0]["name"]
-            assert await page.locator("#metrics .metric").count() == 4
-            assert await page.locator("#date option").count() >= 1
-            assert await page.locator("#ranking .game").count() == 20
-            assert await page.locator("#more").count() == 0
+            await page.locator("#ranking .empty").wait_for(timeout=10000)
+            assert "暂无已验证" in await page.locator("#ranking").inner_text()
+            assert await page.locator(".tab").count() == 2
+            assert await page.locator("#datePicker").count() == 1
 
-            await page.locator("#ranking .game").first.click()
-            await page.locator("#ranking .detail").wait_for(timeout=3000)
-            assert "历史排名趋势" in await page.locator("#ranking .detail").inner_text()
+            await page.locator('[data-chart="most_played"]').click()
+            assert await page.locator("#chartTitle").inner_text() == "畅玩榜"
+            assert await page.locator('[data-chart="most_played"]').get_attribute("aria-selected") == "true"
+            await page.locator('[data-chart="bestseller"]').click()
+            assert await page.locator("#chartTitle").inner_text() == "畅销榜"
 
-            async with page.expect_download() as download_info:
-                await page.locator("#exportCsv").click()
-            download = await download_info.value
-            assert "us-ios-free" in download.suggested_filename
-            assert us["date"] in download.suggested_filename
+            await page.locator("#datePicker").fill("2026-12-12")
+            await page.locator("#datePicker").dispatch_event("change")
+            await page.locator("#ranking .empty").wait_for(timeout=5000)
 
-            await page.locator("#movementFilter").select_option("all")
-            await page.locator('[data-chart="paid"]').click()
-            await page.wait_for_function(
-                "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
-                arg=us["paid"][0]["name"], timeout=15000
-            )
-            await page.locator('[data-board="cn-ios"]').click()
-            await page.wait_for_function(
-                "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
-                arg=cn["paid"][0]["name"], timeout=15000
-            )
-            await page.locator('[data-chart="free"]').click()
-            await page.wait_for_function(
-                "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
-                arg=cn["free"][0]["name"], timeout=15000
-            )
-
-            await page.locator("#search").fill(cn["free"][0]["name"])
-            assert await page.locator("#ranking .game").count() == 1
-            await page.locator("#search").fill("")
-            await page.locator("#refreshData").click()
-            await page.locator("#refreshData").wait_for(state="visible")
-            await page.wait_for_function(
-                "() => document.querySelector('#refreshData')?.textContent?.trim() === '刷新数据'",
-                timeout=15000
-            )
-
-            width = await page.evaluate(
-                "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
-            )
+            width = await page.evaluate("({inner: innerWidth, scroll: document.documentElement.scrollWidth})")
             assert width["scroll"] <= width["inner"], f"Mobile horizontal overflow: {width}"
-            navigation = await page.evaluate(
-                "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
-            )
+            navigation = await page.evaluate("performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0")
             assert navigation < 8000, f"DOM content loaded too slowly: {navigation}ms"
             assert not errors, f"JavaScript errors: {errors}"
+            await page.set_viewport_size({"width": 1280, "height": 900})
+            desktop = await page.evaluate("({inner: innerWidth, scroll: document.documentElement.scrollWidth})")
+            assert desktop["scroll"] <= desktop["inner"], f"Desktop horizontal overflow: {desktop}"
             print({
-                "http": response.status,
-                "us_free": len(us["free"]), "us_paid": len(us["paid"]),
-                "cn_free": len(cn["free"]), "cn_paid": len(cn["paid"]),
-                "details": "PASS", "CSV_export": "PASS", "chart_switching": "PASS",
-                "market_switching": "PASS", "search": "PASS", "refresh": "PASS",
-                "mobile_width": width, "dom_content_loaded_ms": round(navigation, 1),
+                "http": response.status, "chart_switching": "PASS",
+                "missing_data_state": "PASS", "date_selection": "PASS",
+                "mobile_width": width, "desktop_width": desktop,
+                "dom_content_loaded_ms": round(navigation, 1),
                 "javascript_errors": errors, "result": "PASS"
             })
             await browser.close()

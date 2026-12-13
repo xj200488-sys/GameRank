@@ -1,94 +1,53 @@
-# GameRank — iPhone Game Chart Intelligence
+# GameRank — 微信小游戏双榜观察站
 
-GameRank tracks public iPhone game charts in two App Store markets:
+GameRank 第一阶段聚焦中国大陆微信小游戏两个公开榜单：
 
-1. United States — Games / Top Free and Top Paid
-2. China mainland — Games / Top Free and Top Paid
+- **畅销榜 Top 10**
+- **畅玩榜 Top 10**
 
-Google Play is intentionally out of scope. Both markets use the same storefront family, device class, category, and chart types, making the comparison methodology more consistent.
+项目预算为零：不购买会员、不购买 API 调用次数、不接入付费数据服务。
 
-## What the project measures
+## 当前状态
 
-- App Store chart position (rank), not downloads, active players, revenue, or market share.
-- Daily snapshots for Top Free and Top Paid charts.
-- Day-over-day movement only when the previous calendar day's real snapshot exists. If that day is missing, the UI says so instead of comparing against an older date.
-- Search, rank sorting, market/date/chart selection, game details, and rank history sparklines.
-- Seven-day coverage is counted from actual calendar dates. Missing dates are not interpolated, backfilled from today's ranking, or represented as zero.
+- [x] 微信小游戏双榜产品范围已确定。
+- [x] 新版首页已切换为畅销榜 / 畅玩榜双榜结构。
+- [x] 每榜 Top 10 展示与日期选择交互已搭建。
+- [x] 无数据时明确显示“暂无已验证数据”，不使用虚构名次。
+- [x] 定义每日快照与来源溯源的数据结构。
+- [x] 更新静态检查、前端契约测试和浏览器冒烟测试。
+- [ ] 获得免费数据源自动采集、保存和公开展示的明确授权。
+- [ ] 接入获授权的数据源并验证连续每日采集。
+- [ ] 在真实数据通过验证后启用定时任务并部署新版。
 
-## Data source and collection
+**注意：当前尚未启用真实数据采集。** 免费页面可查看，不代表允许自动抓取、长期存档或公开再发布。MomoRank 是优先确认的候选来源，但授权尚未确认；不会调用付费 API、绕过 Pro 限制或使用未经许可的逆向接口。
 
-### Apple App Store RSS
+## 数据来源审计
 
-- Public Apple RSS feed, country storefront `us` or `cn`.
-- Games category (genre ID `6014`), Top Free and Top Paid, limit 20.
-- Collector: `scripts/collect.py`.
-- Current snapshots: `data/latest-us.json`, `data/latest.json`.
-- Historical snapshots: `data/history-us.json`, `data/history.json`.
-- Each current snapshot records the endpoint, storefront, device, category, chart type, fetch time, feed update time, entry count, and SHA-256 digest.
-- US historical Top Free and Top Paid backfill: `scripts/backfill_us_app_store_history.py`, using PastCharts monthly archives. Only dates with verified rows are imported; recent coverage in the source is sparse, so this does not guarantee a complete seven-day series. Those dates are explicitly labelled with PastCharts provenance; new daily observations are collected from Apple RSS.
-- Reuse of Apple data remains subject to Apple's applicable terms. PastCharts attribution is included when its archive is used.
+见 [docs/WECHAT_DATA_SOURCE_AUDIT.md](docs/WECHAT_DATA_SOURCE_AUDIT.md)，其中记录候选来源的免费可见性、自动采集与再发布授权、历史覆盖及实施边界。
 
-## Historical source audit
+## 数据结构
 
-- See [docs/SOURCE_AUDIT.md](docs/SOURCE_AUDIT.md) for the free-source, coverage and reuse-rights audit.
-- AppWinners publishes daily archives for all four requested iPhone Games charts and currently lists 2026-12-07 through 2026-12-12. Combined with GameRank's own Apple RSS snapshot for 2026-12-13, source-level observations exist for all seven dates from 2026-12-07 through 2026-12-13. AppWinners' terms allow quoting individual ranks with a link but do not clearly authorize bulk republication, so GameRank links to the original archive pages rather than mirroring the full charts; its internal data files still show only 2/7 days for each chart.
-- Original archives: [US Top Free](https://appwinners.eu/charts/ios/us/free/games/archive) · [US Top Paid](https://appwinners.eu/charts/ios/us/paid/games/archive) · [China Top Free](https://appwinners.eu/charts/ios/cn/free/games/archive) · [China Top Paid](https://appwinners.eu/charts/ios/cn/paid/games/archive).
+目标目录为 `data/wechat/`：
 
-## Automation
+- `latest.json`：最近一次成功采集的快照。
+- `daily/YYYY-MM-DD.json`：每个日期的独立历史快照。
 
-GitHub Actions workflow: `.github/workflows/gamerank-daily.yml`.
-- Scheduled daily at 15:30 UTC; can also be started manually.
-- Runs unit and frontend syntax tests.
-- Collects both chart types for both markets.
-- Backfills recent US App Store Top Free archive dates where available.
-- Keeps up to 90 dated snapshots per market.
-- A missing/invalid source date is skipped; it is never fabricated.
+两个榜单分别存放在 `charts.bestseller` 和 `charts.most_played`，每个最多 10 条。详细契约见 [data/wechat/README.md](data/wechat/README.md)。
 
-## Validation
+每条真实数据应保留来源名称、来源链接、采集时间和榜单日期。缺失日期不插值、不回填今日排名、不伪造升降。
+
+## 验证
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/collect.py
-python scripts/backfill_us_app_store_history.py
-```
-
-## Website
-
-https://xj200488-sys.github.io/GameRank/
-
-## Limitations
-
-- China mainland history starts accumulating from the first successful automated collection; no missing past dates are invented.
-- US Top Free and Top Paid history can be backfilled from PastCharts monthly archives where rows are available. China mainland history accumulates from the project's own daily Apple RSS collection.
-- Storefront charts are relative rankings, not direct measures of demand. Rank #1 in one market does not imply the same number of downloads as rank #1 in another.
-- App metadata and artwork are displayed as references to App Store entries. GameRank is independent and is not affiliated with Apple.
-
-
-## Product features
-
-- Movement filters for rising, falling, new entries, and unchanged games.
-- Per-game best / worst observed rank and real sample count.
-- Seven-day coverage calendar for the selected market and chart.
-- Source timestamps and SHA-256 digest shown with the selected snapshot.
-- CSV export for the selected chart date.
-- Manual refresh for the static JSON snapshots.
-
-## Project documentation
-
-- [Product specification and roadmap](docs/PRODUCT_SPEC.md)
-- [Data source, integrity, and rights policy](docs/DATA_POLICY.md)
-- [One-minute evaluation demo script](docs/DEMO_SCRIPT.md)
-
-## Quality checks
-
-The project includes Python unit tests, front-end JavaScript syntax checks, static data-integrity checks, and Playwright browser smoke tests for the US / China storefront and free / paid chart flows.
-
-Run locally:
-
-\`\`\`bash
 python -m unittest discover -s tests -v
 python scripts/quality_test.py
 python -m pip install playwright
 python -m playwright install chromium
 python scripts/browser_test.py
-\`\`\`
+```
+
+## 网站
+
+https://xj200488-sys.github.io/GameRank/
+
+新版目前在独立分支开发，尚未覆盖线上 `main`。在授权数据源和每日自动采集通过验证之前，不会将空页面伪装成真实榜单。

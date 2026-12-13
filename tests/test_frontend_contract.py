@@ -9,47 +9,28 @@ ROOT = Path(__file__).parents[1]
 
 
 class FrontendContractTests(unittest.TestCase):
-    def test_page_has_two_app_store_markets_and_free_paid_switch(self):
+    def test_page_targets_only_the_two_wechat_charts(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-board="us-ios"', html)
-        self.assertIn('data-board="cn-ios"', html)
-        self.assertIn('data-chart="free"', html)
-        self.assertIn('data-chart="paid"', html)
-        self.assertNotIn("Google Play", html)
-        self.assertNotIn("us-android", html)
+        self.assertIn('data-chart="bestseller"', html)
+        self.assertIn('data-chart="most_played"', html)
+        self.assertIn('id="datePicker"', html)
+        self.assertNotIn('data-board="us-ios"', html)
+        self.assertNotIn('data-chart="free"', html)
+        self.assertNotIn('data-chart="paid"', html)
 
-    def test_analytics_controls_and_transparency_are_present(self):
+    def test_top10_and_data_integrity_copy(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for feature in (
-            'id="movementFilter"',
-            'id="exportCsv"',
-            'id="refreshData"',
-            "历史排名趋势",
-            "SHA-256",
-            "PastCharts 月度 CSV 归档",
-            "来源说明",
-            "AppWinners 原始历史归档",
-            "https://appwinners.eu/charts/ios/",
-            "GameRank 暂不批量复制其完整榜单",
-            "daydot",
-        ):
-            self.assertIn(feature, html)
+        for phrase in ("TOP 10", "畅销榜", "畅玩榜", "不伪造历史排名", "等待已授权的数据源"):
+            self.assertIn(phrase, html)
+        self.assertIn("slice(0,10)", html)
+        self.assertIn("data/wechat/latest.json", html)
+        self.assertIn("data/wechat/daily/", html)
 
-    def test_top_20_scope_is_consistent(self):
+    def test_empty_data_is_not_replaced_with_demo_rankings(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
-        self.assertIn("/limit=20/genre=6014/json", html)
-        self.assertIn("/limit=20/genre={GENRE_ID}/json", collector)
-        self.assertIn("if not 10 <= len(apps) <= 20:", collector)
-        self.assertIn("真实返回条目 / Top 20", html)
-        self.assertNotIn('id="more"', html)
-
-    def test_history_remains_visible_when_latest_file_is_unavailable(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('fetch(cfg.latest,{cache:"no-store"}).catch(()=>null)', html)
-        self.assertIn('fetch(cfg.history,{cache:"no-store"}).catch(()=>null)', html)
-        self.assertIn('if(!ordered.length)throw new Error("latest and history are unavailable or empty")', html)
-        self.assertIn('latest:latest||ordered.at(-1)', html)
+        self.assertIn("该日期没有可验证的榜单快照", html)
+        self.assertIn("暂无已验证数据", html)
+        self.assertIn("不绕过付费限制", html)
 
     def test_page_javascript_parses(self):
         node = shutil.which("node")

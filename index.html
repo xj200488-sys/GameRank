@@ -3,246 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8f8fc">
-<meta name="description" content="GameRank：美国与中国大陆 iPhone 游戏免费榜、付费榜及真实历史排名趋势">
-<title>GameRank｜iPhone 游戏榜单</title>
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="GameRank 微信小游戏畅销榜与畅玩榜 Top 10，每日真实快照与排名变化。">
+<title>GameRank｜微信小游戏榜单</title>
 <style>
-:root{--ink:#191a24;--sub:#707585;--muted:#9ba0ad;--line:#e9eaf0;--purple:#6658d8;--purple-soft:#f0efff;--green:#168568;--red:#d35465;--bg:#f8f8fc}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f1efff 0,#fff 300px);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1050px;margin:auto;padding:0 22px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#7b6cf0,#5142bc);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:900}.brand b{font-size:19px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}.status{font-size:10px;color:var(--green);font-weight:750}
-.hero{padding:37px 0 22px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:1.8px;color:var(--purple)}h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-1.7px;margin:10px 0}.hero p{font-size:13px;line-height:1.8;color:var(--sub);max-width:700px;margin:10px 0 0}
-.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:23px 0 13px}.board{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;text-align:left;cursor:pointer;min-height:76px;transition:.18s}.board.active{background:#20202d;color:#fff;border-color:#20202d;box-shadow:0 9px 25px #1919231c}.board strong{display:block;font-size:14px}.board small{display:block;font-size:10px;opacity:.68;margin-top:6px}.board .symbol{float:right;font-size:22px;margin-top:-2px}
-.chart-switch{display:flex;gap:7px;margin:12px 0 17px}.chart-btn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 17px;font-size:11px;font-weight:750;color:var(--sub);cursor:pointer}.chart-btn.active{background:var(--purple-soft);color:var(--purple);border-color:#dedaff}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 24px}.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}.metric span{font-size:10px;color:var(--sub)}.metric strong{display:block;font-size:24px;letter-spacing:-.8px;margin-top:5px;font-variant-numeric:tabular-nums}.metric em{display:block;font-size:9px;color:var(--muted);font-style:normal;margin-top:4px;line-height:1.5}
-.panel{margin:25px 0 29px}.panelhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.panelhead h2{font-size:19px;margin:0}.panelhead p{font-size:10px;color:var(--muted);margin:5px 0 0}.hint{font-size:10px;color:var(--muted);white-space:nowrap}
-.toolbar{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}.search,.date,.sort,.movement-filter{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;font-size:11px;color:var(--ink);outline:none}.search{flex:1;min-width:160px}.date{width:145px}.sort{width:105px}.movement-filter{width:112px}.toolbtn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;color:var(--sub);font-size:10px;font-weight:750;cursor:pointer}.toolbtn.primary{background:#20202d;color:#fff;border-color:#20202d}.coverage{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:10px}.daydot{font-size:9px;padding:5px 7px;border-radius:7px;background:#f0f1f5;color:#858a98}.daydot.hit{background:#e9f7f1;color:#168568}.daydot.today{outline:1px solid #168568;font-weight:800}.qualityline{height:6px;border-radius:8px;background:#eff0f5;overflow:hidden;margin-top:9px}.qualityline span{display:block;height:100%;background:linear-gradient(90deg,#7669e8,#28a582);border-radius:8px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.trendstats{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--sub);margin:5px 0 8px}
-.list{display:grid;gap:8px}.game{display:grid;grid-template-columns:30px 49px minmax(0,1fr) 88px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px;cursor:pointer}.rank{font-size:12px;font-weight:850;color:#9297a5;text-align:center}.rank.top{color:var(--purple)}.cover{width:49px;height:49px;border-radius:12px;object-fit:cover;background:#f0efff}.info{min-width:0}.name{font-size:13px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.developer{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.tag{font-size:9px;background:#f1f2f6;color:#6e7381;border-radius:6px;padding:3px 6px}.tag.purple{background:#efedff;color:#6555d7}.movement{text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.movement small{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:4px}.up{color:var(--green)}.down{color:var(--red)}
-.detail{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 3px 3px;margin-top:3px;cursor:default}.detailtop{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:750}.detailtop small{font-size:9px;color:var(--muted);font-weight:400}.spark{display:block;width:100%;height:105px;margin:8px 0}.note{font-size:10px;color:var(--muted);line-height:1.8}.note a{color:var(--purple);text-decoration:none}.empty{padding:27px 18px;border:1px dashed var(--line);border-radius:14px;background:#fbfbfe;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
-.more{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--sub);padding:11px;margin-top:10px;font-size:11px;cursor:pointer}
-.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.insight{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.insight b{font-size:11px}.insight strong{display:block;font-size:21px;margin:6px 0}.insight small{font-size:10px;color:var(--muted);line-height:1.6}
-.sourcebox{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px}.sourcebox strong{font-size:11px}.sourcebox p{font-size:10px;color:var(--sub);line-height:1.8;margin:7px 0 0}
-.foot{padding:25px 0 40px;text-align:center;font-size:9px;color:#a0a4af;line-height:2}.foot a{color:var(--purple);text-decoration:none}
-@media(max-width:640px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 14px}.hero{padding-top:30px}.boards{gap:7px}.board{padding:11px;min-height:72px}.board strong{font-size:12px}.board small{font-size:9px}.board .symbol{font-size:18px}.game{grid-template-columns:23px 42px minmax(0,1fr) 70px;gap:8px;padding:8px}.cover{width:42px;height:42px}.name{font-size:12px}.developer{font-size:9px}.movement{font-size:11px}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:19px}.date{width:132px;padding:9px 7px;font-size:10px}.sort{width:88px;padding:9px 6px;font-size:10px}.insights{gap:7px}.insight{padding:10px}.insight strong{font-size:18px}}
-@media(max-width:370px){.game{grid-template-columns:19px 37px minmax(0,1fr) 64px;gap:6px}.cover{width:37px;height:37px}.chart-btn{padding:8px 13px}.date{width:118px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--ink:#202235;--muted:#81869a;--line:#e9eaf1;--paper:#fff;--bg:#f7f8fc;--purple:#6959df;--purple-soft:#f0eeff;--mint:#e8f8f1;--green:#16845e;--red:#d65c6b;--yellow:#fff5d9;--shadow:0 14px 40px #28264a0a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#efedff 0,transparent 32rem),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e6ef80}.brand{display:flex;align-items:center;gap:11px}.logo{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#8577f4,#5544c6);color:#fff;font-weight:900;font-size:21px;box-shadow:0 7px 18px #6959df40}.brand b{font-size:18px;letter-spacing:-.4px}.brand small{display:block;color:#9a9daf;font-size:9px;letter-spacing:1.8px;margin-top:3px}.top-right{font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#e5a83b;display:inline-block}
+.hero{padding:48px 0 25px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--purple);font-weight:850}.hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;line-height:1.12;margin:13px 0 12px}.hero h1 span{color:var(--purple)}.hero p{font-size:13px;line-height:1.9;color:var(--muted);max-width:650px;margin:0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:26px 0 24px}.summary-card{background:#ffffffc9;border:1px solid #e8e8f0;border-radius:16px;padding:15px 17px;box-shadow:var(--shadow)}.summary-card small{font-size:10px;color:var(--muted)}.summary-card strong{display:block;font-size:23px;margin-top:6px;letter-spacing:-.8px}.summary-card em{font-style:normal;font-size:10px;color:#a1a5b3;margin-left:5px;font-weight:500}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 13px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.5px}.section-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.date-control{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink);font:inherit;font-size:11px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tab{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 17px;text-align:left;cursor:pointer;transition:.2s;box-shadow:var(--shadow);color:var(--ink)}.tab.active{background:#242337;color:#fff;border-color:#242337;box-shadow:0 12px 26px #24233720}.tab-top{display:flex;align-items:center;justify-content:space-between}.tab b{font-size:14px}.tab .emoji{font-size:22px}.tab small{display:block;font-size:10px;opacity:.62;margin-top:7px}.tab .count{font-size:10px;opacity:.65}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.panel-top{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title{display:flex;align-items:center;gap:10px}.panel-title h3{font-size:15px;margin:0}.pill{background:var(--purple-soft);color:var(--purple);font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px}.source-time{font-size:10px;color:var(--muted);text-align:right}
+.ranking{padding:5px 18px 16px}.empty{margin:14px 0 7px;padding:30px 18px;text-align:center;border:1px dashed #dedfeb;border-radius:15px;background:#fbfbfe}.empty-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;font-size:23px}.empty b{font-size:13px}.empty p{font-size:11px;color:var(--muted);line-height:1.8;max-width:440px;margin:8px auto 0}.game-row{display:grid;grid-template-columns:34px 46px minmax(0,1fr) 78px;gap:12px;align-items:center;padding:12px 3px;border-bottom:1px solid #f0f0f5}.game-row:last-child{border-bottom:0}.rank{font-size:13px;font-weight:850;text-align:center;color:#969bad}.rank.first{color:#d49b29}.rank.second{color:#8b91a2}.rank.third{color:#b47b56}.cover{width:46px;height:46px;border-radius:13px;object-fit:cover;background:#f0efff}.game-name{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game-meta{font-size:10px;color:var(--muted);margin-top:5px}.movement{text-align:right;font-size:11px;font-weight:800}.movement.up{color:var(--green)}.movement.down{color:var(--red)}.movement small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:4px}
+.notice{margin:17px 0 0;border:1px solid #eee5c8;background:#fffcf2;border-radius:13px;padding:13px 15px;font-size:10px;line-height:1.8;color:#83764f}.notice b{color:#6e6037}.history{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.history-card{border:1px solid var(--line);background:#fff;border-radius:15px;padding:15px}.history-card b{font-size:11px}.history-card p{font-size:10px;color:var(--muted);line-height:1.7;margin:7px 0 0}
+.source{margin:32px 0 20px;padding:18px;border:1px solid var(--line);background:#fff;border-radius:16px}.source h3{font-size:12px;margin:0 0 7px}.source p{font-size:10px;line-height:1.9;color:var(--muted);margin:0}.source a{color:var(--purple);text-decoration:none}.footer{text-align:center;padding:20px 0 38px;color:#a2a6b3;font-size:9px;line-height:2}
+@media(max-width:640px){.wrap{padding:0 15px}.topbar{height:64px}.hero{padding:34px 0 17px}.hero h1{font-size:35px}.summary{gap:7px}.summary-card{padding:11px}.summary-card strong{font-size:19px}.summary-card small{font-size:9px}.tab{padding:13px}.tab b{font-size:12px}.tab small{font-size:9px}.section-head h2{font-size:17px}.panel-top{padding:15px}.ranking{padding:4px 12px 12px}.game-row{grid-template-columns:25px 40px minmax(0,1fr) 62px;gap:8px;padding:10px 1px}.cover{width:40px;height:40px}.game-name{font-size:11px}.history{grid-template-columns:1fr}.source-time{font-size:9px}.top-right{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">G</div><div><b>GameRank</b><small>IPHONE GAME CHART INTELLIGENCE</small></div></div><div class="status" id="status">● 正在读取数据</div></header>
-<section class="hero"><div class="eyebrow">APP STORE · GAME CHARTS</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>追踪美国与中国大陆 iPhone 游戏榜单。查看免费榜、付费榜、每日名次变化与真实历史趋势。所有缺失日期如实标注，不用估算数据填补。</p></section>
-<nav class="boards" aria-label="选择市场">
-<button class="board active" data-board="us-ios"><span class="symbol">🇺🇸</span><strong>美国区 · iPhone</strong><small>United States · App Store</small></button>
-<button class="board" data-board="cn-ios"><span class="symbol">🇨🇳</span><strong>中国大陆 · iPhone</strong><small>Mainland China · App Store</small></button>
-</nav>
-<div class="chart-switch" aria-label="选择榜单类型">
-<button class="chart-btn active" data-chart="free">免费榜</button>
-<button class="chart-btn" data-chart="paid">付费榜</button>
-</div>
-<div class="metrics" id="metrics"></div>
-<section class="panel">
-<div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新上榜</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
-<div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
+<header class="topbar">
+  <div class="brand"><div class="logo">G</div><div><b>GameRank</b><small>WECHAT MINI GAME CHARTS</small></div></div>
+  <div class="top-right"><i class="dot"></i><span id="status">数据源待确认</span></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">WECHAT MINI GAMES · CHINA</div>
+  <h1>小游戏热度，<br><span>每天看得见。</span></h1>
+  <p>聚焦微信小游戏两大核心公开榜单。追踪畅销榜与畅玩榜 Top 10，记录每日名次变化，让每一次上升与新晋都有迹可循。</p>
 </section>
-<section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>中美共同上榜</h2><p>按 App Store 应用 ID 匹配同一款游戏</p></div><span class="hint" id="sharedCount"></span></div><div id="marketCompare"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>历史数据质量</h2><p>按真实采集日期统计，不补造历史</p></div><span class="hint" id="historyCount">历史覆盖</span></div><div class="insights" id="historyAnalysis"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
-<footer class="foot">GameRank · 独立数据观察项目，非 Apple 官方产品。<br>排名代表商店公开榜位，不代表下载量、活跃玩家数或收入。<br><a href="https://www.apple.com/itunes/affiliates/resources/documentation/itunes-store-web-service-search-api.html" target="_blank" rel="noopener">Apple RSS 文档</a> · <a href="https://pastcharts.com/data/" target="_blank" rel="noopener">PastCharts 历史数据</a> · <a href="https://pastcharts.com/about/" target="_blank" rel="noopener">PastCharts 使用说明</a></footer>
+<section class="summary" aria-label="产品范围">
+  <div class="summary-card"><small>追踪榜单</small><strong>02 <em>双榜</em></strong></div>
+  <div class="summary-card"><small>每榜覆盖</small><strong>Top 10 <em>免费范围</em></strong></div>
+  <div class="summary-card"><small>历史方式</small><strong>每日快照 <em>不补造</em></strong></div>
+</section>
+<div class="section-head"><div><h2>今日排行榜</h2><p>只展示经过来源验证的真实名次</p></div><input id="datePicker" class="date-control" type="date" aria-label="选择榜单日期"></div>
+<div class="tabs" role="tablist" aria-label="选择榜单">
+  <button class="tab active" id="tab-bestseller" role="tab" aria-selected="true" data-chart="bestseller"><div class="tab-top"><b>畅销榜</b><span class="emoji">💎</span></div><small>商业表现 · Top 10</small></button>
+  <button class="tab" id="tab-most_played" role="tab" aria-selected="false" data-chart="most_played"><div class="tab-top"><b>畅玩榜</b><span class="emoji">🎮</span></div><small>游玩热度 · Top 10</small></button>
+</div>
+<section class="panel">
+  <div class="panel-top"><div class="panel-title"><h3 id="chartTitle">畅销榜</h3><span class="pill">TOP 10</span></div><div class="source-time" id="snapshotTime">等待首个已验证快照</div></div>
+  <div class="ranking" id="ranking" aria-live="polite"><div class="empty"><div class="empty-icon">🧭</div><b>正在等待已授权的数据源</b><p>目前还没有可公开展示的真实快照。数据源授权确认并完成首次采集后，榜单会自动显示在这里。</p></div></div>
+</section>
+<div class="notice"><b>数据诚信说明：</b>免费页面可查看，不代表允许自动抓取和公开再发布。GameRank 不绕过付费限制，不伪造历史排名；数据缺失时会明确提示。</div>
+<div class="section-head"><div><h2>历史与排名变化</h2><p>只对比真实存在的连续日期快照</p></div></div>
+<div class="history">
+  <div class="history-card"><b>📅 每日历史</b><p>每天成功获取后保存一份独立快照。某天采集失败就保留缺口，不用前一天的数据补齐。</p></div>
+  <div class="history-card"><b>↕️ 名次变化</b><p>仅与前一个自然日比较。没有上一日记录时显示“暂无可比数据”，不跨日猜测升降。</p></div>
+</div>
+<section class="source"><h3>数据来源与更新规则</h3><p>计划接入经明确授权的免费微信小游戏榜单数据源。当前自动采集尚未启用。<span id="sourceDetail">来源授权确认后，将在此显示来源名称、原始链接与采集时间。</span></p></section>
+</main>
+<footer class="footer">GameRank · 微信小游戏榜单观察站<br>独立数据观察项目，与微信官方无隶属关系。</footer>
 </div>
 <script>
-const $=s=>document.querySelector(s);
-const CFG={
- "us-ios":{label:"美国区",country:"United States",latest:"./data/latest-us.json",history:"./data/history-us.json"},
- "cn-ios":{label:"中国大陆",country:"China mainland",latest:"./data/latest.json",history:"./data/history.json"}
-};
-const S={board:"us-ios",chart:"free",selected:"",open:null,all:{},loading:false,lastLoaded:""};
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=v=>Number(v||0).toLocaleString("en-US");
-const iso=v=>String(v||"").slice(0,10);
-function normalize(raw){
- if(!raw)return null;
- const rows=Array.isArray(raw[S.chart])?raw[S.chart]:[];
- const games=rows.map((g,i)=>({id:String(g.id||""),rank:Number(g.rank)||i+1,name:g.name||"",developer:g.artist||g.developer||"",image:g.artwork||"",url:g.url||"",category:g.category||"Games"}))
-  .filter(g=>g.id&&g.name&&Number.isFinite(g.rank)).sort((a,b)=>a.rank-b.rank).slice(0,20);
- return {date:iso(raw.date),updated_at:raw.updated_at||"",market:raw.market||{},games,source:raw.provenance?.[S.chart]||null};
-}
-function snapshots(board){
- const raw=S.all[board]?.history||[];
- return raw.map(x=>normalizeFor(x,S.chart)).filter(x=>x&&x.games.length>0).sort((a,b)=>a.date.localeCompare(b.date));
-}
-function normalizeFor(raw,chart){
- if(!raw)return null;
- const rows=Array.isArray(raw[chart])?raw[chart]:[];
- const games=rows.map((g,i)=>({id:String(g.id||""),rank:Number(g.rank)||i+1,name:g.name||"",developer:g.artist||g.developer||"",image:g.artwork||"",url:g.url||"",category:g.category||"Games"}))
-  .filter(g=>g.id&&g.name&&Number.isFinite(g.rank)).sort((a,b)=>a.rank-b.rank);
- return {date:iso(raw.date),updated_at:raw.updated_at||"",market:raw.market||{},games,source:raw.provenance?.[chart]||null};
-}
-function chosen(){
- const arr=snapshots(S.board);
- return arr.find(x=>x.date===S.selected)||null;
-}
-function priorCalendarDay(snap){
- if(!snap)return null;
- const target=new Date(Date.parse(snap.date+"T00:00:00Z")-86400000).toISOString().slice(0,10);
- return snapshots(S.board).find(x=>x.date===target)||null;
-}
-function movement(game,snap){
- const prev=priorCalendarDay(snap);
- if(!prev)return {kind:"missing",value:null};
- const old=prev.games.find(x=>x.id===game.id);
- if(!old)return {kind:"new",value:null};
- return {kind:"change",value:old.rank-game.rank};
-}
-function trend(game){
- return snapshots(S.board).map(s=>({date:s.date,rank:s.games.find(x=>x.id===game.id)?.rank??null})).filter(x=>x.rank!==null);
-}
-function spark(game){
- const pts=trend(game);
- if(pts.length<2)return '<div class="note">目前只有 '+pts.length+' 个有效日期样本，至少需要两个日期才能绘制趋势。</div>';
- const lo=Math.min(...pts.map(x=>x.rank)),hi=Math.max(...pts.map(x=>x.rank)),span=hi-lo||1;
- const coords=pts.map((p,i)=>(i/(pts.length-1)*320).toFixed(1)+','+(10+(p.rank-lo)/span*65).toFixed(1)).join(" ");
- const labels=pts.map((p,i)=>'<text x="'+(i/(pts.length-1)*320).toFixed(1)+'" y="94" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
- return '<svg class="spark" viewBox="0 0 320 102" preserveAspectRatio="none"><polyline points="'+coords+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+labels+'</svg>';
-}
-function renderMetrics(snap){
- const games=snap?.games||[],moves=games.map(g=>movement(g,snap)),known=moves.filter(x=>x.kind==="change");
- const rising=known.filter(x=>x.value>0).length,falling=known.filter(x=>x.value<0).length,arr=snapshots(S.board);
- const latest=arr.at(-1),week=latest?arr.filter(x=>(Date.parse(latest.date+"T00:00:00Z")-Date.parse(x.date+"T00:00:00Z"))/86400000<7):[];
- const coverage=Math.min(7,week.length);
- $("#metrics").innerHTML='<div class="metric"><span>当前榜单收录</span><strong>'+fmt(games.length)+'</strong><em>真实返回条目 / Top 20</em></div><div class="metric"><span>排名上升 / 下降</span><strong><span class="up">'+rising+'</span> / <span class="down">'+falling+'</span></strong><em>仅与前一自然日比较</em></div><div class="metric"><span>七日历史覆盖</span><strong>'+coverage+' / 7</strong><em>'+(coverage===7?"已覆盖最近七个自然日":"历史缺档不会被估算补齐")+'</em></div><div class="metric"><span>本次数据更新时间</span><strong style="font-size:15px">'+(snap?.updated_at?esc(snap.updated_at.slice(11,16)):"—")+'</strong><em>'+esc(snap?.date||"尚无数据日期")+' · 本地快照时间</em></div>';
-}
-function renderList(){
- const snap=chosen(),q=$("#search").value.trim().toLowerCase(),filter=$("#movementFilter").value;
- let list=(snap?.games||[]).filter(g=>(g.name+" "+g.developer).toLowerCase().includes(q));
- list=list.filter(g=>{const m=movement(g,snap);return filter==="all"||(filter==="up"&&m.kind==="change"&&m.value>0)||(filter==="down"&&m.kind==="change"&&m.value<0)||(filter==="new"&&m.kind==="new")||(filter==="same"&&m.kind==="change"&&m.value===0)});
- const sort=$("#sort").value;
- if(sort!=="rank")list.sort((a,b)=>{
-  const x=movement(a,snap),y=movement(b,snap);
-  if(x.kind!=="change"&&y.kind==="change")return 1;
-  if(y.kind!=="change"&&x.kind==="change")return -1;
-  if(x.kind!=="change"&&y.kind!=="change")return 0;
-  return sort==="rise"?y.value-x.value:x.value-y.value;
- });
- const shown=list.slice(0,20);
- $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="missing"?'<small>前日缺档</small>':m.kind==="new"?'<small class="up">新上榜</small>':m.value>0?'<small class="up">↑ 上升 '+m.value+' 位</small>':m.value<0?'<small class="down">↓ 下降 '+Math.abs(m.value)+' 位</small>':'<small>排名不变</small>';
-  const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
-  const expanded=S.open===g.id;
-  const source=snap?.source?.provider||"Apple App Store RSS";
-  return '<article class="game" data-id="'+esc(g.id)+'"><div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+cover+'<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag purple">'+(S.chart==="free"?"免费榜":"付费榜")+'</span><span class="tag">'+esc(g.category||"Games")+'</span></div></div><div class="movement">'+mv+'</div>'+(expanded?'<div class="detail"><div class="detailtop">历史排名趋势 <small>'+trend(g).length+' 个真实日期样本</small></div>'+(()=>{const ts=trend(g),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>历史最佳 #'+best+'</span><span>历史最差 #'+worst+'</span><span>最近排名 #'+g.rank+'</span><span>有效样本 '+ts.length+' 天</span></div>'})()+spark(g)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+'</article>';
- }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'该日期没有此类型的榜单快照。请查看其他有数据的日期。')+'</div>';
- document.querySelectorAll(".game").forEach(el=>el.onclick=e=>{if(e.target.closest(".detail a"))return;S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()});
-}
-function renderInsights(snap){
- const prev=priorCalendarDay(snap),games=snap?.games||[];
- if(!prev){
-  $("#changeDate").textContent="无前一日快照";
-  $("#insights").innerHTML='<div class="insight"><b>前一日数据</b><strong>暂不可比</strong><small>没有前一个自然日的真实快照，因此不会把隔日变化当作日变化。</small></div><div class="insight"><b>本日榜单</b><strong>'+games.length+' 款</strong><small>当前选择日期实际收录的游戏数量。</small></div>';
-  return;
- }
- const deltas=games.map(g=>movement(g,snap)).filter(x=>x.kind==="change");
- const up=deltas.filter(x=>x.value>0).length,down=deltas.filter(x=>x.value<0).length,same=deltas.filter(x=>x.value===0).length,newCount=games.filter(g=>movement(g,snap).kind==="new").length;
- $("#changeDate").textContent=snap.date+" vs "+prev.date;
- $("#insights").innerHTML='<div class="insight"><b>排名上升 / 下降</b><strong><span class="up">'+up+'</span> / <span class="down">'+down+'</span></strong><small>同一游戏 ID 与前一自然日比较；排名越靠前视为上升。</small></div><div class="insight"><b>新上榜 / 保持不变</b><strong>'+newCount+' / '+same+'</strong><small>新上榜仅在前一自然日快照存在时判定。</small></div>';
-}
-function renderMarketCompare(snap){
- const otherBoard=S.board==="us-ios"?"cn-ios":"us-ios";
- const other=snapshots(otherBoard).find(x=>x.date===snap?.date);
- if(!snap||!other){
-  $("#sharedCount").textContent="缺少同日快照";
-  $("#marketCompare").innerHTML='<div class="empty">两个市场需要有相同日期的榜单快照，才能进行公平的同日比较。</div>';
-  return;
- }
- const otherById=new Map(other.games.map(g=>[g.id,g]));
- const shared=snap.games.map(g=>({active:g,other:otherById.get(g.id)})).filter(x=>x.other);
- $("#sharedCount").textContent=shared.length+" 款共同上榜";
- $("#marketCompare").innerHTML=shared.length?'<div class="sourcebox"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th style="text-align:left;padding:8px">游戏</th><th style="text-align:right;padding:8px">'+(S.board==="us-ios"?"美国":"中国")+'</th><th style="text-align:right;padding:8px">'+(S.board==="us-ios"?"中国":"美国")+'</th><th style="text-align:right;padding:8px">名次差</th></tr></thead><tbody>'+shared.slice(0,12).map(x=>'<tr style="border-top:1px solid #e9eaf0"><td style="padding:8px">'+esc(x.active.name)+'</td><td style="text-align:right;padding:8px">#'+x.active.rank+'</td><td style="text-align:right;padding:8px">#'+x.other.rank+'</td><td style="text-align:right;padding:8px">'+Math.abs(x.active.rank-x.other.rank)+' 位</td></tr>').join("")+'</tbody></table><p class="note">按 Apple App Store 应用 ID 匹配，避免中英文名称差异造成误配。只比较同一天、同一榜单类型的名次；榜位不是下载量或收入。</p></div>':'<div class="empty">这两个市场当天没有相同 App ID 的游戏同时进入当前 Top 20。</div>';
-}
-function renderHistory(snap){
- const arr=snapshots(S.board),last=arr.at(-1),week=last?arr.filter(x=>(Date.parse(last.date+"T00:00:00Z")-Date.parse(x.date+"T00:00:00Z"))/86400000<7):[];
- const days=week.length,dates=week.map(x=>x.date),complete=days===7&&((Date.parse(week.at(-1).date+"T00:00:00Z")-Date.parse(week[0].date+"T00:00:00Z"))/86400000===6);
- const daySlots=Array.from({length:7},(_,i)=>{const d=new Date(Date.parse((last?.date||new Date().toISOString().slice(0,10))+"T00:00:00Z")-(6-i)*86400000).toISOString().slice(0,10);return '<span class="daydot '+(dates.includes(d)?"hit ":"")+(d===last?.date?"today":"")+'">'+d.slice(5)+'</span>'}).join("");
- $("#historyCount").textContent=arr.length+" 个归档日期";
- $("#historyAnalysis").innerHTML='<div class="insight"><b>最近七日覆盖</b><strong>'+days+' / 7</strong><small>'+(complete?"最近七个自然日均有快照。":"尚未覆盖完整七天；缺失日期不会补造。")+'</small><div class="qualityline"><span style="width:'+(days/7*100)+'%"></span></div><div class="coverage">'+daySlots+'</div></div><div class="insight"><b>历史区间</b><strong style="font-size:14px">'+(arr.length?arr[0].date+" — "+arr.at(-1).date:"暂无")+'</strong><small>当前榜单类型：'+(S.chart==="free"?"免费榜":"付费榜")+'；按真实日期归档。当前累计 '+arr.length+' 天。</small></div>';
-}
-function renderSource(snap){
- const src=snap?.source||null,provider=src?.provider||"Apple App Store RSS";
- const fetched=src?.fetched_at||snap?.updated_at||"暂无记录";
- const endpoint=src?.endpoint||"https://itunes.apple.com/"+(S.board==="us-ios"?"us":"cn")+"/rss/"+(S.chart==="free"?"topfreeapplications":"toppaidapplications")+"/limit=20/genre=6014/json";
- const archiveNote=src?.source_type==="pastcharts_monthly_archive"?"该历史日期来自 PastCharts 月度 CSV 归档；已按美国区 Games 免费榜 / 付费榜筛选，并保留来源标记。":src?.source_type==="pastcharts_daily_archive"?"该历史日期来自 PastCharts 每日归档；新采集日期由 Apple RSS 获取。":"当前日期来源为 Apple App Store RSS 公共榜单接口。";
- const digest=src?.sha256?src.sha256.slice(0,16)+"…":"当前快照未提供摘要";
- const feedTime=src?.feed_updated_at||"来源未提供更新时间";
- const marketCode=S.board==="us-ios"?"us":"cn",chartCode=S.chart==="free"?"free":"paid";
- const appWinnersArchive="https://appwinners.eu/charts/ios/"+marketCode+"/"+chartCode+"/games/archive";
- $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：'+esc(CFG[S.board].country)+' · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>数据接口：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看数据源 ↗</a><br>外部历史核验：<a href="'+esc(appWinnersArchive)+'" target="_blank" rel="noopener">AppWinners 原始历史归档 ↗</a><br>授权说明：AppWinners 条款允许引用单项排名并附链接；GameRank 暂不批量复制其完整榜单。<br>数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
-}
-function render(){
- const snap=chosen(),cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
- $("#listTitle").textContent=cfg.label+" "+label+"游戏榜";
- $("#listSubtitle").textContent="App Store · Games · "+(S.chart==="free"?"Top Free":"Top Paid");
- $("#snapshotLabel").textContent=snap?"数据日期 · "+snap.date:"该日期无数据";
- const dates=snapshots(S.board).slice().reverse();
- $("#date").innerHTML=dates.length?dates.map(x=>'<option value="'+x.date+'">'+x.date+'</option>').join(""):'<option value="">暂无历史日期</option>';
- $("#date").value=S.selected||"";
- $("#movementFilter").value=$("#movementFilter").value||"all";
- document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
- document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderList();renderInsights(snap);renderMarketCompare(snap);renderHistory(snap);renderSource(snap);
-}
-async function loadAll(){
- if(S.loading)return;
- S.loading=true;$("#refreshData").disabled=true;$("#refreshData").textContent="更新中…";
- $("#status").textContent="● 正在连接数据";
- await Promise.all(Object.entries(CFG).map(async([key,cfg])=>{
-  try{
-   // latest.json and history.json are independent assets: a missing or stale
-   // latest file must never hide valid archived snapshots for that market.
-   const [lr,hr]=await Promise.all([
-    fetch(cfg.latest,{cache:"no-store"}).catch(()=>null),
-    fetch(cfg.history,{cache:"no-store"}).catch(()=>null)
-   ]);
-   let latest=null,history=[];
-   if(hr?.ok){
-    try{const payload=await hr.json();if(Array.isArray(payload))history=payload}catch(e){}
-   }
-   if(lr?.ok){
-    try{const payload=await lr.json();if(payload&&payload.date)latest=payload}catch(e){}
-   }
-   const byDate=new Map(history.filter(x=>x&&x.date).map(x=>[iso(x.date),x]));
-   if(latest)byDate.set(iso(latest.date),latest);
-   const ordered=[...byDate.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date)));
-   if(!ordered.length)throw new Error("latest and history are unavailable or empty");
-   S.all[key]={latest:latest||ordered.at(-1),history:ordered};
-  }catch(e){S.all[key]={latest:null,history:[],error:String(e)}}
- }));
- const arr=snapshots(S.board);
- S.selected=arr.length?arr.at(-1).date:"";
- const connected=Object.values(S.all).filter(x=>x.history.length).length;
- S.lastLoaded=new Date().toLocaleString("zh-CN");
- $("#status").textContent=connected?("● 已连接 "+connected+" / 2 个市场"):"● 暂无可用数据";
- S.loading=false;$("#refreshData").disabled=false;$("#refreshData").textContent="刷新数据";
- render();
-}
-document.querySelectorAll(".board").forEach(b=>b.onclick=()=>{S.board=b.dataset.board;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.open=null;render()});
-document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.open=null;render()});
-$("#date").onchange=()=>{S.selected=$("#date").value;S.open=null;render()};
-$("#search").oninput=()=>{renderList()};
-$("#sort").onchange=()=>renderList();
-$("#movementFilter").onchange=()=>{renderList()};
-
-$("#refreshData").onclick=()=>loadAll();
-$("#exportCsv").onclick=()=>{
- const snap=chosen();if(!snap||!snap.games.length){$("#status").textContent="● 当前没有可导出的数据";return}
- const rows=[["date","market","chart","rank","app_id","game_name","developer","movement","rank_change","source"]];
- snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_entry":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"Apple App Store RSS"])});
- const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="gamerank-"+S.board+"-"+S.chart+"-"+snap.date+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-};
-loadAll();
+(function(){
+  const names={bestseller:"畅销榜",most_played:"畅玩榜"};
+  let snapshot=null,active="bestseller";
+  const $=id=>document.getElementById(id);
+  const dateInput=$("datePicker");
+  const today=new Date();
+  const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  dateInput.max=localDate;dateInput.value=localDate;
+  function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function empty(message){$("ranking").innerHTML='<div class="empty"><div class="empty-icon">🧭</div><b>'+safeText(message)+'</b><p>该日期没有可验证的榜单快照。GameRank 不会用样例或旧排名填补缺失数据。</p></div>';}
+  function render(){
+    $("chartTitle").textContent=names[active];
+    if(!snapshot||!snapshot.charts||!Array.isArray(snapshot.charts[active])){empty("暂无已验证的"+names[active]+"数据");return;}
+    const rows=snapshot.charts[active].slice(0,10);
+    if(!rows.length){empty("该日期暂无"+names[active]+"数据");return;}
+    $("ranking").innerHTML=rows.map((game,i)=>{
+      const rank=Number(game.rank)||i+1;
+      const movement=game.movement||{};
+      let move="—",cls="";
+      if(Number.isFinite(Number(movement.change))&&movement.change!==null){const n=Number(movement.change);move=n>0?"↑ "+n:n<0?"↓ "+Math.abs(n):"—";cls=n>0?"up":n<0?"down":"";}
+      const cover=game.artwork||game.icon||"";
+      return '<article class="game-row"><div class="rank '+(rank<=3?["first","second","third"][rank-1]:"")+'">'+rank+'</div>'+
+        (cover?'<img class="cover" src="'+safeText(cover)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="cover"></div>')+
+        '<div><div class="game-name">'+safeText(game.name||"未命名游戏")+'</div><div class="game-meta">'+safeText(game.developer||game.publisher||"微信小游戏")+'</div></div>'+
+        '<div class="movement '+cls+'">'+move+'<small>'+(movement.label?"较昨日":"名次")+'</small></div></article>';
+    }).join("");
+  }
+  async function load(date){
+    $("status").textContent="正在读取快照";
+    $("snapshotTime").textContent="正在读取…";
+    snapshot=null;
+    try{
+      const url=date===localDate?"data/wechat/latest.json":"data/wechat/daily/"+date+".json";
+      const response=await fetch(url,{cache:"no-store"});
+      if(!response.ok)throw new Error("snapshot missing");
+      const data=await response.json();
+      if(!data||data.date!==date||!data.charts)throw new Error("invalid snapshot");
+      snapshot=data;
+      $("status").textContent="已载入真实快照";
+      $("snapshotTime").textContent=(data.updated_at||"已保存")+" · "+date;
+      if(data.source&&data.source.name){
+        $("sourceDetail").innerHTML=' 来源：'+safeText(data.source.name)+(data.source.url?' · <a href="'+safeText(data.source.url)+'" target="_blank" rel="noopener">查看原始来源</a>':"");
+      }
+    }catch(_){
+      $("status").textContent="暂无已验证数据";
+      $("snapshotTime").textContent="该日期无快照";
+    }
+    render();
+  }
+  document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+    active=button.dataset.chart;
+    document.querySelectorAll(".tab").forEach(tab=>{const selected=tab===button;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));});
+    render();
+  }));
+  dateInput.addEventListener("change",()=>{if(dateInput.value)load(dateInput.value);});
+  load(localDate);
+})();
 </script>
 </body>
 </html>
