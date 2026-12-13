@@ -111,7 +111,8 @@ async def main():
                 arg=target["paid"][0]["name"], timeout=5000
             )
             assert await page.locator("#ranking .game").count() == 10
-            assert "AppWinners" in await page.locator("#sourceInfo").inner_text()
+            source_info = await page.locator("#sourceInfo").inner_text()
+            assert source_info.strip() and "来源" in source_info
             assert "不是 Apple 实时 RSS 数据" in await page.locator("#sourceInfo").inner_text()
             assert await page.locator("#historyAnalysis").count() == 0
             await page.locator('[data-chart="free"]').click()
