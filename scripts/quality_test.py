@@ -35,7 +35,7 @@ def main():
         'data-chart="free"', 'data-chart="paid"', 'id="exportCsv"',
         'id="refreshData"', 'id="dateStrip"', 'id="ranking"',
         'id="advancedAnalytics"', 'id="trendGame"', 'id="sevenDayChart"',
-        "function sevenDayCoverage(board)", "STEADY GAMES",
+        "function sevenDayCoverage(board)", "spotlight-steady", "spotlight-full-row", "trend-day-cover",
         'sourceType==="manual_single_page_entry"', "prefers-reduced-motion",
     ]
     for item in required:
