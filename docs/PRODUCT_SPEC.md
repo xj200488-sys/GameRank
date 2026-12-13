@@ -17,7 +17,7 @@ GameRank is an evidence-led dashboard for the United States iPhone App Store Gam
 - Switch among three focused views: Rankings, Rank Changes, and Seven-day Trends.
 - Expand a game to inspect observed rank history.
 - Inspect the daily spotlight: biggest climber, biggest drop, new Top 10 entries, and most represented game genre, when comparable snapshots exist.
-- Inspect a selected game's seven-calendar-day rank path, with missing snapshots and out-of-Top-10 days shown as gaps rather than invented ranks.
+- Inspect a selected game's seven-calendar-day rank path, with a compact summary of selected-date rank, seven-day best, valid rank days, and data coverage; missing snapshots and out-of-Top-10 days are shown as gaps rather than invented ranks.
 - Export the selected snapshot to CSV.
 - View the market movement radar and same-chart two-game comparison, both derived from saved snapshots.
 - Select from games present in the saved history, not only games in today's Top 10, for seven-day trend inspection.
