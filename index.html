@@ -689,6 +689,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
  .podium-number{font-size:14px}
 }
 
+
+/* Re-enable only the focused panels after legacy layout rules. */
+body[data-view="movement"] .highlight-panel{display:block!important}
+body[data-view="trend"] #advancedAnalytics{display:block!important}
 </style>
 </head>
 <body data-view="ranking">
