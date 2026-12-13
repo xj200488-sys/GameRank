@@ -47,6 +47,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn(".slice(0,10)", html)
         self.assertIn('sourceType==="manual_single_page_entry"', html)
         self.assertIn("function sevenDayCoverage(board)", html)
+        self.assertIn("新进 Top 10", html)
+        self.assertIn("const selected=S.selected;S.chart=b.dataset.chart", html)
         self.assertNotIn('id="more"', html)
 
     def test_history_remains_visible_when_latest_file_is_unavailable(self):
