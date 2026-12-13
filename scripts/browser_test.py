@@ -84,6 +84,10 @@ async def main():
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
                 arg=target["paid"][0]["name"], timeout=5000
             )
+            assert await page.locator("#ranking .game").count() == 10
+            assert "AppWinners" in await page.locator("#sourceInfo").inner_text()
+            assert "不是 Apple 实时 RSS 数据" in await page.locator("#sourceInfo").inner_text()
+            assert (await page.locator("#historyAnalysis .insight strong").first.inner_text()).strip() == "7 / 7"
             await page.locator('[data-chart="free"]').click()
             await page.locator("#search").fill(us["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
