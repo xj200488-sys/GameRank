@@ -165,6 +165,7 @@ class FrontendContractTests(unittest.TestCase):
             "function miDateRange(end,count=7)", "priorCalendarDay(snap)",
             "data-mi-compare", "miRows(date,chart)",
             "没有该榜单快照或游戏未进入 Top 10",
+            "mi-rank-track", "mi-opportunity-bars", "越靠上，排名越高",
         ):
             self.assertIn(feature, js)
         self.assertNotIn("fetch(", js, "Market intelligence must not add a third-party data fetch")
