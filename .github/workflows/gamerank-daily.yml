@@ -31,14 +31,9 @@ jobs:
           python-version: "3.11"
       - name: Run unit and frontend tests
         run: python -m unittest discover -s tests -v
-      - name: Collect Apple App Store charts for US and China
+      - name: Collect US Apple App Store Games Top Free and Top Paid
         if: github.event_name != 'pull_request'
         run: python scripts/collect.py
-      - name: Backfill recent US Top Free and Top Paid history
-        if: github.event_name != 'pull_request'
-        id: us_history
-        continue-on-error: true
-        run: python scripts/backfill_us_app_store_history.py
       - name: Commit verified snapshots
         if: github.event_name != 'pull_request'
         run: |
