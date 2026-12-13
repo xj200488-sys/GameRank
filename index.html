@@ -42,7 +42,7 @@
 <div class="metrics" id="metrics"></div>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新上榜</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
+<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
 <section class="panel"><div class="panelhead"><div><h2>当日榜单变化</h2><p>与前一个自然日的真实快照比较</p></div><span class="hint" id="changeDate"></span></div><div class="insights" id="insights"></div></section>
@@ -138,7 +138,7 @@ function renderList(){
  });
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="missing"?'<small>前日缺档</small>':m.kind==="new"?'<small class="up">新上榜</small>':m.value>0?'<small class="up">↑ 上升 '+m.value+' 位</small>':m.value<0?'<small class="down">↓ 下降 '+Math.abs(m.value)+' 位</small>':'<small>排名不变</small>';
+  const m=movement(g,snap),mv=m.kind==="missing"?'<small>前日缺档</small>':m.kind==="new"?'<small class="up">新进 Top 10</small>':m.value>0?'<small class="up">↑ 上升 '+m.value+' 位</small>':m.value<0?'<small class="down">↓ 下降 '+Math.abs(m.value)+' 位</small>':'<small>排名不变</small>';
   const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
   const expanded=S.open===g.id;
   const source=snap?.source?.provider||"来源信息缺失";
@@ -156,7 +156,7 @@ function renderInsights(snap){
  const deltas=games.map(g=>movement(g,snap)).filter(x=>x.kind==="change");
  const up=deltas.filter(x=>x.value>0).length,down=deltas.filter(x=>x.value<0).length,same=deltas.filter(x=>x.value===0).length,newCount=games.filter(g=>movement(g,snap).kind==="new").length;
  $("#changeDate").textContent=snap.date+" vs "+prev.date;
- $("#insights").innerHTML='<div class="insight"><b>排名上升 / 下降</b><strong><span class="up">'+up+'</span> / <span class="down">'+down+'</span></strong><small>同一游戏 ID 与前一自然日比较；排名越靠前视为上升。</small></div><div class="insight"><b>新上榜 / 保持不变</b><strong>'+newCount+' / '+same+'</strong><small>新上榜仅在前一自然日快照存在时判定。</small></div>';
+ $("#insights").innerHTML='<div class="insight"><b>排名上升 / 下降</b><strong><span class="up">'+up+'</span> / <span class="down">'+down+'</span></strong><small>同一游戏 ID 与前一自然日比较；排名越靠前视为上升。</small></div><div class="insight"><b>新进 Top 10 / 保持不变</b><strong>'+newCount+' / '+same+'</strong><small>新进 Top 10 表示前一日未出现在已采集的前10名中，不代表首次上架。</small></div>';
 }
 function renderHistory(snap){
  const arr=snapshots(S.board),coverage=sevenDayCoverage(S.board),days=coverage.completeDates.length,dates=coverage.completeDates,complete=days===7;
@@ -235,7 +235,7 @@ $("#refreshData").onclick=()=>loadAll();
 $("#exportCsv").onclick=()=>{
  const snap=chosen();if(!snap||!snap.games.length){$("#status").textContent="● 当前没有可导出的数据";return}
  const rows=[["date","market","chart","rank","app_id","game_name","developer","movement","rank_change","source"]];
- snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_entry":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"来源信息缺失"])});
+ snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_to_top10":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"来源信息缺失"])});
  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="gamerank-"+S.board+"-"+S.chart+"-"+snap.date+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
