@@ -694,6 +694,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 body[data-view="movement"] .highlight-panel{display:block!important}
 body[data-view="trend"] #advancedAnalytics{display:block!important}
 #topPodium{display:none!important}
+
+/* Consistent artwork for ranking movement and selected seven-day game. */
+#spotlights .spotlight-game{display:flex;align-items:center;gap:9px;min-width:0;margin:10px 0 7px;position:relative;z-index:1}
+#spotlights .spotlight-cover{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:11px;box-shadow:0 3px 9px #24233b18;background:#efedff}
+#spotlights .spotlight-cover-fallback{display:grid;place-items:center;color:#6558d8;font-weight:900;background:linear-gradient(145deg,#eeebff,#faf9ff)}
+#spotlights .spotlight-game>span:last-child{min-width:0;font-size:12px;font-weight:850;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#spotlights .spotlight-game-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 7px;position:relative;z-index:1}
+#spotlights .spotlight-game-list .spotlight-game{gap:5px;margin:0;max-width:100%}
+#spotlights .spotlight-game-list .spotlight-cover{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+#spotlights .spotlight-game-list .spotlight-game>span:last-child{font-size:9px;max-width:82px;-webkit-line-clamp:1;white-space:nowrap}
+#spotlights .spotlight-game-list>small{font-size:9px;color:#777d89;font-weight:800}
+.trend-game-identity{margin:10px 0 12px}
+.trend-game-identity-card{display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border:1px solid #e8e5f5;border-radius:14px;background:linear-gradient(110deg,#f7f5ff,#fff 78%)}
+.trend-cover{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:13px;box-shadow:0 3px 10px #25213d18;background:#efedff}
+.trend-cover-fallback{display:grid;place-items:center;color:#6558d8;font-weight:900;background:linear-gradient(145deg,#eeebff,#faf9ff)}
+.trend-game-identity-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.trend-game-identity-copy strong{font-size:12px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trend-game-identity-copy span{font-size:9px;color:#858a98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trend-game-identity-badge{font-size:8px;letter-spacing:.8px;color:#6558c8;background:#eeebff;padding:6px 8px;border-radius:8px;white-space:nowrap}
+@media(max-width:640px){
+ #spotlights .spotlight-cover{width:34px;height:34px;flex-basis:34px;border-radius:10px}
+ #spotlights .spotlight-game>span:last-child{font-size:10px}
+ #spotlights .spotlight-game-list .spotlight-cover{width:25px;height:25px;flex-basis:25px}
+ #spotlights .spotlight-game-list .spotlight-game>span:last-child{font-size:8px;max-width:66px}
+ .trend-cover{width:42px;height:42px;flex-basis:42px}
+ .trend-game-identity-card{padding:9px 10px;gap:9px}
+}
 </style>
 </head>
 <body data-view="ranking">
@@ -731,6 +758,7 @@ body[data-view="trend"] #advancedAnalytics{display:block!important}
  <article class="analytics-card"><h3>飙升榜</h3><p>仅统计与前一自然日都在 Top 10 的游戏，按排名提升位数排序。</p><div id="surgeList" class="surge-list"><div class="analytics-empty">正在分析排名变化…</div></div></article>
  <article class="analytics-card wide"><h3>七日排名走势</h3><p id="trendDescription">按自然日展示所选游戏最近七天的真实排名；不在 Top 10 与没有快照会分别标记。</p>
   <div class="trend-toolbar"><label for="trendGame">选择游戏</label><select id="trendGame" aria-label="选择七日趋势游戏"></select></div>
+  <div id="trendGameIdentity" class="trend-game-identity" aria-live="polite"></div>
   <div id="trendSummary" class="trend-summary" aria-live="polite"></div><div id="sevenDayChart"><div class="analytics-empty">正在绘制七日走势…</div></div>
   <div class="trend-legend2"><span><i></i>有排名记录</span><span><i class="gap"></i>无排名点（未进 Top 10 或无快照，见下方逐日状态）</span></div>
  </article>
@@ -899,7 +927,7 @@ function renderAdvancedAnalytics(snap){
  const life=$("#lifecycleList"),surge=$("#surgeList"),select=$("#trendGame"),chart=$("#sevenDayChart"),desc=$("#trendDescription");
  if(!games.length){
   life.innerHTML=surge.innerHTML=chart.innerHTML='<div class="analytics-empty">当前日期没有可用榜单数据。</div>';
-  select.innerHTML="";desc.textContent="暂无可绘制的七日走势。";$("#trendSummary").innerHTML="";return;
+  select.innerHTML="";desc.textContent="暂无可绘制的七日走势。";$("#trendSummary").innerHTML="";$("#trendGameIdentity").innerHTML="";return;
  }
  life.innerHTML=games.map(g=>{
   const x=lifecycleStats(g,snap);
@@ -922,7 +950,8 @@ function renderAdvancedAnalytics(snap){
  select.innerHTML=catalog.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join("");
  if(catalog.some(g=>g.id===currentId))select.value=currentId;
  const chosenGame=catalog.find(g=>g.id===select.value)||catalog[0];
- if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';$("#trendSummary").innerHTML="";return}
+ if(!chosenGame){chart.innerHTML='<div class="analytics-empty">暂无游戏。</div>';$("#trendSummary").innerHTML="";$("#trendGameIdentity").innerHTML="";return}
+ $("#trendGameIdentity").innerHTML='<div class="trend-game-identity-card">'+coverMarkup(chosenGame,"trend")+'<div class="trend-game-identity-copy"><strong>'+esc(chosenGame.name)+'</strong><span>'+esc(chosenGame.developer||"开发者信息未提供")+' · 正在追踪最近七天</span></div><b class="trend-game-identity-badge">7 DAYS</b></div>';
  const points=sevenDayPoints(chosenGame,snap);
  const valid=points.filter(p=>p.rank!==null),best=valid.length?Math.min(...valid.map(p=>p.rank)):null;
  const selectedPoint=points[points.length-1];
@@ -957,21 +986,26 @@ function renderHighlights(snap){
  const genre=genreStats(snap).sort((a,b)=>b.count-a.count||a.avg-b.avg)[0];
  const cards=[];
  if(prev&&rising.length){
-  const x=rising[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST CLIMBER · 最大跃升</div><strong class="spotlight-value">'+esc(x.game.name)+'</strong><div class="spotlight-caption"><span class="spotlight-move up">↑ '+x.value+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
+  const x=rising[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST CLIMBER · 最大跃升</div>'+spotlightGameMarkup(x.game)+'<div class="spotlight-caption"><span class="spotlight-move up">↑ '+x.value+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
  }else cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST CLIMBER · 最大跃升</div><strong class="spotlight-value">暂不可比</strong><div class="spotlight-caption">需要前一自然日的真实快照</div></article>');
  if(prev&&falling.length){
-  const x=falling[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+esc(x.game.name)+'</strong><div class="spotlight-caption"><span class="spotlight-move down">↓ '+Math.abs(x.value)+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
+  const x=falling[0];cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div>'+spotlightGameMarkup(x.game)+'<div class="spotlight-caption"><span class="spotlight-move down">↓ '+Math.abs(x.value)+' 位</span> · 当前排名 #'+x.game.rank+'</div></article>');
  }else cards.push('<article class="spotlight-card"><div class="spotlight-kicker">BIGGEST DROP · 最大回落</div><strong class="spotlight-value">'+(prev?"暂无下降":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?"当前 Top 10 没有排名下降的游戏":"需要前一自然日的真实快照")+'</div></article>');
- cards.push('<article class="spotlight-card"><div class="spotlight-kicker">NEW ENTRIES · 新进 Top 10</div><strong class="spotlight-value">'+(prev?entrants.length+" 款":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?(entrants.length?entrants.slice(0,2).map(x=>esc(x.game.name)).join("、"):"本日没有新进榜游戏"):"需要前一自然日的真实快照")+'</div></article>');
+ cards.push('<article class="spotlight-card"><div class="spotlight-kicker">NEW ENTRIES · 新进 Top 10</div><strong class="spotlight-value">'+(prev?entrants.length+" 款":"暂不可比")+'</strong>'+(prev?spotlightGameListMarkup(entrants):'')+'<div class="spotlight-caption">'+(prev?(entrants.length?"进入本日 Top 10 的游戏":"本日没有新进榜游戏"):"需要前一自然日的真实快照")+'</div></article>');
  const stable=changes.filter(x=>x.kind==="change"&&x.value===0);
- cards.push('<article class="spotlight-card"><div class="spotlight-kicker">STEADY GAMES · 稳定游戏</div><strong class="spotlight-value">'+(prev?stable.length+" 款":"暂不可比")+'</strong><div class="spotlight-caption">'+(prev?(stable.length?stable.slice(0,2).map(x=>esc(x.game.name)).join("、"):"本日没有名次持平的游戏"):"需要前一自然日的真实快照")+'</div></article>');
+ cards.push('<article class="spotlight-card"><div class="spotlight-kicker">STEADY GAMES · 稳定游戏</div><strong class="spotlight-value">'+(prev?stable.length+" 款":"暂不可比")+'</strong>'+(prev?spotlightGameListMarkup(stable):'')+'<div class="spotlight-caption">'+(prev?(stable.length?"排名保持不变的游戏":"本日没有名次持平的游戏"):"需要前一自然日的真实快照")+'</div></article>');
  root.innerHTML=cards.join("");
 }
 function coverMarkup(g,kind){
- const imageClass=kind==="podium"?"podium-cover":"cover";
- const fallbackClass=kind==="podium"?"podium-fallback":"cover cover-fallback";
+ const imageClass=kind==="podium"?"podium-cover":kind==="spotlight"?"spotlight-cover":kind==="trend"?"trend-cover":"cover";
+ const fallbackClass=kind==="podium"?"podium-fallback":kind==="spotlight"?"spotlight-cover spotlight-cover-fallback":kind==="trend"?"trend-cover trend-cover-fallback":"cover cover-fallback";
  if(!g.image)return '<span class="'+fallbackClass+'" aria-label="'+esc(g.name)+'">G</span>';
  return '<img class="'+imageClass+'" src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\''+fallbackClass+'\',textContent:\'G\'}))">';
+}
+function spotlightGameMarkup(g){return '<div class="spotlight-game">'+coverMarkup(g,"spotlight")+'<span>'+esc(g.name)+'</span></div>'}
+function spotlightGameListMarkup(items){
+ const shown=items.slice(0,3);
+ return shown.length?'<div class="spotlight-game-list">'+shown.map(x=>spotlightGameMarkup(x.game)).join("")+(items.length>shown.length?'<small>+'+(items.length-shown.length)+' 款</small>':'')+'</div>':'';
 }
 
 function renderPodium(snap){
