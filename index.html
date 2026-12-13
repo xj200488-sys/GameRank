@@ -1154,12 +1154,15 @@ function renderPodium(snap){
  if(!root)return;
  if(!games.length){root.innerHTML="";return}
  const medals=["🥇","🥈","🥉"],labels=["冠军","亚军","季军"];
- root.innerHTML='<div class="podium-heading"><span>TOP 3 · 榜单领奖台</span><small>当前日期 · '+esc(snap.date)+'</small></div><div class="podium-stage">'+games.map((g,i)=>
-  '<article class="podium-card podium-'+(i+1)+'" aria-label="'+labels[i]+'，第 '+g.rank+' 名 '+esc(g.name)+'">'+
+ // Keep rank identity and styles, but arrange the stage as second / first / third.
+ const stage=[games[1],games[0],games[2]].filter(Boolean);
+ root.innerHTML='<div class="podium-heading"><span>TOP 3 · 榜单领奖台</span><small>当前日期 · '+esc(snap.date)+'</small></div><div class="podium-stage">'+stage.map(g=>{
+  const rank=Math.max(1,Math.min(3,Number(g.rank)||games.indexOf(g)+1)),i=rank-1;
+  return '<article class="podium-card podium-'+rank+'" aria-label="'+labels[i]+'，第 '+g.rank+' 名 '+esc(g.name)+'">'+
    '<div class="podium-rank"><span>'+medals[i]+'</span><b>'+labels[i]+'</b></div>'+coverMarkup(g,"podium")+
    '<div class="podium-copy"><b>'+esc(g.name)+'</b><small>'+esc(g.developer||"开发者信息未提供")+'</small></div>'+
-   '<strong class="podium-number">#'+g.rank+'</strong><div class="podium-base"><span>'+String(g.rank).padStart(2,"0")+'</span></div></article>'
- ).join("")+'</div>';
+   '<strong class="podium-number">#'+g.rank+'</strong><div class="podium-base"><span>'+String(g.rank).padStart(2,"0")+'</span></div></article>';
+ }).join("")+'</div>';
 }
 function renderList(){
  const snap=chosen(),q=$("#search").value.trim().toLowerCase();
