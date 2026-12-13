@@ -44,20 +44,15 @@ Workflow: `.github/workflows/gamerank-daily.yml`
 - Commits JSON snapshots and retains up to 90 dated snapshots.
 - Does not access third-party historical archives.
 
-## Four-view product experience
-The interface is organized around four focused views:
-1. **Daily Overview** — a date-aware brief with biggest climber/drop, new Top 10 entries, snapshot coverage, the selected-date podium, and a seven-day rank-race chart.
-2. **Rankings** — Free/Paid switching, real snapshot-date selection, Top 10 artwork, searchable titles/developers, expandable rank history, source provenance, and CSV export.
-3. **Ranking Race** — a seven-calendar-day bump chart with game highlighting, date scrubbing, and replay through actual saved snapshot dates. Missing snapshot dates and out-of-Top-10 observations create gaps; replay is not live or intraday data.
-4. **Game Lab** — single-game seven-day trend, observed lifecycle, same-chart two-game comparison, genre observations, and seven-day Top 10 seat summaries.
+## Three-view product experience
+The interface is organized around three focused views:
+1. **排行榜** — Free/Paid switching, real snapshot-date selection, Top 10 artwork, searchable titles/developers, expandable rank history, source provenance, and CSV export.
+2. **排名变化** — biggest climber, biggest drop, new Top 10 entries, and games whose ranks stayed unchanged. Day-over-day movement appears only when the previous calendar day's real snapshot exists.
+3. **七日趋势** — select a game from saved history and inspect its seven-calendar-day rank path, with daily rank states and gaps for missing snapshots or out-of-Top-10 observations.
 
-## Market intelligence modules
-The movement and research views also include:
-1. **Market movement radar** — compares the selected chart with the previous calendar day's same-chart snapshot; missing dates suspend movement claims.
-2. **Competitor comparison** — compares two games from the same selected chart using observed rank, best observed rank, sample count and seven-calendar-day rank traces.
-3. **Market opportunity discovery** — compares genre seat counts between available snapshots in the seven-calendar-day window.
+The same Free/Paid selector applies across all three views. Subtle view transitions, staggered ranking-row entrance, cover hover feedback, and animated trend lines improve feedback without adding extra navigation. Reduced-motion preferences are respected.
 
-These are descriptive Top 10 sample indicators, not estimates of downloads, revenue, user activity or market share. Genre labels are project classifications, not Apple's official taxonomy. Missing snapshots and games outside the Top 10 are shown as gaps, never imputed.
+Advanced market radar, two-game comparison, genre summaries, and market-opportunity modules have been removed from the main experience to keep the product focused. All metrics describe observed Top 10 chart positions only; they are not estimates of downloads, revenue, user activity or market share. Missing snapshots and games outside the Top 10 are shown as gaps, never imputed.
 
 ## Tests
 Run:
