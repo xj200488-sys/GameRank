@@ -42,6 +42,9 @@ def main():
         "sourceType===\"manual_single_page_entry\"",
         "function sevenDayCoverage(board)",
         "新进 Top 10",
+        "类型趋势观察", "function genreOf(g)", "function genreStats(snap)",
+        "function renderGenreTrends(snap)", "角色扮演 RPG", "待识别",
+        ".up{color:var(--red)}", ".down{color:var(--green)}", "— 持平", "↑ +", "↓ -",
     ]
     missing = [item for item in required if item not in html]
     assert not missing, f"Homepage missing current product features: {missing}"
