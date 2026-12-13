@@ -28,7 +28,7 @@ function miSetCompare(id){
  else MI.b=id;
  if(MI.a===MI.b)MI.b="";
  const snap=chosen();renderMarketIntelligence(snap);
- const target=document.getElementById("competitorCompare");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+ if(typeof setAppView==="function")setAppView("compare");const target=document.getElementById("competitorCompare");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function miRadar(snap){
  const root=$("#radarList"),meta=$("#radarMeta");
