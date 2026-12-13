@@ -143,8 +143,10 @@ async def main():
             assert us["free"][0]["name"] in await page.locator("#trendDescription").inner_text()
             assert await page.locator("#trendGameIdentity .trend-cover").count() == 1
             assert us["free"][0]["name"] in await page.locator("#trendGameIdentity").inner_text()
-            assert await page.locator("#sevenDayChart .trend-state .trend-day-cover").count() == 7
-            assert await page.locator("#sevenDayChart .trend-states-heading").count() == 1
+            assert await page.locator("#sevenDayChart .trend-point").count() >= 1
+            assert await page.locator("#sevenDayChart .trend-states").count() == 0
+            await page.locator("#sevenDayChart .trend-point").first.click()
+            assert "第" in await page.locator("#trendPointTooltip").inner_text()
             assert await page.locator("#marketRadar").count() == 0
             assert await page.locator("#competitorCompare").count() == 0
             await page.locator('[data-product-view="ranking"]').click()
