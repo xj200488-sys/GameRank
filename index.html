@@ -779,6 +779,21 @@ body[data-view="trend"] #advancedAnalytics{display:block!important}
  #sevenDayChart .trend-states-heading{grid-column:1/-1}
 }
 
+
+/* Final polish: compact seven-day expansion chart and image-led lifecycle rows */
+.spark-seven-day{height:112px;margin:10px 0 7px;overflow:visible}
+.lifecycle-row{grid-template-columns:24px 40px minmax(0,1fr) auto;gap:9px}
+.lifecycle-cover{display:block;width:40px;height:40px;border-radius:11px;object-fit:cover;background:#f0efff;box-shadow:0 2px 7px #20202a12}
+.lifecycle-cover-fallback{display:grid;place-items:center;color:#6558d8;font-size:13px;font-weight:850}
+.lifecycle-copy{min-width:0}
+@media(max-width:640px){
+ .spark-seven-day{height:108px}
+ .lifecycle-row{grid-template-columns:20px 34px minmax(0,1fr);gap:7px;padding:10px 0}
+ .lifecycle-cover{width:34px;height:34px;border-radius:9px}
+ .lifecycle-badges{grid-column:3/-1;justify-content:flex-start;margin-top:-2px}
+ .lifecycle-badge{font-size:8px;padding:4px 6px}
+}
+
 </style>
 </head>
 <body data-view="ranking">
@@ -945,13 +960,21 @@ function movement(game,snap){
 function trend(game){
  return snapshots(S.board).map(s=>({date:s.date,rank:s.games.find(x=>x.id===game.id)?.rank??null})).filter(x=>x.rank!==null);
 }
-function spark(game){
- const pts=trend(game);
- if(pts.length<2)return '<div class="note">目前只有 '+pts.length+' 个有效日期样本，至少需要两个日期才能绘制趋势。</div>';
- const lo=Math.min(...pts.map(x=>x.rank)),hi=Math.max(...pts.map(x=>x.rank)),span=hi-lo||1;
- const coords=pts.map((p,i)=>(i/(pts.length-1)*320).toFixed(1)+','+(10+(p.rank-lo)/span*65).toFixed(1)).join(" ");
- const labels=pts.map((p,i)=>'<text x="'+(i/(pts.length-1)*320).toFixed(1)+'" y="94" text-anchor="middle" font-size="8" fill="#969baa">'+p.date.slice(5)+'</text>').join("");
- return '<svg class="spark" viewBox="0 0 320 102" preserveAspectRatio="none"><polyline points="'+coords+'" fill="none" stroke="#6658d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+labels+'</svg>';
+function spark(game,snap){
+ const pts=sevenDayPoints(game,snap);
+ const valid=pts.filter(p=>p.rank!==null);
+ if(valid.length<2)return '<div class="note">近七日只有 '+valid.length+' 个有效排名日，至少需要两个日期才能绘制波动折线。</div>';
+ const lo=Math.min(...valid.map(x=>x.rank)),hi=Math.max(...valid.map(x=>x.rank)),span=hi-lo||1;
+ const xAt=i=>25+i*50;
+ const yAt=rank=>14+(rank-lo)/span*62;
+ const segments=[];let segment=[];
+ pts.forEach((p,i)=>{if(p.rank===null){if(segment.length>1)segments.push(segment);segment=[];}else segment.push({x:xAt(i),y:yAt(p.rank),rank:p.rank});});
+ if(segment.length>1)segments.push(segment);
+ const grid=[lo,Math.round((lo+hi)/2),hi].filter((v,i,a)=>a.indexOf(v)===i).map(rank=>'<line x1="15" y1="'+yAt(rank)+'" x2="335" y2="'+yAt(rank)+'" stroke="#eeeef3" stroke-dasharray="3 4"/>').join("");
+ const paths=segments.map(s=>'<polyline points="'+s.map(p=>p.x+','+p.y).join(" ")+'" fill="none" stroke="#6658d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>').join("");
+ const dots=pts.map((p,i)=>p.rank===null?'':'<circle cx="'+xAt(i)+'" cy="'+yAt(p.rank)+'" r="3.6" fill="#6658d8"><title>'+p.date+' · 第 '+p.rank+' 名</title></circle>').join("");
+ const labels=pts.map((p,i)=>'<text x="'+xAt(i)+'" y="103" text-anchor="middle" font-size="8" fill="#858a98">'+p.date.slice(5)+'</text>').join("");
+ return '<svg class="spark spark-seven-day" viewBox="0 0 350 112" role="img" aria-label="'+esc(game.name)+'近七日排名波动">'+grid+paths+dots+labels+'</svg>';
 }
 
 function lifecycleStats(game,snap){
@@ -989,7 +1012,10 @@ function renderAdvancedAnalytics(snap){
  }
  life.innerHTML=games.map(g=>{
   const x=lifecycleStats(g,snap);
-  return '<div class="lifecycle-row"><span class="lifecycle-rank">#'+g.rank+'</span><div><div class="lifecycle-name">'+esc(g.name)+'</div><div class="lifecycle-meta">已采集 '+x.samples+' 个有效日期样本</div></div><div class="lifecycle-badges"><span class="lifecycle-badge">'+(x.streak?x.streak+' 天连续在榜':'连续记录中断')+'</span><span class="lifecycle-badge best">'+(x.best?'历史最佳 #'+x.best:'暂无最佳')+'</span></div></div>';
+  return '<div class="lifecycle-row">'+
+   '<span class="lifecycle-rank">#'+g.rank+'</span>'+coverMarkup(g,"lifecycle")+
+   '<div class="lifecycle-copy"><div class="lifecycle-name">'+esc(g.name)+'</div><div class="lifecycle-meta">已采集 '+x.samples+' 个有效日期样本</div></div>'+
+   '<div class="lifecycle-badges"><span class="lifecycle-badge">'+(x.streak?x.streak+' 天连续在榜':'连续记录中断')+'</span><span class="lifecycle-badge best">'+(x.best?'历史最佳 #'+x.best:'暂无最佳')+'</span></div></div>';
  }).join("");
  if(!prev){
   surge.innerHTML='<div class="analytics-empty">缺少前一自然日的真实快照，暂不生成飙升榜。</div>';
@@ -1062,8 +1088,8 @@ function renderHighlights(snap){
   }).join("");
 }
 function coverMarkup(g,kind){
- const imageClass=kind==="podium"?"podium-cover":kind==="spotlight"?"spotlight-cover":kind==="trend-small"?"trend-day-cover":kind==="trend"?"trend-cover":"cover";
- const fallbackClass=kind==="podium"?"podium-fallback":kind==="spotlight"?"spotlight-cover spotlight-cover-fallback":kind==="trend-small"?"trend-day-cover trend-day-cover-fallback":kind==="trend"?"trend-cover trend-cover-fallback":"cover cover-fallback";
+ const imageClass=kind==="podium"?"podium-cover":kind==="spotlight"?"spotlight-cover":kind==="trend-small"?"trend-day-cover":kind==="trend"?"trend-cover":kind==="lifecycle"?"lifecycle-cover":"cover";
+ const fallbackClass=kind==="podium"?"podium-fallback":kind==="spotlight"?"spotlight-cover spotlight-cover-fallback":kind==="trend-small"?"trend-day-cover trend-day-cover-fallback":kind==="trend"?"trend-cover trend-cover-fallback":kind==="lifecycle"?"lifecycle-cover lifecycle-cover-fallback":"cover cover-fallback";
  if(!g.image)return '<span class="'+fallbackClass+'" aria-label="'+esc(g.name)+'">G</span>';
  return '<img class="'+imageClass+'" src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\''+fallbackClass+'\',textContent:\'G\'}))">';
 }
@@ -1099,9 +1125,9 @@ function renderList(){
    '<div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+coverMarkup(g,"cover")+
    '<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag genre">'+esc(genreOf(g))+'</span><span class="tag subtle">'+(S.chart==="free"?"免费榜":"付费榜")+'</span></div></div>'+
    '<div class="movement" aria-hidden="true">'+(mv||'<small class="flat">—</small>')+'</div>'+
-   (expanded?'<div class="detail"><div class="detailtop">历史排名趋势 <small>'+trend(g).length+' 个真实日期样本</small></div>'+
-    (()=>{const ts=trend(g),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>历史最佳 #'+best+'</span><span>历史最差 #'+worst+'</span><span>最近排名 #'+g.rank+'</span><span>有效样本 '+ts.length+' 天</span></div>'})()+
-    spark(g)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+
+   (expanded?'<div class="detail"><div class="detailtop">近七日排名波动 <small>最近 7 个自然日</small></div>'+
+    (()=>{const ts=sevenDayPoints(g,snap).filter(x=>x.rank!==null),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>七日最佳 #'+best+'</span><span>七日最差 #'+worst+'</span><span>当前排名 #'+g.rank+'</span><span>有效排名日 '+ts.length+' 天</span></div>'})()+
+    spark(g,snap)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+
    '</article>';
  }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'该日期没有此类型的榜单快照。请查看其他有数据的日期。')+'</div>';
  document.querySelectorAll(".game").forEach(el=>{
