@@ -43,6 +43,15 @@ jobs:
             echo "No chart data changes."
           else
             git commit -m "chore(data): update US Apple App Store charts"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push; then
+                echo "Snapshot commit pushed successfully."
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying after refreshing main."
+              git rebase --abort || true
+              sleep $((attempt * 5))
+            done
+            echo "Could not push the verified snapshot after 3 attempts."
+            exit 1
           fi
