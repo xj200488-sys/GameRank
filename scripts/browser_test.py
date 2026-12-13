@@ -61,7 +61,7 @@ async def main():
 
             await page.locator("#ranking .game").first.click()
             await page.locator("#ranking .detail").wait_for(timeout=3000)
-            assert "历史排名趋势" in await page.locator("#ranking .detail").inner_text()
+            assert "近七日排名波动" in await page.locator("#ranking .detail").inner_text()
             first_row = page.locator("#ranking .game").first
             assert await first_row.get_attribute("role") == "button"
             assert await first_row.get_attribute("aria-expanded") == "true"
@@ -85,7 +85,10 @@ async def main():
             assert "us-ios-free" in download.suggested_filename
             assert us["date"] in download.suggested_filename
 
-            assert await page.locator("#topPodium").is_hidden()
+            assert await page.locator("#topPodium").is_visible()
+            assert await page.locator("#topPodium .podium-card").count() == 3
+            assert "冠军" in await page.locator("#topPodium").inner_text()
+            assert await page.locator("#topPodium .podium-1").count() == 1
             await page.locator('[data-chart="paid"]').click()
             await page.wait_for_function(
                 "(n) => document.querySelector('#ranking .game .name')?.textContent?.trim() === n",
