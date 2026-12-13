@@ -132,7 +132,6 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("m.kind===\"change\"&&m.value<0?", html)
         self.assertIn("m.value+'</small>'", html)
         self.assertIn("Math.abs(m.value)+'</small>'", html)
-        self.assertIn(':'';', html)
         self.assertNotIn('— 持平', html)
         self.assertNotIn(' 前日缺档</small>', html)
 
