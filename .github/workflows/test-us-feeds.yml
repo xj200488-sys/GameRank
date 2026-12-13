@@ -1,0 +1,39 @@
+name: US App Store RSS live test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/test_us_feeds.py"
+      - ".github/workflows/test-us-feeds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gamerank-us-feed-smoke-test
+  cancel-in-progress: true
+
+jobs:
+  live-feed-test:
+    name: Test US Games Top Free and Top Paid feeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout GameRank
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Request and validate both live Apple RSS feeds
+        run: python scripts/test_us_feeds.py | tee us-feed-test-report.json
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-app-store-feed-test-report
+          path: us-feed-test-report.json
+          if-no-files-found: warn
+          retention-days: 14
