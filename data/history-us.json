@@ -10989,6 +10989,498 @@
     }
   },
   {
+    "date": "2026-12-07",
+    "updated_at": "2026-12-13",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "rank": 1,
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/id6831317859",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752672568",
+        "rank": 2,
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6752672568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6829605223",
+        "rank": 3,
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/id6829605223",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6483539426",
+        "rank": 4,
+        "name": "Fortnite",
+        "artist": "Epic Games Inc.",
+        "url": "https://apps.apple.com/us/app/id6483539426",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744975195",
+        "rank": 5,
+        "name": "Sled Surfers",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6744975195",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6499209744",
+        "rank": 6,
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6499209744",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761760135",
+        "rank": 7,
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761760135",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "431946152",
+        "rank": 8,
+        "name": "Roblox",
+        "artist": "Roblox Corporation",
+        "url": "https://apps.apple.com/us/app/id431946152",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "329218549",
+        "rank": 9,
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/id329218549",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6740699102",
+        "rank": 10,
+        "name": "Hole It 3D",
+        "artist": "SUPERSONIC STUDIOS LTD",
+        "url": "https://apps.apple.com/us/app/id6740699102",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
+    "paid": [],
+    "provenance": {
+      "free": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/free/games/2026-12-07",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Free",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      }
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "updated_at": "2026-12-13",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "rank": 1,
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/id6831317859",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752672568",
+        "rank": 2,
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6752672568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6829605223",
+        "rank": 3,
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/id6829605223",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6499209744",
+        "rank": 4,
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6499209744",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "329218549",
+        "rank": 5,
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/id329218549",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744975195",
+        "rank": 6,
+        "name": "Sled Surfers",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6744975195",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761760135",
+        "rank": 7,
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761760135",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6740699102",
+        "rank": 8,
+        "name": "Hole It 3D",
+        "artist": "SUPERSONIC STUDIOS LTD",
+        "url": "https://apps.apple.com/us/app/id6740699102",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6468921495",
+        "rank": 9,
+        "name": "Vita Mahjong",
+        "artist": "Vita Studio",
+        "url": "https://apps.apple.com/us/app/id6468921495",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "431946152",
+        "rank": 10,
+        "name": "Roblox",
+        "artist": "Roblox Corporation",
+        "url": "https://apps.apple.com/us/app/id431946152",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
+    "paid": [],
+    "provenance": {
+      "free": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/free/games/2026-12-08",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Free",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      }
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "updated_at": "2026-12-13",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "rank": 1,
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/id6831317859",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752672568",
+        "rank": 2,
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6752672568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6829605223",
+        "rank": 3,
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/id6829605223",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "329218549",
+        "rank": 4,
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/id329218549",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6499209744",
+        "rank": 5,
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6499209744",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6740699102",
+        "rank": 6,
+        "name": "Hole It 3D",
+        "artist": "SUPERSONIC STUDIOS LTD",
+        "url": "https://apps.apple.com/us/app/id6740699102",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761760135",
+        "rank": 7,
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761760135",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744975195",
+        "rank": 8,
+        "name": "Sled Surfers",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6744975195",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6468921495",
+        "rank": 9,
+        "name": "Vita Mahjong",
+        "artist": "Vita Studio",
+        "url": "https://apps.apple.com/us/app/id6468921495",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6812166638",
+        "rank": 10,
+        "name": "Sort Streak: Color Puzzle",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6812166638",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
+    "paid": [],
+    "provenance": {
+      "free": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/free/games/2026-12-09",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Free",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      }
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "updated_at": "2026-12-13",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "rank": 1,
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/id6831317859",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6829605223",
+        "rank": 2,
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/id6829605223",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6752672568",
+        "rank": 3,
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6752672568",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "329218549",
+        "rank": 4,
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/id329218549",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6499209744",
+        "rank": 5,
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/id6499209744",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6761760135",
+        "rank": 6,
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6761760135",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6468921495",
+        "rank": 7,
+        "name": "Vita Mahjong",
+        "artist": "Vita Studio",
+        "url": "https://apps.apple.com/us/app/id6468921495",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6744975195",
+        "rank": 8,
+        "name": "Sled Surfers",
+        "artist": "Crazy Labs",
+        "url": "https://apps.apple.com/us/app/id6744975195",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6740699102",
+        "rank": 9,
+        "name": "Hole It 3D",
+        "artist": "SUPERSONIC STUDIOS LTD",
+        "url": "https://apps.apple.com/us/app/id6740699102",
+        "artwork": "",
+        "category": "Games"
+      },
+      {
+        "id": "6812166638",
+        "rank": 10,
+        "name": "Sort Streak: Color Puzzle",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/id6812166638",
+        "artwork": "",
+        "category": "Games"
+      }
+    ],
+    "paid": [],
+    "provenance": {
+      "free": {
+        "provider": "AppWinners",
+        "source_type": "manual_single_page_entry",
+        "endpoint": "https://appwinners.eu/charts/ios/us/free/games/2026-12-10",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Free",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-13",
+        "entry_count": 10,
+        "stored_limit": 10,
+        "source_note": "Manually transcribed from the single dated AppWinners chart page supplied by the project owner. Only the Top Free chart was supplied; paid chart intentionally left empty. App Store IDs matched against existing project metadata."
+      }
+    }
+  },
+  {
     "date": "2026-12-11",
     "updated_at": "2026-12-12T18:08:25Z",
     "market": {
