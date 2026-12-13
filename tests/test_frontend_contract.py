@@ -141,6 +141,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn('— 持平', html)
         self.assertNotIn(' 前日缺档</small>', html)
 
+
+    def test_scheme_a_uses_white_canvas_and_violet_hero(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Scheme A — bright white canvas", html)
+        self.assertIn("background:linear-gradient(115deg,#fff 0%,#fdfcff 58%,#f4f1ff 100%)", html)
+        self.assertIn(".hero-title-platform{color:#7669bd}", html)
+        self.assertIn(".hero-title-cn{color:#51449f;text-shadow:none}", html)
+        self.assertIn("background:#f3f0ff;color:#5549a8", html)
+
     def test_page_javascript_parses(self):
         node = shutil.which("node")
         if not node:
