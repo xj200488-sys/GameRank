@@ -87,7 +87,7 @@ class FrontendContractTests(unittest.TestCase):
             "BIGGEST CLIMBER",
             "BIGGEST DROP",
             "NEW ENTRIES",
-            "LEADING GENRE",
+            "STEADY GAMES",
             "priorCalendarDay(snap)",
             "movement(g,snap)",
             "genreStats(snap)",
