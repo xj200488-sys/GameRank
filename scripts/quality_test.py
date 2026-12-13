@@ -16,8 +16,6 @@ def validate_history(filename, storefront):
     for item in history:
         date.fromisoformat(item["date"])
         market = item.get("market", {})
-        # Older verified snapshots predate the market metadata envelope.
-        # Validate metadata whenever it exists; do not rewrite old provenance.
         if market:
             assert market.get("storefront") == storefront, f"{filename}: wrong storefront"
             assert market.get("platform") == "iOS", f"{filename}: wrong platform"
@@ -46,21 +44,18 @@ def main():
     for retired in ("Google Play", "us-android", "Steam", "Roblox"):
         assert retired not in html, f"Retired product scope still appears in homepage: {retired}"
 
-    for path in ("scripts/collect.py", "scripts/backfill_us_app_store_history.py"):
-        py_compile.compile(str(ROOT / path), doraise=True)
+    # The only automated chart collector is the official Apple RSS client.
+    py_compile.compile(str(ROOT / "scripts" / "collect.py"), doraise=True)
 
-    for latest_name, history_name, storefront in (
-        ("latest-us.json", "history-us.json", "us"),
-    ):
-        latest = json.loads((ROOT / "data" / latest_name).read_text(encoding="utf-8"))
-        history = validate_history(history_name, storefront)
-        assert history[-1]["date"] == latest["date"], f"{latest_name}: latest/history mismatch"
-        for chart in ("free", "paid"):
-            rows = latest.get(chart, [])
-            assert 10 <= len(rows) <= 100, f"{latest_name} {chart}: invalid current chart size"
-            assert len({str(row["id"]) for row in rows}) == len(rows)
+    latest = json.loads((ROOT / "data" / "latest-us.json").read_text(encoding="utf-8"))
+    history = validate_history("history-us.json", "us")
+    assert history[-1]["date"] == latest["date"], "latest/history mismatch"
+    for chart in ("free", "paid"):
+        rows = latest.get(chart, [])
+        assert 10 <= len(rows) <= 100, f"latest {chart}: invalid current chart size"
+        assert len({str(row["id"]) for row in rows}) == len(rows)
 
-    print("STATIC CHECK: PASS (US iPhone charts, current UI controls, data integrity, collector syntax)")
+    print("STATIC CHECK: PASS (US iPhone charts, Apple RSS collector, current UI controls, data integrity)")
 
 
 if __name__ == "__main__":
