@@ -88,6 +88,31 @@ class FrontendContractTests(unittest.TestCase):
         ):
             self.assertIn(feature, html)
 
+    def test_lifecycle_surge_and_seven_day_analytics_are_data_derived(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for feature in (
+            'id="advancedAnalytics"',
+            'id="lifecycleList"',
+            'id="surgeList"',
+            'id="trendGame"',
+            'id="sevenDayChart"',
+            "function lifecycleStats(game,snap)",
+            "function sevenDayPoints(game,snap)",
+            "function renderAdvancedAnalytics(snap)",
+            "连续在榜天数",
+            "历史最佳",
+            "无快照",
+            "未进 Top 10",
+            "renderAdvancedAnalytics(snap)",
+            '$("#trendGame").onchange=()=>renderAdvancedAnalytics(chosen())',
+        ):
+            self.assertIn(feature, html)
+        self.assertIn('const day=byDate.get(date);', html)
+        self.assertIn('if(!day)return {date,rank:null,state:"无快照"};', html)
+        self.assertIn(':{date,rank:null,state:"未进 Top 10"}', html)
+        self.assertNotIn('rank:11', html)
+        self.assertIn('x.kind==="change"&&x.value>0', html)
+
     def test_page_javascript_parses(self):
         node = shutil.which("node")
         if not node:
