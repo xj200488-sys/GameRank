@@ -122,7 +122,7 @@ function renderMetrics(snap){
  const games=snap?.games||[],moves=games.map(g=>movement(g,snap)),known=moves.filter(x=>x.kind==="change");
  const rising=known.filter(x=>x.value>0).length,falling=known.filter(x=>x.value<0).length,arr=snapshots(S.board);
  const coverage=sevenDayCoverage(S.board).completeDates.length;
- $("#metrics").innerHTML='<div class="metric"><span>当前榜单收录</span><strong>'+fmt(games.length)+'</strong><em>真实展示条目 / Top 10</em></div><div class="metric"><span>排名上升 / 下降</span><strong><span class="up">'+rising+'</span> / <span class="down">'+falling+'</span></strong><em>仅与前一自然日比较</em></div><div class="metric"><span>七日历史覆盖</span><strong>'+coverage+' / 7</strong><em>'+(coverage===7?"已覆盖最近七个自然日":"历史缺档不会被估算补齐")+'</em></div><div class="metric"><span>本次数据更新时间</span><strong style="font-size:15px">'+(snap?.updated_at?esc(snap.updated_at.slice(11,16)):"—")+'</strong><em>'+esc(snap?.date||"尚无数据日期")+' · 本地快照时间</em></div>';
+ $("#metrics").innerHTML='<div class="metric"><span>当前榜单收录</span><strong>'+fmt(games.length)+'</strong><em>真实展示条目 / Top 10</em></div><div class="metric"><span>排名上升 / 下降</span><strong><span class="up">'+rising+'</span> / <span class="down">'+falling+'</span></strong><em>仅与前一自然日比较</em></div><div class="metric"><span>七日历史覆盖</span><strong>'+coverage+' / 7</strong><em>'+(coverage===7?"截至最新快照，双榜已覆盖连续七天":"截至最新快照，双榜仍有历史缺档")+'</em></div><div class="metric"><span>本次数据更新时间</span><strong style="font-size:15px">'+(snap?.updated_at?esc(snap.updated_at.slice(11,16)):"—")+'</strong><em>'+esc(snap?.date||"尚无数据日期")+' · 本地快照时间</em></div>';
 }
 function renderList(){
  const snap=chosen(),q=$("#search").value.trim().toLowerCase(),filter=$("#movementFilter").value;
@@ -163,7 +163,7 @@ function renderHistory(snap){
  const lastDate=coverage.expected.at(-1)||"";
  const daySlots=coverage.expected.map(d=>'<span class="daydot '+(dates.includes(d)?"hit ":"")+(d===lastDate?"today":"")+'">'+d.slice(5)+'</span>').join("");
  $("#historyCount").textContent=arr.length+" 个归档日期";
- $("#historyAnalysis").innerHTML='<div class="insight"><b>最近七日覆盖</b><strong>'+days+' / 7</strong><small>'+(complete?"最近七个自然日均有快照。":"尚未覆盖完整七天；缺失日期不会补造。")+'</small><div class="qualityline"><span style="width:'+(days/7*100)+'%"></span></div><div class="coverage">'+daySlots+'</div></div><div class="insight"><b>历史区间</b><strong style="font-size:14px">'+(arr.length?arr[0].date+" — "+arr.at(-1).date:"暂无")+'</strong><small>当前榜单类型：'+(S.chart==="free"?"免费榜":"付费榜")+'；按真实日期归档。当前累计 '+arr.length+' 天。</small></div>';
+ $("#historyAnalysis").innerHTML='<div class="insight"><b>最新快照前七日覆盖</b><strong>'+days+' / 7</strong><small>'+(complete?"截至 "+lastDate+"，前七个自然日双榜均有至少10条。":"截至 "+(lastDate||"最新日期未知")+"，双榜尚未覆盖完整七天；缺失日期不会补造。")+'</small><div class="qualityline"><span style="width:'+(days/7*100)+'%"></span></div><div class="coverage">'+daySlots+'</div></div><div class="insight"><b>历史区间</b><strong style="font-size:14px">'+(arr.length?arr[0].date+" — "+arr.at(-1).date:"暂无")+'</strong><small>当前榜单类型：'+(S.chart==="free"?"免费榜":"付费榜")+'；按真实日期归档。当前累计 '+arr.length+' 天。</small></div>';
 }
 function renderSource(snap){
  const src=snap?.source||null,provider=src?.provider||"来源信息缺失";
@@ -175,7 +175,7 @@ function renderSource(snap){
  const feedTime=src?.feed_updated_at||"来源未提供更新时间";
  const appWinnersArchive=S.chart==="free"?"https://appwinners.eu/charts/ios/us/free/games/archive":"https://appwinners.eu/charts/ios/us/paid/all/archive";
  const archiveLink=provider==="AppWinners"?'外部历史核验：<a href="'+esc(appWinnersArchive)+'" target="_blank" rel="noopener">AppWinners 原始历史归档'+(S.chart==="paid"?"（付费总榜，需筛选 Games）":"")+' ↗</a><br>授权说明：仅人工核验单页，不批量复制完整榜单。<br>':'';
- $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>'+(endpoint?'数据接口 / 原始页面：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>':'原始来源链接缺失<br>')+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
+ $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>'+(endpoint?'来源链接：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>':'原始来源链接缺失<br>')+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
 }
 function render(){
  const snap=chosen(),cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
