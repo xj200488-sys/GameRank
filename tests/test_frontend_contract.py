@@ -60,8 +60,8 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_history_remains_visible_when_latest_file_is_unavailable(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('fetch(cfg.latest,{cache:"no-store"}).catch(()=>null)', html)
-        self.assertIn('fetch(cfg.history,{cache:"no-store"}).catch(()=>null)', html)
+        self.assertIn('fetch(cfg.latest,{cache:"no-cache"}).catch(()=>null)', html)
+        self.assertIn('fetch(cfg.history,{cache:"no-cache"}).catch(()=>null)', html)
         self.assertIn('if(!ordered.length)throw new Error("latest and history are unavailable or empty")', html)
         self.assertIn('latest:latest||ordered.at(-1)', html)
 
