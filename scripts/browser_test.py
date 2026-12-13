@@ -118,7 +118,11 @@ async def main():
             assert await page.locator("#advancedAnalytics").is_visible()
             assert await page.locator("#trendGame option").count() >= 2
             assert await page.locator("#sevenDayChart svg").count() == 1
+            assert await page.locator("#trendSummary .trend-summary-item").count() == 4
             assert "七个自然日" in await page.locator("#trendDescription").inner_text()
+            await page.locator("#trendGame").select_option(value=us["free"][0]["id"])
+            assert us["free"][0]["name"] in await page.locator("#trendDescription").inner_text()
+            assert await page.locator("#trendSummary .trend-summary-item strong").count() == 4
             assert await page.locator("#competitorA option").count() >= 2
             assert await page.locator("#competitorB option").count() >= 2
             await page.locator("#competitorA").select_option(label=us["free"][0]["name"])
@@ -138,6 +142,13 @@ async def main():
                 "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
             )
             assert width["scroll"] <= width["inner"], f"Mobile horizontal overflow: {width}"
+            await page.set_viewport_size({"width": 1024, "height": 900})
+            desktop_width = await page.evaluate(
+                "({inner: innerWidth, scroll: document.documentElement.scrollWidth})"
+            )
+            assert desktop_width["scroll"] <= desktop_width["inner"], f"Desktop horizontal overflow: {desktop_width}"
+            assert await page.locator(".highlight-panel .spotlight-card").count() == 4
+            await page.set_viewport_size({"width": 390, "height": 844})
             navigation = await page.evaluate(
                 "performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0"
             )
