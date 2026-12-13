@@ -141,7 +141,7 @@ function renderList(){
   const m=movement(g,snap),mv=m.kind==="missing"?'<small>前日缺档</small>':m.kind==="new"?'<small class="up">新上榜</small>':m.value>0?'<small class="up">↑ 上升 '+m.value+' 位</small>':m.value<0?'<small class="down">↓ 下降 '+Math.abs(m.value)+' 位</small>':'<small>排名不变</small>';
   const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
   const expanded=S.open===g.id;
-  const source=snap?.source?.provider||"Apple App Store RSS";
+  const source=snap?.source?.provider||"来源信息缺失";
   return '<article class="game" data-id="'+esc(g.id)+'"><div class="rank '+(g.rank<=3?'top':'')+'">#'+g.rank+'</div>'+cover+'<div class="info"><div class="name">'+esc(g.name)+'</div><div class="developer">'+esc(g.developer||"开发者信息未提供")+'</div><div class="tags"><span class="tag purple">'+(S.chart==="free"?"免费榜":"付费榜")+'</span><span class="tag">'+esc(g.category||"Games")+'</span></div></div><div class="movement">'+mv+'</div>'+(expanded?'<div class="detail"><div class="detailtop">历史排名趋势 <small>'+trend(g).length+' 个真实日期样本</small></div>'+(()=>{const ts=trend(g),ranks=ts.map(x=>x.rank),best=ranks.length?Math.min(...ranks):"—",worst=ranks.length?Math.max(...ranks):"—";return '<div class="trendstats"><span>历史最佳 #'+best+'</span><span>历史最差 #'+worst+'</span><span>最近排名 #'+g.rank+'</span><span>有效样本 '+ts.length+' 天</span></div>'})()+spark(g)+'<div class="note">数据源：'+esc(source)+'。排名仅表示商店榜位。<br>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener">打开 App Store 页面 ↗</a>':'暂未提供应用详情链接')+'</div></div>':'')+'</article>';
  }).join(""):'<div class="empty">'+(snap?'没有找到匹配的游戏。':'该日期没有此类型的榜单快照。请查看其他有数据的日期。')+'</div>';
  document.querySelectorAll(".game").forEach(el=>el.onclick=e=>{if(e.target.closest(".detail a"))return;S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()});
@@ -168,14 +168,14 @@ function renderHistory(snap){
 function renderSource(snap){
  const src=snap?.source||null,provider=src?.provider||"来源信息缺失";
  const fetched=src?.fetched_at||snap?.updated_at||"暂无记录";
- const endpoint=src?.endpoint||"https://itunes.apple.com/us/rss/"+(S.chart==="free"?"topfreeapplications":"toppaidapplications")+"/limit=10/genre=6014/json";
+ const endpoint=src?.endpoint||"";
  const sourceType=src?.source_type||"unknown";
  const archiveNote=sourceType==="manual_single_page_entry"?"该历史榜单由人工从单个公开历史页面转录；不是 Apple 实时 RSS 数据。":sourceType==="pastcharts_monthly_archive"?"该历史日期来自 PastCharts 月度 CSV 归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="pastcharts_daily_archive"?"该历史日期来自 PastCharts 每日归档；保留原始来源标记，不代表 Apple 官方 RSS。":sourceType==="apple_official_rss"?"该日期来自 Apple App Store 官方公开 RSS 榜单接口。":"来源类型缺失，不能将此记录视为已验证的 Apple 官方数据。";
  const digest=src?.sha256?src.sha256.slice(0,16)+"…":"当前快照未提供摘要";
  const feedTime=src?.feed_updated_at||"来源未提供更新时间";
  const appWinnersArchive=S.chart==="free"?"https://appwinners.eu/charts/ios/us/free/games/archive":"https://appwinners.eu/charts/ios/us/paid/all/archive";
  const archiveLink=provider==="AppWinners"?'外部历史核验：<a href="'+esc(appWinnersArchive)+'" target="_blank" rel="noopener">AppWinners 原始历史归档'+(S.chart==="paid"?"（付费总榜，需筛选 Games）":"")+' ↗</a><br>授权说明：仅人工核验单页，不批量复制完整榜单。<br>':'';
- $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>数据接口 / 原始页面：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>'+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
+ $("#sourceInfo").innerHTML='<strong>'+esc(provider)+' · '+(S.chart==="free"?"Top Free":"Top Paid")+'</strong><p>采集记录：'+esc(fetched)+'<br>来源数据更新时间：'+esc(feedTime)+'<br>市场：美国区 · iPhone · Games（genre 6014）<br>'+esc(archiveNote)+'<br>'+(endpoint?'数据接口 / 原始页面：<a href="'+esc(endpoint)+'" target="_blank" rel="noopener">查看来源 ↗</a><br>':'原始来源链接缺失<br>')+archiveLink+'数据校验摘要 SHA-256：'+esc(digest)+ '<br>来源说明：'+esc(src?.source_note||'请遵守数据源及原始权利人的适用条款。')+'<br>排名为公开榜单位置，不代表下载量、玩家数或营收。</p>';
 }
 function render(){
  const snap=chosen(),cfg=CFG[S.board],label=S.chart==="free"?"免费":"付费";
@@ -235,7 +235,7 @@ $("#refreshData").onclick=()=>loadAll();
 $("#exportCsv").onclick=()=>{
  const snap=chosen();if(!snap||!snap.games.length){$("#status").textContent="● 当前没有可导出的数据";return}
  const rows=[["date","market","chart","rank","app_id","game_name","developer","movement","rank_change","source"]];
- snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_entry":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"Apple App Store RSS"])});
+ snap.games.forEach(g=>{const m=movement(g,snap);const movementLabel=m.kind==="missing"?"previous_day_missing":m.kind==="new"?"new_entry":m.value>0?"up":m.value<0?"down":"unchanged";rows.push([snap.date,S.board,S.chart,g.rank,g.id,g.name,g.developer,movementLabel,m.value??"",snap.source?.provider||"来源信息缺失"])});
  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="gamerank-"+S.board+"-"+S.chart+"-"+snap.date+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
