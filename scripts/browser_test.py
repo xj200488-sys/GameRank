@@ -68,6 +68,7 @@ async def main():
             await second_row.focus()
             await page.keyboard.press("Enter")
             assert await second_row.get_attribute("aria-expanded") == "true"
+            await second_row.focus()
             await page.keyboard.press("Space")
             assert await page.locator("#ranking .game").nth(1).get_attribute("aria-expanded") == "false"
             if await page.locator("#ranking .game img").count():
