@@ -668,6 +668,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
  .podium-card:hover,.game:hover,.trend-summary-item:hover{transform:none}
 }
 
+
+/* Keep the podium glanceable without making the mobile page unnecessarily tall. */
+@media(max-width:640px){
+ .top-podium{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .podium-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;min-height:108px;padding:10px 8px 9px}
+ .podium-card>img,.podium-fallback{width:34px;height:34px;border-radius:10px}
+ .podium-rank{top:6px;left:auto;right:6px;transform:none;font-size:7px;padding:2px 4px}
+ .podium-copy{width:100%;min-width:0;padding:0}
+ .podium-copy b{font-size:9px;line-height:1.3}
+ .podium-copy small{display:none}
+ .podium-number{align-self:flex-end;padding:0;font-size:15px;line-height:1}
+}
+@media(max-width:370px){
+ .top-podium{gap:5px}
+ .podium-card{min-height:101px;padding:8px 6px}
+ .podium-card>img,.podium-fallback{width:30px;height:30px}
+ .podium-copy b{font-size:8px}
+ .podium-number{font-size:14px}
+}
+
 </style>
 </head>
 <body data-view="ranking">
@@ -981,7 +1001,7 @@ function renderList(){
  document.querySelectorAll(".game").forEach(el=>{
   const toggle=()=>{S.open=S.open===el.dataset.id?null:el.dataset.id;renderList()};
   el.onclick=e=>{if(e.target.closest(".detail a"))return;toggle()};
-  el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target===el){e.preventDefault();toggle()}};
+  el.onkeydown=e=>{if((e.key==="Enter"||e.key===" "||e.code==="Space")&&e.target===el){e.preventDefault();toggle()}};
  });
 }
 function renderSource(snap){
