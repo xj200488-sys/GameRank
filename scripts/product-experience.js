@@ -9,8 +9,10 @@
  const stop=()=>{if(timer)clearInterval(timer);timer=null;const b=$("#racePlay");if(b){b.textContent="▶ 回放七日";b.setAttribute("aria-pressed","false")}};
  const setDate=d=>{if(!validDays().some(x=>x.date===d))return;S.selected=d;S.open=null;render();};
  function setView(v){
+  if(v==="compare")v="lab";
   if(!["home","ranking","movement","lab"].includes(v))v="home";
   document.body.dataset.view=v;
+  ["home","ranking","movement","lab"].forEach(k=>{const el=$("#view-"+k);if(el)el.hidden=k!==v;});
   $$(".product-tab").forEach(b=>{const on=b.dataset.productView===v;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});
   stop();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  }
