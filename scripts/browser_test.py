@@ -114,11 +114,23 @@ async def main():
                 arg=target["paid"][0]["name"], timeout=5000
             )
             assert await page.locator("#ranking .game").count() == 10
+            await page.wait_for_function(
+                "() => { const el = document.querySelector('#sourceInfo'); return !!el && el.innerText.trim().includes('来源'); }",
+                timeout=5000
+            )
             source_info = await page.locator("#sourceInfo").inner_text()
             assert source_info.strip() and "来源" in source_info
-            assert "不是 Apple 实时 RSS 数据" in await page.locator("#sourceInfo").inner_text()
+            assert "不是 Apple 实时 RSS 数据" in source_info
+            assert "项目提供的历史排名清单" in source_info
+            assert "非日期专属核验页" in source_info
             assert await page.locator("#historyAnalysis").count() == 0
             await page.locator('[data-chart="free"]').click()
+            await page.wait_for_function(
+                "() => document.querySelector('#sourceInfo strong')?.textContent?.includes('Top Free')",
+                timeout=5000
+            )
+            free_source_info = await page.locator("#sourceInfo").inner_text()
+            assert "AppWinners" in free_source_info
             await page.locator("#search").fill(target["free"][0]["name"])
             assert await page.locator("#ranking .game").count() == 1
             await page.locator("#search").fill("")
@@ -155,7 +167,7 @@ async def main():
             await page.locator("#refreshData").click()
             await page.locator("#refreshData").wait_for(state="visible")
             await page.wait_for_function(
-                "() => document.querySelector('#refreshData')?.textContent?.trim() === '刷新数据'",
+                "() => document.querySelector('#refreshData')?.textContent?.trim() === '重新载入数据'",
                 timeout=15000
             )
 
