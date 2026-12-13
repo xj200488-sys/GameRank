@@ -225,7 +225,7 @@ async function loadAll(){
  render();
 }
 document.querySelectorAll(".board").forEach(b=>b.onclick=()=>{S.board=b.dataset.board;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.open=null;render()});
-document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.length?arr.at(-1).date:"";S.open=null;render()});
+document.querySelectorAll(".chart-btn").forEach(b=>b.onclick=()=>{const selected=S.selected;S.chart=b.dataset.chart;const arr=snapshots(S.board);S.selected=arr.some(x=>x.date===selected)?selected:(arr.length?arr.at(-1).date:"");S.open=null;render()});
 $("#date").onchange=()=>{S.selected=$("#date").value;S.open=null;render()};
 $("#search").oninput=()=>{renderList()};
 $("#sort").onchange=()=>renderList();
