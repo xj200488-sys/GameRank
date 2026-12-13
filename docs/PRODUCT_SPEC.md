@@ -14,7 +14,10 @@ GameRank is an evidence-led dashboard for the United States iPhone App Store Gam
 - Switch between Top Free and Top Paid.
 - Browse dates containing real snapshots.
 - Search by game title or developer.
-- Switch among three focused views: Rankings, Rank Changes, and Seven-day Trends.
+- Navigate four focused product views: Daily Overview, Rankings, Ranking Race, and Game Lab.
+- The Daily Overview turns the selected snapshot into a short, source-aware brief: biggest climb, biggest drop, new Top 10 entries, current sample size, and the leading games.
+- The overview includes a seven-day ranking-race visualization with selectable dates, game highlighting, and a replay control. Replay advances only through saved snapshot dates; it is not live or intraday ranking data.
+- The Game Lab groups single-game seven-day analysis, lifecycle observations, market opportunity summaries, genre labels, and two-game comparisons.
 - Expand a game to inspect observed rank history.
 - Inspect the daily spotlight: biggest climber, biggest drop, new Top 10 entries, and most represented game genre, when comparable snapshots exist.
 - Inspect a selected game's seven-calendar-day rank path, with a compact summary of selected-date rank, seven-day best, valid rank days, and data coverage; missing snapshots and out-of-Top-10 days are shown as gaps rather than invented ranks.
@@ -32,7 +35,7 @@ Apple App Store RSS -> Python collector -> validation / retry / SHA-256 -> daily
 The verified latest seven-calendar-day window is 2026-12-07 through 2026-12-13. Both Top Free and Top Paid contain at least 10 rows on each date. The window contains multiple source types: manual AppWinners/project-owner-supplied records (Dec 7–10), retained PastCharts archive records (Dec 11–12), and Apple official RSS (Dec 13). These sources are individually labeled and are not represented as one uniform Apple-origin history.
 
 ## Success criteria
-- Two chart types: Top Free and Top Paid; three focused product views: Rankings, Rank Changes, and Seven-day Trends.
+- Two chart types: Top Free and Top Paid; four focused product views: Daily Overview, Rankings, Ranking Race, and Game Lab.
 - Each accepted chart has at least 10 valid games.
 - Date selector lists only real snapshot dates.
 - Previous-day movement appears only when the previous calendar day's snapshot exists.
@@ -46,3 +49,9 @@ The verified latest seven-calendar-day window is 2026-12-07 through 2026-12-13. 
 - Dec 7–10 Top Paid records retain an AppWinners archive entry point rather than date-specific deep links; those rows were manually transcribed from ranking lists supplied by the project owner.
 - Dec 11–12 snapshots are historical PastCharts records, not Apple RSS data.
 - Rankings do not measure downloads, revenue, active users, or market share.
+
+## Interaction and visualization notes
+- The Daily Overview is the default entry point; the four-view navigation separates discovery, inspection, movement, and research tasks.
+- The ranking-race chart plots the union of games observed in the selected chart's last seven available snapshots, capped at ten displayed game traces. Missing dates and out-of-Top-10 observations create gaps.
+- The replay control advances through actual stored snapshot dates and pauses when the final available date is reached. It must never be described as real-time animation.
+- The global Free/Paid selector applies consistently to all views. Date selection remains available in the Rankings view and the Daily Overview replay timeline.
