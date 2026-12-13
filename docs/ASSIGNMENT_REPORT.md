@@ -1,7 +1,7 @@
 # GameRank 作业说明文档
 
 ## 1. 项目介绍
-GameRank 展示美国 Apple App Store iPhone Games 分类的免费榜（Top Free）和付费榜（Top Paid），每个榜单至少 10 条，项目默认保存 TOP20。
+GameRank 展示美国 Apple App Store iPhone Games 分类的免费榜（Top Free）和付费榜（Top Paid），每个榜单每天采集并展示 TOP10，共 10 条。
 
 ## 2. 数据来源与获取方式
 
@@ -9,7 +9,7 @@ GameRank 展示美国 Apple App Store iPhone Games 分类的免费榜（Top Free
 - 美国免费榜：https://itunes.apple.com/us/rss/topfreeapplications/limit=20/genre=6014/json
 - 美国付费榜：https://itunes.apple.com/us/rss/toppaidapplications/limit=20/genre=6014/json
 
-Games 分类 ID 为 6014。采集脚本 `scripts/collect.py` 请求 Apple 官方公开 RSS，校验游戏 ID、名称、App Store 链接、重复项和榜单数量，并记录来源 URL、抓取时间、RSS 更新时间和 SHA-256。
+Games 分类 ID 为 6014。采集脚本 `scripts/collect.py` 请求 Apple 官方公开 RSS，每个榜单仅请求 10 条，校验游戏 ID、名称、App Store 链接、重复项和榜单数量，并记录来源 URL、抓取时间、RSS 更新时间和 SHA-256。
 
 ### 缺失历史数据：人工少量录入
 Apple RSS 只返回当前榜单，不支持按任意历史日期查询。因此，对于缺失日期，采用人工查看单个公开历史页面、复制所需 TOP10、录入 `data/history-us.json` 的方式补齐。项目不编写爬虫批量抓取第三方网站，也不自动下载第三方历史档案。
@@ -28,7 +28,7 @@ Apple RSS 只返回当前榜单，不支持按任意历史日期查询。因此�
 - 支持搜索、排序、变化筛选和 CSV 导出。
 
 ## 5. 后续更新方式
-GitHub Actions 工作流 `.github/workflows/gamerank-daily.yml` 每天 15:30 UTC 自动执行，也可手动运行。工作流先运行测试，再从 Apple 官方 RSS 获取美国区 Games 免费榜和付费榜，将 JSON 快照提交回仓库，GitHub Pages 读取静态 JSON 更新网页。该流程不需要付费 API Key。
+GitHub Actions 工作流 `.github/workflows/gamerank-daily.yml` 每天 15:30 UTC 自动执行，也可手动运行。工作流先运行测试，再从 Apple 官方 RSS 获取美国区 Games 免费榜和付费榜，将每个榜单 10 条的 JSON 快照提交回仓库，GitHub Pages 读取静态 JSON 更新网页。该流程不需要付费 API Key。
 
 历史缺口由人工按单页核验方式补录，不进入自动化爬虫流程。
 
