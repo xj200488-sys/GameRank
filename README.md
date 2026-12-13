@@ -5,7 +5,7 @@ GameRank tracks the United States iPhone App Store Games charts: Top Free and To
 ## Assignment scope
 - Two charts: Games / Top Free and Games / Top Paid.
 - US storefront only; Games genre ID 6014.
-- Requests up to 20 entries per chart; at least 10 valid entries are required.
+- Collects exactly 10 entries per chart (Top 10).
 - Daily JSON snapshots are saved in the repository.
 - Website supports chart switching, date selection, rank movement, source and update timestamps.
 - GitHub Actions runs the official Apple RSS collector daily; GitHub Pages serves the static site.
@@ -20,7 +20,7 @@ Collector: `scripts/collect.py`
 Latest snapshot: `data/latest-us.json`  
 History: `data/history-us.json`
 
-The collector retries transient errors, validates app IDs, names, App Store URLs, duplicate IDs and chart size, and records source URL, fetch time, feed update time, entry count and SHA-256. JSON files are written atomically.
+The collector requests exactly 10 entries per chart, retries transient errors, validates app IDs, names, App Store URLs and duplicate IDs, and records source URL, fetch time, feed update time, entry count and SHA-256. JSON files are written atomically. Older archived snapshots are preserved as originally recorded; the page displays only the Top 10.
 
 ### Missing historical dates: manual single-page entry
 Apple RSS provides the current chart, not arbitrary past dates. For a missing date, an operator may open the relevant public historical chart page, manually transcribe only the required Top 10 entries, and add them to `data/history-us.json`. GameRank does not run a third-party bulk scraper or automated archive downloader.
@@ -32,7 +32,7 @@ Previously imported PastCharts snapshots remain identifiable by their original p
 See `docs/MANUAL_HISTORY_GUIDE.md` for the JSON format and safe entry procedure.
 
 ## Historical coverage status
-Coverage is date-specific and must be recalculated from `data/history-us.json`. The latest seven calendar dates are not considered complete until both Free and Paid charts have at least 10 validated entries for every date. Missing dates are never fabricated.
+Coverage is date-specific and must be recalculated from `data/history-us.json`. The latest seven calendar dates are not considered complete until both Free and Paid charts have at least 10 validated entries for every date. The page calculates coverage from both charts together. Missing dates are never fabricated.
 
 ## Automation
 Workflow: `.github/workflows/gamerank-daily.yml`
@@ -43,7 +43,7 @@ Workflow: `.github/workflows/gamerank-daily.yml`
 - Does not access third-party historical archives.
 
 ## Tests
-Run: `python -m unittest discover -s tests -v`
+Run: `python -m unittest discover -s tests -v` and `python scripts/quality_test.py`.
 
 ## Website
 https://xj200488-sys.github.io/GameRank/
