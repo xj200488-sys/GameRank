@@ -141,18 +141,50 @@ body{background:#f7f7f8;color:var(--ink)}
  .movement small{min-width:50px;font-size:10px}
 }
 
+
+/* Clear platform scope and prominent chart selection */
+.hero-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;color:#d6d7e3;font-size:10px;font-weight:700;letter-spacing:.2px}
+.hero-meta i{width:3px;height:3px;border-radius:50%;background:#8e87c9}
+.chart-switch{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;background:transparent;margin:22px 0 18px}
+.chart-btn{position:relative;display:flex;align-items:center;gap:15px;min-height:104px;padding:18px 20px;border:1px solid #e5e6ec;border-radius:19px;background:#fff;text-align:left;color:var(--ink);box-shadow:0 5px 18px #24243007;transition:transform .18s,border-color .18s,box-shadow .18s}
+.chart-btn:hover{transform:translateY(-2px);border-color:#c9c4f5;box-shadow:0 10px 24px #28234e10}
+.chart-btn.active{border:1.5px solid #6558d8;background:linear-gradient(115deg,#f5f3ff,#fff 72%);box-shadow:0 8px 24px #6558d81c}
+.chart-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:16px;font-size:27px;font-weight:800}
+.free-icon{background:#eaf7f1;color:#16845e}
+.paid-icon{background:#fff4e6;color:#b77924}
+.chart-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chart-copy strong{font-size:20px;letter-spacing:-.6px;font-weight:850}
+.chart-copy small{font-size:9px;letter-spacing:1.15px;color:#858a98;font-weight:800}
+.chart-arrow{margin-left:auto;align-self:flex-start;color:#a2a5b0;font-size:18px}
+.chart-btn.active .chart-arrow{color:#6558d8}
+@media(max-width:640px){
+ .hero-meta{gap:7px;margin-top:16px;font-size:9px}
+ .chart-switch{gap:8px;margin:17px 0 14px}
+ .chart-btn{min-height:92px;padding:12px 11px;gap:9px;border-radius:15px}
+ .chart-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px;font-size:21px}
+ .chart-copy strong{font-size:16px}
+ .chart-copy small{font-size:8px;letter-spacing:.65px}
+ .chart-arrow{font-size:15px}
+}
+@media(max-width:370px){
+ .chart-btn{gap:7px;padding:10px 8px}
+ .chart-icon{flex-basis:34px;width:34px;height:34px;font-size:18px}
+ .chart-copy strong{font-size:14px}
+ .chart-copy small{font-size:7px}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top"><div class="brand"><div class="mark">G</div><div><b>GameRank</b><small>IPHONE GAME CHART INTELLIGENCE</small></div></div><div class="status" id="status">● 正在读取数据</div></header>
-<section class="hero"><div class="eyebrow">APP STORE · GAME CHARTS</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>追踪美国区 iPhone 游戏榜单。查看免费榜、付费榜、每日名次变化与真实历史趋势。所有缺失日期如实标注，不用估算数据填补。</p></section>
+<section class="hero"><div class="eyebrow">UNITED STATES · APPLE APP STORE · iOS GAMES</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>美国区 iOS 游戏排行榜，聚焦 Apple App Store。追踪免费榜与付费榜 TOP 10，洞察每日排名变化和真实历史趋势。数据仅覆盖 iOS 游戏，不包含 Android 或 PC 榜单；缺失日期如实标注，不用估算数据填补。</p><div class="hero-meta"><span> Apple App Store</span><i></i><span>美国区 · Games</span><i></i><span>每日更新</span></div></section>
 <nav class="boards" aria-label="选择市场">
 <button class="board active" data-board="us-ios"><span class="symbol">🇺🇸</span><strong>美国区 · iPhone</strong><small>United States · App Store</small></button>
 </nav>
 <div class="chart-switch" aria-label="选择榜单类型">
-<button class="chart-btn active" data-chart="free">免费榜</button>
-<button class="chart-btn" data-chart="paid">付费榜</button>
+<button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
+<button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
 <div class="metrics" id="metrics"></div>
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
