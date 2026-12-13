@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/collect.py"
+      - "scripts/collect.py"\n      - "scripts/enrich_artwork.py"
       - ".github/workflows/gamerank-daily.yml"
   workflow_dispatch:
   schedule:
