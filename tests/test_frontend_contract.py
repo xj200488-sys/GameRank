@@ -36,13 +36,16 @@ class FrontendContractTests(unittest.TestCase):
         ):
             self.assertIn(feature, html)
 
-    def test_top_20_scope_is_consistent(self):
+    def test_top_10_scope_is_consistent(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         collector = (ROOT / "scripts" / "collect.py").read_text(encoding="utf-8")
-        self.assertIn("/limit=20/genre=6014/json", html)
+        self.assertIn("/limit=10/genre=6014/json", html)
         self.assertIn("/limit=20/genre={GENRE_ID}/json", collector)
-        self.assertIn("if not 10 <= len(apps) <= 20:", collector)
-        self.assertIn("真实返回条目 / Top 20", html)
+        self.assertIn("if len(apps) != CHART_LIMIT:", collector)
+        self.assertIn("真实展示条目 / Top 10", html)
+        self.assertIn(".slice(0,10)", html)
+        self.assertIn('sourceType==="manual_single_page_entry"', html)
+        self.assertIn("function sevenDayCoverage(board)", html)
         self.assertNotIn('id="more"', html)
 
     def test_history_remains_visible_when_latest_file_is_unavailable(self):
