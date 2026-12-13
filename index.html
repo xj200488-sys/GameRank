@@ -512,6 +512,7 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 <div class="top-podium" id="topPodium" aria-label="当前榜单前三名"></div>
 <div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
+<div class="panel source-panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></div>
 </section>
 <section class="panel mi-panel" id="marketRadar">
 <div class="panelhead"><div><div class="mi-kicker">01 · MARKET MOVEMENT</div><h2>市场异动雷达</h2><p>识别排名变化、新进 Top 10 与同类型集中上升；只比较相邻自然日均有快照的数据。</p></div><span class="mi-meta" id="radarMeta"></span></div>
@@ -546,7 +547,7 @@ body[data-view="ranking"] #marketRadar,body[data-view="ranking"] #competitorComp
 <section class="panel"><div class="panelhead"><div><h2>类型趋势观察</h2><p>按游戏玩法标签聚合 Top 10，观察同类游戏的榜单热度变化</p></div><span class="hint">真实榜单样本</span></div><div id="genreTrends" class="genre-trends"></div><div class="trend-legend">统计口径：类型在当前 Top 10 中的收录数量与平均排名；变化仅与前一自然日真实快照比较，不代表下载量或市场份额。标签根据游戏名称与已知玩法线索归纳，并非 Apple 官方细分分类；无法可靠判断的游戏会标记为「待识别」。</div></section>
 
 
-<section class="panel"><div class="panelhead"><div><h2>数据来源与方法</h2><p>每个榜单都保留来源记录</p></div></div><div class="sourcebox" id="sourceInfo"></div></section>
+
 
 
 
