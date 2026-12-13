@@ -43,7 +43,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn(".slice(0,10)", html)
         self.assertIn("limit={CHART_LIMIT}/genre={GENRE_ID}", collector)
         self.assertIn("if len(apps) != CHART_LIMIT:", collector)
-        self.assertIn("真实展示条目 / Top 10", html)
+        self.assertIn('id="dateStrip"', html)
         self.assertIn(".slice(0,10)", html)
         self.assertIn('sourceType==="manual_single_page_entry"', html)
         self.assertIn("function sevenDayCoverage(board)", html)
@@ -112,6 +112,26 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn(':{date,rank:null,state:"未进 Top 10"}', html)
         self.assertNotIn('rank:11', html)
         self.assertIn('x.kind==="change"&&x.value>0', html)
+
+    def test_compact_header_metrics_and_swipeable_date_strip(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('<header class="top">', html)
+        self.assertNotIn('class="boards"', html)
+        self.assertNotIn('id="metrics"', html)
+        self.assertIn('id="dateStrip"', html)
+        self.assertIn('class="date-chip ', html)
+        self.assertIn('overflow-x:auto', html)
+        self.assertIn('scroll-snap-type:x proximity', html)
+        self.assertIn('$("#dateStrip").onclick=', html)
+        self.assertNotIn('id="date"', html)
+
+    def test_rank_movement_is_compact_and_flat_is_silent(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn(''<small class="up">↑ '+m.value+'</small>'', html)
+        self.assertIn(''<small class="down">↓ '+Math.abs(m.value)+'</small>'', html)
+        self.assertIn(':'';', html)
+        self.assertNotIn('— 持平', html)
+        self.assertNotIn(' 前日缺档</small>', html)
 
     def test_page_javascript_parses(self):
         node = shutil.which("node")
