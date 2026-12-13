@@ -225,23 +225,33 @@ body{background:#f7f7f8;color:var(--ink)}
 .analytics-empty{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;font-size:10px;line-height:1.7;color:var(--muted)}
 @media(max-width:640px){.analytics-grid{grid-template-columns:1fr;gap:8px}.analytics-card{padding:13px;border-radius:15px}.analytics-card.wide{grid-column:auto}.trend-states{gap:3px}.trend-state{padding:6px 1px}.rank-chart{height:150px}}
 
+
+/* Compact swipeable snapshot date selector */
+.date-strip-shell{display:flex;align-items:center;gap:10px;margin:5px 0 13px;min-width:0}
+.date-strip-label{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--sub)}
+.date-strip{display:flex;gap:7px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:#d6d5e5 transparent}
+.date-chip{flex:0 0 auto;min-width:65px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--sub);padding:8px 10px;text-align:center;cursor:pointer;scroll-snap-align:start;transition:background .15s,border-color .15s,color .15s}
+.date-chip strong{display:block;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
+.date-chip small{display:block;font-size:8px;color:var(--muted);margin-top:3px}
+.date-chip.active{background:#242333;border-color:#242333;color:#fff;box-shadow:0 4px 12px #24233320}
+.date-chip.active small{color:#d4d1ef}
+.date-chip:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media(max-width:640px){.hero{padding-top:25px}.hero h1{font-size:clamp(31px,8vw,42px)}.date-strip-shell{gap:7px}.date-strip{gap:6px}.date-chip{min-width:59px;padding:8px 8px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="mark">G</div><div><b>GameRank</b><small>IPHONE GAME CHART INTELLIGENCE</small></div></div><div class="status" id="status">● 正在读取数据</div></header>
+<span id="status" hidden>● 正在读取数据</span>
 <section class="hero"><div class="eyebrow">UNITED STATES · APPLE APP STORE · iOS GAMES</div><h1>看见游戏热度，<br>也看见它如何变化。</h1><p>美国区 iOS 游戏排行榜，聚焦 Apple App Store。追踪免费榜与付费榜 TOP 10，洞察每日排名变化和真实历史趋势。数据仅覆盖 iOS 游戏，不包含 Android 或 PC 榜单；缺失日期如实标注，不用估算数据填补。</p><div class="hero-meta"><span> Apple App Store</span><i></i><span>美国区 · Games</span><i></i><span>每日更新</span></div></section>
-<nav class="boards" aria-label="选择市场">
-<button class="board active" data-board="us-ios"><span class="symbol">🇺🇸</span><strong>美国区 · iPhone</strong><small>United States · App Store</small></button>
-</nav>
 <div class="chart-switch" aria-label="选择榜单类型">
 <button class="chart-btn active" data-chart="free"><span class="chart-icon free-icon">↓</span><span class="chart-copy"><strong>免费榜</strong><small>TOP 10 · FREE GAMES</small></span><span class="chart-arrow">↗</span></button>
 <button class="chart-btn" data-chart="paid"><span class="chart-icon paid-icon">✦</span><span class="chart-copy"><strong>付费榜</strong><small>TOP 10 · PAID GAMES</small></span><span class="chart-arrow">↗</span></button>
 </div>
-<div class="metrics" id="metrics"></div>
 <section class="panel">
 <div class="panelhead"><div><h2 id="listTitle">美国区免费游戏榜</h2><p id="listSubtitle">App Store · Games · Top Free</p></div><span class="hint" id="snapshotLabel">读取中</span></div>
-<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="date" class="date" aria-label="选择历史日期"></select><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
+<div class="date-strip-shell"><span class="date-strip-label">日期</span><div class="date-strip" id="dateStrip" role="group" aria-label="横向滑动选择榜单日期"></div></div>
+<div class="toolbar"><input id="search" class="search" placeholder="搜索游戏名称 / 开发者" aria-label="搜索游戏"><select id="sort" class="sort" aria-label="排名排序"><option value="rank">按排名</option><option value="rise">上升优先</option><option value="drop">下降优先</option></select><select id="movementFilter" class="movement-filter" aria-label="按变化筛选"><option value="all">全部游戏</option><option value="up">仅看上升</option><option value="down">仅看下降</option><option value="new">仅看新进Top10</option><option value="same">仅看不变</option></select><button class="toolbtn" id="exportCsv" type="button">导出 CSV</button><button class="toolbtn primary" id="refreshData" type="button">刷新数据</button></div>
 <div class="list" id="ranking"><div class="empty">正在载入真实榜单…</div></div>
 </section>
 <section class="panel highlight-panel">
@@ -468,12 +478,6 @@ function renderHighlights(snap){
  cards.push('<article class="spotlight-card"><div class="spotlight-kicker">LEADING GENRE · 收录最多类型</div><strong class="spotlight-value">'+(genre?esc(genre.tag):"暂无")+'</strong><div class="spotlight-caption">'+(genre?genre.count+" 款 · 当前 Top 10 平均排名 #"+genre.avg.toFixed(1):"当前榜单暂无可归类游戏")+'</div></article>');
  root.innerHTML=cards.join("");
 }
-function renderMetrics(snap){
- const games=snap?.games||[],moves=games.map(g=>movement(g,snap)),known=moves.filter(x=>x.kind==="change");
- const rising=known.filter(x=>x.value>0).length,falling=known.filter(x=>x.value<0).length,arr=snapshots(S.board);
- const coverage=sevenDayCoverage(S.board).completeDates.length;
- $("#metrics").innerHTML='<div class="metric"><span>当前榜单收录</span><strong>'+fmt(games.length)+'</strong><em>真实展示条目 / Top 10</em></div><div class="metric"><span>排名上升 / 下降</span><strong><span class="up">'+rising+'</span> / <span class="down">'+falling+'</span></strong><em>仅与前一自然日比较</em></div><div class="metric"><span>七日历史覆盖</span><strong>'+coverage+' / 7</strong><em>'+(coverage===7?"截至最新快照，双榜已覆盖连续七天":"截至最新快照，双榜仍有历史缺档")+'</em></div><div class="metric"><span>本次数据更新时间</span><strong style="font-size:15px">'+(snap?.updated_at?esc(snap.updated_at.slice(11,16)):"—")+'</strong><em>'+esc(snap?.date||"尚无数据日期")+' · 本地快照时间</em></div>';
-}
 function renderList(){
  const snap=chosen(),q=$("#search").value.trim().toLowerCase(),filter=$("#movementFilter").value;
  let list=(snap?.games||[]).filter(g=>(g.name+" "+g.developer).toLowerCase().includes(q));
@@ -488,7 +492,7 @@ function renderList(){
  });
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="missing"?'<small class="flat">— 前日缺档</small>':m.kind==="new"?'<small class="up">NEW · 新进 Top 10</small>':m.value>0?'<small class="up">↑ '+m.value+' 位</small>':m.value<0?'<small class="down">↓ '+Math.abs(m.value)+' 位</small>':'<small class="flat">— 持平</small>';
+  const m=movement(g,snap),mv=m.kind==="new"?'<small class="up">NEW</small>':m.kind==="change"&&m.value>0?'<small class="up">↑ '+m.value+'</small>':m.kind==="change"&&m.value<0?'<small class="down">↓ '+Math.abs(m.value)+'</small>':'';
   const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
   const expanded=S.open===g.id;
   const source=snap?.source?.provider||"来源信息缺失";
@@ -533,12 +537,12 @@ function render(){
  $("#listSubtitle").textContent="App Store · Games · "+(S.chart==="free"?"Top Free":"Top Paid");
  $("#snapshotLabel").textContent=snap?"数据日期 · "+snap.date:"该日期无数据";
  const dates=snapshots(S.board).slice().reverse();
- $("#date").innerHTML=dates.length?dates.map(x=>'<option value="'+x.date+'">'+x.date+'</option>').join(""):'<option value="">暂无历史日期</option>';
- $("#date").value=S.selected||"";
+ $("#dateStrip").innerHTML=dates.length?dates.map(x=>'<button type="button" class="date-chip '+(x.date===S.selected?"active":"") +'" data-date="'+x.date+'" aria-pressed="'+(x.date===S.selected)+'" title="'+x.date+'"><strong>'+x.date.slice(5).replace("-","/")+'</strong><small>'+x.date.slice(0,4)+'</small></button>').join(""):'<span class="empty">暂无历史日期</span>';
+ const activeDate=$("#dateStrip .date-chip.active");if(activeDate)activeDate.scrollIntoView({block:"nearest",inline:"center"});
  $("#movementFilter").value=$("#movementFilter").value||"all";
  document.querySelectorAll(".board").forEach(b=>b.classList.toggle("active",b.dataset.board===S.board));
  document.querySelectorAll(".chart-btn").forEach(b=>b.classList.toggle("active",b.dataset.chart===S.chart));
- renderMetrics(snap);renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
+ renderHighlights(snap);renderList();renderAdvancedAnalytics(snap);renderGenreTrends(snap);renderInsights(snap);renderHistory(snap);renderSource(snap);
 }
 async function loadAll(){
  if(S.loading)return;
