@@ -28,6 +28,119 @@
 @media(max-width:640px){.genre-trends{grid-template-columns:repeat(2,minmax(0,1fr))}.genre-card{padding:12px}.genre-card strong{font-size:21px}.game{grid-template-columns:23px 42px minmax(0,1fr) 76px;gap:8px;padding:9px}.cover{width:42px;height:42px}}
 @media(max-width:370px){.genre-trends{grid-template-columns:1fr}.genre-card{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Product design refinement: editorial hero, clear metrics, and tactile ranking rows */
+:root{--ink:#171925;--sub:#697080;--muted:#969baa;--line:#e8e9ed;--purple:#6558d8;--purple-soft:#f0eeff;--red:#df4d58;--green:#15966b;--bg:#f7f7f8}
+body{background:#f7f7f8;color:var(--ink)}
+.top{height:76px;border-bottom-color:#e9e9ed}
+.mark{border-radius:12px;box-shadow:0 7px 18px #6255d833}
+.brand b{font-size:20px;letter-spacing:-.7px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #dcefe7;border-radius:30px;background:#f2faf6;font-size:10px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:28px 0 24px;padding:42px 42px 40px;border-radius:26px;background:linear-gradient(112deg,#171a2a 0%,#252943 56%,#39315f 100%);color:#fff;box-shadow:0 18px 42px #20233a1c}
+.hero:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:-85px;top:-185px;border-radius:50%;border:1px solid #ffffff16;background:radial-gradient(circle at center,#8c7cff20 0 24%,transparent 25% 39%,#ffffff09 40% 40.5%,transparent 41% 55%,#ffffff08 56% 56.5%,transparent 57%)}
+.hero .eyebrow{color:#bcb4ff;display:flex;align-items:center;gap:9px}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#a99cff;box-shadow:0 0 0 5px #a99cff20}
+.hero h1{position:relative;z-index:1;font-size:clamp(34px,5vw,54px);letter-spacing:-2px;line-height:1.08;margin:15px 0 12px;color:#fff}
+.hero p{position:relative;z-index:1;color:#c5c8d5;max-width:610px;font-size:13px;line-height:1.9}
+.boards{margin-top:22px;gap:12px}
+.board{border-radius:15px;min-height:78px;padding:16px 18px;box-shadow:0 3px 12px #19192305}
+.board.active{background:#242638;border-color:#242638;box-shadow:0 10px 24px #1919231a}
+.chart-switch{padding:5px;background:#ececf1;border-radius:13px;width:max-content;gap:4px}
+.chart-btn{border:0;background:transparent;border-radius:9px;padding:10px 19px}
+.chart-btn.active{background:#fff;color:#3f35a8;box-shadow:0 2px 8px #1d1e2a12}
+.metrics{gap:12px;margin:18px 0 30px}
+.metric{position:relative;overflow:hidden;border:1px solid #e8e9ed;border-radius:18px;padding:18px 18px 17px;box-shadow:0 5px 18px #22222a06}
+.metric:after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;right:-28px;top:-28px;background:#f1efff}
+.metric span{font-size:10px;font-weight:700;letter-spacing:.2px;color:#777d8b}
+.metric strong{position:relative;z-index:1;font-size:28px;letter-spacing:-1px;margin-top:8px}
+.metric em{font-size:10px;margin-top:6px}
+.panel{margin:36px 0 42px}
+.panelhead{margin-bottom:15px;align-items:center}
+.panelhead h2{font-size:20px;letter-spacing:-.65px}
+.panelhead p{font-size:11px;line-height:1.6}
+.hint{padding:6px 10px;border-radius:30px;background:#efeff3;color:#737887;font-weight:700}
+.genre-trends{gap:12px}
+.genre-card{position:relative;overflow:hidden;border:1px solid #e8e9ed;border-radius:18px;padding:17px;background:linear-gradient(145deg,#fff,#fbfbfd);box-shadow:0 4px 15px #24243006}
+.genre-card:after{content:"";position:absolute;width:90px;height:90px;right:-35px;bottom:-45px;border-radius:50%;background:#f0eeff}
+.genre-card b{font-size:12px;font-weight:800}
+.genre-card strong{font-size:29px;letter-spacing:-1px;margin:11px 0 2px}
+.genre-card small{font-size:10px}
+.genre-meta .tag{background:#f0efff;color:#5e53c8;padding:5px 9px}
+.genre-bar{height:6px;background:#eeedf3;margin-top:13px}
+.genre-bar i{background:linear-gradient(90deg,#7c70e9,#5b50c8)}
+.trend-legend{font-size:10px;line-height:1.8;max-width:900px}
+.toolbar{gap:7px;margin-bottom:14px}
+.search,.date,.sort,.movement-filter,.toolbtn{border-radius:11px;min-height:40px}
+.search:focus,.date:focus,.sort:focus,.movement-filter:focus{border-color:#8d83e9;box-shadow:0 0 0 3px #7669e81c}
+.toolbtn{font-weight:750}
+.toolbtn.primary{background:#242638;border-color:#242638}
+.list{gap:9px}
+.game{grid-template-columns:38px 54px minmax(0,1fr) 108px;gap:14px;padding:14px 16px;border-radius:17px;border-color:#e9eaf0;box-shadow:0 3px 12px #20202a04}
+.game:hover{border-color:#dcd9fa;box-shadow:0 9px 22px #28234e0d}
+.rank{font-size:13px;font-weight:850}
+.rank.top{display:grid;place-items:center;width:29px;height:29px;margin:auto;border-radius:10px;background:#f0eeff;color:#594fc0}
+.game:nth-child(1) .rank.top{background:#292b42;color:#fff}
+.cover{width:54px;height:54px;border-radius:15px;box-shadow:0 2px 7px #20202a12}
+.name{font-size:14px;letter-spacing:-.2px}
+.developer{font-size:10px}
+.tags{margin-top:7px;gap:6px}
+.tag{font-size:9px;padding:5px 9px}
+.tag.genre{background:#efedff;color:#574bc0}
+.tag.subtle{background:#f3f4f6;color:#777d89}
+.movement{min-width:82px}
+.movement small{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:7px 10px;border-radius:9px;font-size:12px;font-weight:850;margin-top:0}
+.movement .up{color:#d94450;background:#fff0f1}
+.movement .down{color:#11865f;background:#eaf8f1}
+.movement .flat{color:#858a96;background:#f0f1f3}
+.detail{border-color:#ececf1;padding-top:15px}
+.insight{border-radius:16px;padding:16px;box-shadow:0 4px 14px #22222a05}
+.insight b{font-size:11px;color:#656b79}
+.insight strong{font-size:24px;letter-spacing:-.6px}
+.sourcebox{border-radius:16px;padding:17px}
+.foot{padding-top:32px}
+@media(max-width:640px){
+ .wrap{padding:0 14px}
+ .top{height:64px}
+ .hero{margin:18px 0 18px;padding:30px 23px 28px;border-radius:21px}
+ .hero h1{font-size:36px;letter-spacing:-1.5px}
+ .hero p{font-size:12px;line-height:1.8}
+ .hero:after{width:260px;height:260px;right:-120px;top:-105px}
+ .boards{gap:8px;margin:16px 0 10px}
+ .board{padding:12px;min-height:72px}
+ .chart-switch{margin:10px 0 14px}
+ .metrics{gap:8px;margin:14px 0 24px}
+ .metric{padding:13px;border-radius:15px}
+ .metric strong{font-size:23px}
+ .panel{margin:29px 0 34px}
+ .panelhead h2{font-size:18px}
+ .genre-trends{gap:8px}
+ .genre-card{padding:12px;border-radius:15px}
+ .genre-card strong{font-size:24px;margin-top:8px}
+ .genre-card small{font-size:9px}
+ .game{grid-template-columns:25px 43px minmax(0,1fr) 70px;gap:8px;padding:10px;border-radius:14px}
+ .cover{width:43px;height:43px;border-radius:12px}
+ .rank{font-size:11px}
+ .rank.top{width:24px;height:24px;border-radius:8px}
+ .name{font-size:12px}
+ .developer{font-size:9px}
+ .tag{font-size:8px;padding:4px 7px}
+ .movement{min-width:0}
+ .movement small{min-width:54px;padding:7px 7px;font-size:11px}
+ .toolbar{gap:6px}
+ .search{min-width:100%}
+ .date{flex:1;width:auto}
+ .sort,.movement-filter{flex:1;width:auto}
+ .toolbtn{flex:1}
+ .insights{gap:8px}
+ .insight{padding:12px}
+}
+@media(max-width:370px){
+ .hero h1{font-size:32px}
+ .game{grid-template-columns:21px 38px minmax(0,1fr) 62px;gap:6px;padding:8px}
+ .cover{width:38px;height:38px}
+ .movement small{min-width:50px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -177,7 +290,7 @@ function renderList(){
  });
  const shown=list.slice(0,10);
  $("#ranking").innerHTML=shown.length?shown.map(g=>{
-  const m=movement(g,snap),mv=m.kind==="missing"?'<small class="flat">— 前日缺档</small>':m.kind==="new"?'<small class="up">NEW · 新进 Top 10</small>':m.value>0?'<small class="up">↑ +'+m.value+' 位</small>':m.value<0?'<small class="down">↓ -'+Math.abs(m.value)+' 位</small>':'<small class="flat">— 持平</small>';
+  const m=movement(g,snap),mv=m.kind==="missing"?'<small class="flat">— 前日缺档</small>':m.kind==="new"?'<small class="up">NEW · 新进 Top 10</small>':m.value>0?'<small class="up">↑ '+m.value+' 位</small>':m.value<0?'<small class="down">↓ '+Math.abs(m.value)+' 位</small>':'<small class="flat">— 持平</small>';
   const cover=g.image?'<img class="cover" loading="lazy" src="'+esc(g.image)+'" onerror="this.style.visibility=\'hidden\'" alt="">':'<div class="cover" style="display:grid;place-items:center;color:#7163db;font-weight:800">G</div>';
   const expanded=S.open===g.id;
   const source=snap?.source?.provider||"来源信息缺失";
