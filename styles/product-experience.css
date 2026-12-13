@@ -173,3 +173,6 @@
 #advancedAnalytics .analytics-card.wide{padding:13px;border-radius:15px}#advancedAnalytics .trend-toolbar{align-items:flex-start;flex-direction:column}#advancedAnalytics .trend-toolbar select{width:100%}}
 @media(max-width:360px){.global-chart-switch .chart-btn{padding:8px 6px;gap:6px}.global-chart-switch .chart-copy strong{font-size:12px}#spotlights{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Keep the document viewport fixed on narrow phones while preserving the date strip's own horizontal scrolling. */
+html,body{max-width:100%;overflow-x:clip}
