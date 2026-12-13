@@ -171,6 +171,10 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("fetch(", js, "Market intelligence must not add a third-party data fetch")
         self.assertNotIn("revenue", js.lower())
         self.assertNotIn("market share", js.lower())
+        self.assertIn("normalizeFor(raw,chart)", js, "Competitor choices must stay within the selected chart")
+        self.assertIn("normalizeFor(raw,S.chart)", js, "Historical best rank must use the selected chart")
+        self.assertIn("observed.length>=2", js, "A single snapshot must not be presented as a change comparison")
+        self.assertIn("暂不可比", js)
         node = shutil.which("node")
         if node:
             result = subprocess.run([node, "--check", str(ROOT / "scripts" / "market-intelligence.js")],
