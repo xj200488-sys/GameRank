@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15",
-  "updated_at": "2026-12-15T01:05:10+08:00",
+  "date": "2026-12-16",
+  "updated_at": "2026-12-16T00:59:12+08:00",
   "market": {
     "country": "United States",
     "country_code": "us",
@@ -25,7 +25,7 @@
       "name": "Tidy House: Clean Room Sort",
       "artist": "Shycheese",
       "url": "https://apps.apple.com/us/app/tidy-house-clean-room-sort/id6829605223?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/12/5b/23125b9d-2686-a983-a151-a85b5af79563/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 2
     },
@@ -39,20 +39,20 @@
       "rank": 3
     },
     {
+      "id": "329218549",
+      "name": "Chess.com - Play and Learn",
+      "artist": "Chess.com",
+      "url": "https://apps.apple.com/us/app/chess-com-play-and-learn/id329218549?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/74/e9/d6/74e9d653-507d-f459-7e68-6382d505684c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 4
+    },
+    {
       "id": "6761760135",
       "name": "Meowdoku!",
       "artist": "Oakever Games",
       "url": "https://apps.apple.com/us/app/meowdoku/id6761760135?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/cc/29/4acc29b5-307e-78e9-39e1-c08a2d176aa5/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 4
-    },
-    {
-      "id": "329218549",
-      "name": "Chess.com - Play and Learn",
-      "artist": "Chess.com",
-      "url": "https://apps.apple.com/us/app/chess-com-play-and-learn/id329218549?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/3f/46/bb3f460a-584c-323f-f054-cf0a05dc8adc/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 5
     },
@@ -61,16 +61,16 @@
       "name": "Magic Sort!",
       "artist": "Grand Games A.Ş.",
       "url": "https://apps.apple.com/us/app/magic-sort/id6499209744?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/ee/15/5aee15f8-4f85-263b-807a-10c88a3cafd9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/60/ec/fa/60ecfa0f-125f-decc-a193-e8f409c08e74/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 6
     },
     {
-      "id": "431946152",
-      "name": "Roblox",
-      "artist": "Roblox Corporation",
-      "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/aa/f5/f8aaf5f9-fd74-689d-2173-95fb48511191/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+      "id": "6758292278",
+      "name": "Silver Palace",
+      "artist": "ELEMENTA GAMES PTE. LTD.",
+      "url": "https://apps.apple.com/us/app/silver-palace/id6758292278?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 7
     },
@@ -84,20 +84,20 @@
       "rank": 8
     },
     {
-      "id": "6744975195",
-      "name": "Sled Surfers",
-      "artist": "Crazy Labs",
-      "url": "https://apps.apple.com/us/app/sled-surfers/id6744975195?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/03/ed/4c/03ed4c22-1916-f81d-bb08-7ee958986e1f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+      "id": "431946152",
+      "name": "Roblox",
+      "artist": "Roblox Corporation",
+      "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/aa/f5/f8aaf5f9-fd74-689d-2173-95fb48511191/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 9
     },
     {
-      "id": "6812166638",
-      "name": "Sort Streak: Color Puzzle",
-      "artist": "Oakever Games",
-      "url": "https://apps.apple.com/us/app/sort-streak-color-puzzle/id6812166638?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/a0/79/daa079f5-1bbf-fb67-8d44-8c9472a2da7e/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
+      "id": "6468921495",
+      "name": "Vita Mahjong",
+      "artist": "Vita Studio",
+      "url": "https://apps.apple.com/us/app/vita-mahjong/id6468921495?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/42/86/2a42862e-d53d-f18b-44d7-bd0f329a6c6e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 10
     }
@@ -117,7 +117,7 @@
       "name": "Heads Up!",
       "artist": "Warner Bros.",
       "url": "https://apps.apple.com/us/app/heads-up/id623592465?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/11/66/641166ea-47ee-2ef8-6595-8b07606a514b/AppIconWinter-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8b/91/61/8b91614a-6227-d268-8d57-2832fe97e173/AppIconWinter-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 2
     },
@@ -131,20 +131,20 @@
       "rank": 3
     },
     {
+      "id": "6502453075",
+      "name": "Balatro",
+      "artist": "Playstack Ltd",
+      "url": "https://apps.apple.com/us/app/balatro/id6502453075?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/e9/5b/15e95bce-1dee-47dc-30b7-29920a1b5e16/iOS_AppIcon_Premium-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 4
+    },
+    {
       "id": "625334537",
       "name": "Geometry Dash",
       "artist": "RobTop Games AB",
       "url": "https://apps.apple.com/us/app/geometry-dash/id625334537?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/54/50/c25450dd-65ad-c273-fec0-1ef0469968cb/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.png",
-      "category": "Games",
-      "rank": 4
-    },
-    {
-      "id": "6502453075",
-      "name": "Balatro",
-      "artist": "Playstack Ltd",
-      "url": "https://apps.apple.com/us/app/balatro/id6502453075?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1a/a7/c0/1aa7c0eb-434a-5a6a-774c-b02a6b702fc1/iOS_AppIcon_Premium-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 5
     },
@@ -158,13 +158,22 @@
       "rank": 6
     },
     {
+      "id": "6828510797",
+      "name": "Lineman Simulator: Line Crew",
+      "artist": "Cerberus utility technologies LLC",
+      "url": "https://apps.apple.com/us/app/lineman-simulator-line-crew/id6828510797?uo=2",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/3e/8b/fd3e8bb0-4758-38d5-92da-0af09060d5fd/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.png",
+      "category": "Games",
+      "rank": 7
+    },
+    {
       "id": "1406710800",
       "name": "Stardew Valley",
       "artist": "ConcernedApe",
       "url": "https://apps.apple.com/us/app/stardew-valley/id1406710800?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/df/12/0edf1230-3f6e-fbb3-7f72-f2aa844d100a/AppIcons-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
-      "rank": 7
+      "rank": 8
     },
     {
       "id": "1477966166",
@@ -173,7 +182,7 @@
       "url": "https://apps.apple.com/us/app/monopoly-the-board-game/id1477966166?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a1/1c/ed/a11ced00-936f-559c-c661-25886783b5bc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
       "category": "Games",
-      "rank": 8
+      "rank": 9
     },
     {
       "id": "763692274",
@@ -181,15 +190,6 @@
       "artist": "Rockstar Games",
       "url": "https://apps.apple.com/us/app/grand-theft-auto-san-andreas/id763692274?uo=2",
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
-      "category": "Games",
-      "rank": 9
-    },
-    {
-      "id": "575154654",
-      "name": "Pou",
-      "artist": "Zakeh Limited",
-      "url": "https://apps.apple.com/us/app/pou/id575154654?uo=2",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0d/85/b0/0d85b059-9ed4-f43e-a2b9-4e5d27c34f67/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/100x100bb.png",
       "category": "Games",
       "rank": 10
     }
@@ -205,10 +205,10 @@
       "category": "Games",
       "chart": "Top Free",
       "genre_id": "6014",
-      "fetched_at": "2026-12-15T01:05:10+08:00",
-      "feed_updated_at": "2026-12-14T09:05:10-07:00",
+      "fetched_at": "2026-12-16T00:59:12+08:00",
+      "feed_updated_at": "2026-12-15T08:59:12-07:00",
       "entry_count": 10,
-      "sha256": "efb096bda6ca420761036e1fda34e04e83e5fe1114cd6aafabbd163e39fb68e9",
+      "sha256": "0667bfd7cb146715e7eff430a0262a585b7084d398076606f6c7e1105bc60566",
       "stored_limit": 10
     },
     "paid": {
@@ -221,10 +221,10 @@
       "category": "Games",
       "chart": "Top Paid",
       "genre_id": "6014",
-      "fetched_at": "2026-12-15T01:05:11+08:00",
-      "feed_updated_at": "2026-12-14T09:05:10-07:00",
+      "fetched_at": "2026-12-16T00:59:13+08:00",
+      "feed_updated_at": "2026-12-15T08:59:13-07:00",
       "entry_count": 10,
-      "sha256": "0e5b76aeddbdc8cee79296423a0c1a42e3a52df5cef81c7ece6195fcd7c0d72a",
+      "sha256": "64dfbe39c7313745d3c25d8c3e4b49dc2bf5a9220a605478493ff23eff52b172",
       "stored_limit": 10
     }
   }
