@@ -16273,5 +16273,236 @@
         "stored_limit": 10
       }
     }
+  },
+  {
+    "date": "2026-12-19",
+    "updated_at": "2026-12-19T00:02:03+08:00",
+    "market": {
+      "country": "United States",
+      "country_code": "us",
+      "storefront": "us",
+      "platform": "iOS",
+      "device": "iPhone",
+      "category": "Games",
+      "genre_id": "6014"
+    },
+    "free": [
+      {
+        "id": "6831317859",
+        "name": "Tidy Room!",
+        "artist": "Circle Games",
+        "url": "https://apps.apple.com/us/app/tidy-room/id6831317859?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/ec/4c/7cec4c98-1754-db72-4d9c-b0221e093956/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 1
+      },
+      {
+        "id": "6508168951",
+        "name": "Light Wars AR: Laser Tag Party",
+        "artist": "Sunbird Creative Labs LLC",
+        "url": "https://apps.apple.com/us/app/light-wars-ar-laser-tag-party/id6508168951?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/a9/b5/2ca9b589-c52b-564d-36d1-ac14ee73d576/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 2
+      },
+      {
+        "id": "329218549",
+        "name": "Chess.com - Play and Learn",
+        "artist": "Chess.com",
+        "url": "https://apps.apple.com/us/app/chess-com-play-and-learn/id329218549?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/74/e9/d6/74e9d653-507d-f459-7e68-6382d505684c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 3
+      },
+      {
+        "id": "6829605223",
+        "name": "Tidy House: Clean Room Sort",
+        "artist": "Shycheese",
+        "url": "https://apps.apple.com/us/app/tidy-house-clean-room-sort/id6829605223?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/12/5b/23125b9d-2686-a983-a151-a85b5af79563/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 4
+      },
+      {
+        "id": "6761760135",
+        "name": "Meowdoku!",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/meowdoku/id6761760135?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/cc/29/4acc29b5-307e-78e9-39e1-c08a2d176aa5/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 5
+      },
+      {
+        "id": "6499209744",
+        "name": "Magic Sort!",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/magic-sort/id6499209744?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/60/ec/fa/60ecfa0f-125f-decc-a193-e8f409c08e74/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 6
+      },
+      {
+        "id": "6752672568",
+        "name": "Block Out! - Color Sort Puzzle",
+        "artist": "Grand Games A.Ş.",
+        "url": "https://apps.apple.com/us/app/block-out-color-sort-puzzle/id6752672568?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/85/2f/a5852f29-81e0-a655-fff6-8bfa5a83cc0f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 7
+      },
+      {
+        "id": "6812166638",
+        "name": "Sort Streak: Color Puzzle",
+        "artist": "Oakever Games",
+        "url": "https://apps.apple.com/us/app/sort-streak-color-puzzle/id6812166638?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/aa/a2/42/aaa2425e-3300-b2f1-3527-091f75b9f055/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 8
+      },
+      {
+        "id": "6468921495",
+        "name": "Vita Mahjong",
+        "artist": "Vita Studio",
+        "url": "https://apps.apple.com/us/app/vita-mahjong/id6468921495?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/42/86/2a42862e-d53d-f18b-44d7-bd0f329a6c6e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 9
+      },
+      {
+        "id": "6746743297",
+        "name": "Bus Fever Party!",
+        "artist": "Lumi Games",
+        "url": "https://apps.apple.com/us/app/bus-fever-party/id6746743297?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/09/67/1b096730-8c59-87b0-4a93-cdfa573f962c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 10
+      }
+    ],
+    "paid": [
+      {
+        "id": "479516143",
+        "name": "Minecraft: Play with Friends!",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/minecraft-play-with-friends/id479516143?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/db/8d/d6db8ddf-4c14-6966-97c8-8bca2e3fcb18/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 1
+      },
+      {
+        "id": "623592465",
+        "name": "Heads Up!",
+        "artist": "Warner Bros.",
+        "url": "https://apps.apple.com/us/app/heads-up/id623592465?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8b/91/61/8b91614a-6227-d268-8d57-2832fe97e173/AppIconWinter-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 2
+      },
+      {
+        "id": "6502453075",
+        "name": "Balatro",
+        "artist": "Playstack Ltd",
+        "url": "https://apps.apple.com/us/app/balatro/id6502453075?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/e9/5b/15e95bce-1dee-47dc-30b7-29920a1b5e16/iOS_AppIcon_Premium-0-0-1x_U007epad-0-1-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 3
+      },
+      {
+        "id": "6841177668",
+        "name": "Minecraft Dungeons",
+        "artist": "Mojang",
+        "url": "https://apps.apple.com/us/app/minecraft-dungeons/id6841177668?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ed/6d/00/ed6d0032-db96-1f28-654b-dc03b2702919/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 4
+      },
+      {
+        "id": "525818839",
+        "name": "Plague Inc.",
+        "artist": "Ndemic Creations",
+        "url": "https://apps.apple.com/us/app/plague-inc/id525818839?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/27/b0/1f27b077-d0b0-8764-df71-91883769a1d2/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 5
+      },
+      {
+        "id": "625334537",
+        "name": "Geometry Dash",
+        "artist": "RobTop Games AB",
+        "url": "https://apps.apple.com/us/app/geometry-dash/id625334537?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c2/54/50/c25450dd-65ad-c273-fec0-1ef0469968cb/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.png",
+        "category": "Games",
+        "rank": 6
+      },
+      {
+        "id": "1118115766",
+        "name": "Bloons TD 6",
+        "artist": "Ninja Kiwi",
+        "url": "https://apps.apple.com/us/app/bloons-td-6/id1118115766?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7e/ea/cd/7eeacded-6caf-0345-d90e-fc2dee50affe/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 7
+      },
+      {
+        "id": "1406710800",
+        "name": "Stardew Valley",
+        "artist": "ConcernedApe",
+        "url": "https://apps.apple.com/us/app/stardew-valley/id1406710800?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0e/df/12/0edf1230-3f6e-fbb3-7f72-f2aa844d100a/AppIcons-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 8
+      },
+      {
+        "id": "763692274",
+        "name": "Grand Theft Auto: San Andreas",
+        "artist": "Rockstar Games",
+        "url": "https://apps.apple.com/us/app/grand-theft-auto-san-andreas/id763692274?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 9
+      },
+      {
+        "id": "1477966166",
+        "name": "MONOPOLY: The Board Game",
+        "artist": "Marmalade Game Studio",
+        "url": "https://apps.apple.com/us/app/monopoly-the-board-game/id1477966166?uo=2",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/57/55/75/57557555-8415-ea12-b5af-e08ec05b1bd8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.png",
+        "category": "Games",
+        "rank": 10
+      }
+    ],
+    "provenance": {
+      "free": {
+        "provider": "Apple App Store RSS",
+        "source_type": "apple_official_rss",
+        "endpoint": "https://itunes.apple.com/us/rss/topfreeapplications/limit=10/genre=6014/json",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Free",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-19T00:02:03+08:00",
+        "feed_updated_at": "2026-12-18T08:02:03-07:00",
+        "entry_count": 10,
+        "sha256": "a6fe72c39ef883ea93158a4aae830ce5437d6d9c5036fd885d99cc7d77bb8358",
+        "stored_limit": 10
+      },
+      "paid": {
+        "provider": "Apple App Store RSS",
+        "source_type": "apple_official_rss",
+        "endpoint": "https://itunes.apple.com/us/rss/toppaidapplications/limit=10/genre=6014/json",
+        "storefront": "us",
+        "platform": "iOS",
+        "device": "iPhone",
+        "category": "Games",
+        "chart": "Top Paid",
+        "genre_id": "6014",
+        "fetched_at": "2026-12-19T00:02:03+08:00",
+        "feed_updated_at": "2026-12-18T08:02:03-07:00",
+        "entry_count": 10,
+        "sha256": "fe0917e995cc19d17a113add65d6d794d7c13d4106cef0081a77bf8266d669ad",
+        "stored_limit": 10
+      }
+    }
   }
 ]
